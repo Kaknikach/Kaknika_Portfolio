@@ -327,21 +327,33 @@ section:last-of-type { border-bottom: none; }
   font-variation-settings: 'wght' 700;
   font-size: clamp(2.2rem, 5.5vw, 4rem);
   line-height: 1;
-  color: var(--text);
-  transition: color 0.12s ease, text-shadow 0.12s ease, font-variation-settings 0.12s ease;
   cursor: default;
   opacity: 0;
   transform: translateY(24px);
   animation: word-in 0.6s ease forwards;
   animation-delay: calc(var(--d) * 0.1s + 0.15s);
+
+  /* Glow: script.js sets --glow from 0 (cursor far) to 1 (cursor on it).
+     Fill turns green, a thin outline keeps the letters crisp,
+     and a small soft halo sits behind. Tweak the numbers here. */
+  color: color-mix(in srgb, var(--green) calc(var(--glow) * 100%), var(--text));
+  -webkit-text-stroke: calc(var(--glow) * 1.5px) color-mix(in srgb, var(--green) 55%, var(--text));
+  text-shadow: 0 0 calc(var(--glow) * 18px) color-mix(in srgb, var(--green) calc(var(--glow) * 35%), transparent);
+  font-variation-settings: 'wght' calc(700 + var(--glow) * 80);
+  paint-order: stroke fill;
+}
+
+/* Lets the browser animate --glow smoothly (used by the phone version) */
+@property --glow {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
 }
 
 /* On phones (no cursor) the words take turns lighting up instead */
-.hero__word.is-lit {
-  color: var(--green);
-  text-shadow: 0 0 10px var(--green), 0 0 26px color-mix(in srgb, var(--green) 60%, transparent);
-  font-variation-settings: 'wght' 800;
-  transition: color 0.7s ease, text-shadow 0.7s ease, font-variation-settings 0.7s ease;
+@media (hover: none), (pointer: coarse) {
+  .hero__word { transition: --glow 0.6s ease; }
+  .hero__word.is-lit { --glow: 1; }
 }
 
 @keyframes word-in {
@@ -350,14 +362,39 @@ section:last-of-type { border-bottom: none; }
 
 .hero__thesis {
   margin-top: 28px;
-  font-size: clamp(1.1rem, 2vw, 1.4rem);
-  color: var(--text-muted);
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 600;
+  font-size: clamp(1.3rem, 2.4vw, 1.75rem);
+  line-height: 1.2;
+  color: var(--text);
   opacity: 0;
   animation: word-in 0.6s ease forwards;
   animation-delay: 0.65s;
 }
 
-.hero__thesis em { color: var(--pink); }
+/* Instrument Serif runs small, so it's sized up to sit level with the bold words */
+.hero__thesis em {
+  color: var(--pink);
+  font-size: 1.18em;
+  margin-left: 0.1em;
+}
+
+.hero__intro {
+  margin-top: 24px;
+  max-width: 520px;
+  color: var(--text-muted);
+  font-size: 1.02rem;
+  line-height: 1.7;
+  opacity: 0;
+  animation: word-in 0.6s ease forwards;
+  animation-delay: 0.85s;
+}
+
+.hero__intro em { color: var(--pink); font-size: 1.12em; }
+
+@media (max-width: 860px) {
+  .hero__intro { margin-left: auto; margin-right: auto; }
+}
 
 .hero__photo {
   width: 100%;
@@ -384,7 +421,7 @@ section:last-of-type { border-bottom: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero__word, .hero__thesis, .hero__photo { animation: none; opacity: 1; transform: none; }
+  .hero__word, .hero__thesis, .hero__intro, .hero__photo { animation: none; opacity: 1; transform: none; }
 }
 
 /* ===== Scroll reveal ===== */
@@ -453,19 +490,12 @@ section:last-of-type { border-bottom: none; }
   .marquee__track { animation: none; }
 }
 
-/* ===== Intro ===== */
-.intro {
-  max-width: 720px;
-  margin: 0 auto;
-  text-align: center;
-}
-
-.intro p { font-size: clamp(1.1rem, 2.2vw, 1.35rem); }
-
-/* ===== In the Meantime ===== */
+/* ===== In the Meantime (4 photo cards) ===== */
 .meantime__head { margin-bottom: 40px; }
 
-.meantime__head h2 { font-size: clamp(1.8rem, 4vw, 2.4rem); }
+.meantime__head h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); }
+
+.meantime__head h2 em { color: var(--pink); font-size: 1.1em; }
 
 .meantime__sub {
   font-family: 'Martian Mono', monospace;
@@ -475,14 +505,70 @@ section:last-of-type { border-bottom: none; }
   letter-spacing: 0.02em;
 }
 
-.meantime__list li {
-  padding: 22px 0;
-  border-top: 1px solid var(--border);
-  font-size: 1.05rem;
-  max-width: 640px;
+.meantime__cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
 }
 
-.meantime__list li:last-child { border-bottom: 1px solid var(--border); }
+.mcard {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.mcard:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--pink) 50%, transparent);
+}
+
+.mcard .mcard__media {
+  aspect-ratio: 4 / 5;
+  border: none;
+  border-radius: 0;
+}
+
+.mcard__media img { transition: transform 0.6s ease; }
+.mcard:hover .mcard__media img { transform: scale(1.04); }
+
+.mcard__body {
+  padding: 20px 22px 24px;
+  display: grid;
+  gap: 10px;
+}
+
+.mcard__tag {
+  font-family: 'Martian Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pink);
+}
+
+.mcard p { font-size: 0.98rem; line-height: 1.55; }
+
+@media (max-width: 1000px) {
+  .meantime__cards { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Phones: swipe sideways through the cards */
+@media (max-width: 600px) {
+  .meantime__cards {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 78%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 8px;
+    scrollbar-width: none;
+  }
+  .meantime__cards::-webkit-scrollbar { display: none; }
+  .mcard { scroll-snap-align: start; }
+}
 
 /* ===== Stats ===== */
 .stats {
@@ -490,6 +576,14 @@ section:last-of-type { border-bottom: none; }
   grid-template-columns: repeat(4, 1fr);
   gap: 32px;
   text-align: center;
+  padding: 64px 0;
+}
+
+/* alternate green and pink numbers */
+.stat:nth-child(even) .stat__number { color: var(--pink); }
+
+@media (max-width: 768px) {
+  .stats { padding: 48px 0; }
 }
 
 .stat__number {
@@ -538,8 +632,10 @@ section:last-of-type { border-bottom: none; }
 
 .project-card:hover {
   transform: translateY(-4px);
-  border-color: color-mix(in srgb, var(--green) 40%, transparent);
+  border-color: color-mix(in srgb, var(--pink) 50%, transparent);
 }
+
+.project-card:hover .card-link { color: var(--pink); }
 
 .project-card h3 { font-size: 1.4rem; }
 
@@ -607,9 +703,18 @@ section:last-of-type { border-bottom: none; }
 }
 
 .tl-mini__stage:last-child::before {
-  background: var(--green);
-  box-shadow: 0 0 14px var(--green);
+  background: var(--pink);
+  border-color: var(--pink);
+  box-shadow: 0 0 14px var(--pink);
 }
+
+.tl-mini__stage .badge { margin-left: 6px; vertical-align: 1px; padding: 3px 10px; font-size: 0.66rem; }
+
+.lead-mini__more { text-align: center; }
+
+.lead-mini { padding-bottom: 72px; }
+
+.cta p { text-wrap: balance; }
 
 .tl-mini__grade {
   font-family: 'Martian Mono', monospace;
@@ -1277,13 +1382,16 @@ section:last-of-type { border-bottom: none; }
   text-align: center;
   border-bottom: none;
   scroll-margin-top: 80px;
+  padding: 72px 0 56px;
 }
 
 .cta h2 { font-size: clamp(2rem, 5vw, 3.2rem); margin-bottom: 20px; }
 
+.cta h2 em { color: var(--pink); }
+
 .cta p {
   max-width: 620px;
-  margin: 0 auto 32px;
+  margin: 0 auto 24px;
   font-size: clamp(1.1rem, 2.4vw, 1.3rem);
 }
 
@@ -1304,8 +1412,8 @@ section:last-of-type { border-bottom: none; }
 }
 
 .cta__links a:hover {
-  color: var(--green);
-  border-color: var(--green);
+  color: var(--pink);
+  border-color: var(--pink);
 }
 
 /* ===== Footer ===== */

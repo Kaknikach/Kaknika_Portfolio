@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kaknika Chea — Portfolio</title>
+<title>Kaknika Chea · Portfolio</title>
 <meta name="description" content="Kaknika Chea: a student builder from Cambodia. Projects, leadership, and what I'm learning along the way.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Kaknika Chea — Portfolio">
+<meta property="og:title" content="Kaknika Chea · Portfolio">
 <meta property="og:description" content="Build. Lead. Learn. Create. Projects, leadership, and what I'm learning along the way.">
 <meta property="og:url" content="https://kaknikach.github.io/Kaknika_Portfolio/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -31,12 +31,12 @@
 <nav class="nav" id="nav">
   <a href="index.html" class="nav__name">Kaknika Chea</a>
   <ul class="nav__links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
     <li><a href="projects.html">Projects</a></li>
     <li><a href="leadership.html">Leadership</a></li>
     <li><a href="achievements.html">Achievements</a></li>
     <li><a href="beyond.html">Beyond</a></li>
     <li><a href="about.html">About</a></li>
-    <li><a href="#contact">Contact</a></li>
   </ul>
   <div class="nav__actions">
     <button class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark mode">
@@ -58,6 +58,7 @@
         <span class="hero__word" data-word style="--d:3">Create</span>
       </h1>
       <p class="hero__thesis">Always building. <em>Always learning.</em></p>
+      <p class="hero__intro">Hi, I'm Kaknika. Chronically busy and still figuring out where all of this is headed. But somewhere in between all this chaos, I like to build things, run more than I probably should, and quietly rethink what <em>"success"</em> means to me as I go.</p>
     </div>
     <div class="hero__photo">
       <!-- Put your photo at assets/profile.jpg and it shows up here -->
@@ -81,22 +82,43 @@
   </div>
   </div>
 
-  <!-- Micro intro -->
-  <section class="intro">
-    <p class="reveal">Hi, I'm Kaknika. Chronically busy and still figuring out where all of this is headed. But somewhere in between all this chaos, I like to build things, run more than I probably should, and quietly rethink what <em>"success"</em> means to me as I go.</p>
-  </section>
-
   <!-- In the Meantime -->
   <section class="meantime">
     <div class="meantime__head reveal">
-      <h2>In the Meantime</h2>
+      <h2>In the <em>Meantime</em></h2>
       <p class="meantime__sub">Here's what I've been up to</p>
     </div>
-    <ul class="meantime__list">
-      <li class="reveal" style="--i:0">Writing college essays about myself, which is somehow harder than any of my AP exams</li>
-      <li class="reveal" style="--i:1">Half-training for a new 10K and 21K personal best, half-negotiating with my body about it</li>
-      <li class="reveal" style="--i:2">Running free weekly tech classes to bring our elderly community back into the loop with the rest of us</li>
-      <li class="reveal" style="--i:3">Helping plan our school's annual STEM Week, which currently lives entirely in a group chat</li>
+    <!-- Each card shows a photo from assets/meantime/. Until you add one,
+         a soft placeholder shows instead. -->
+    <ul class="meantime__cards">
+      <li class="mcard reveal" style="--i:0">
+        <figure class="media mcard__media" data-label="assets/meantime/essays.jpg"><img src="assets/meantime/essays.jpg" alt="Writing college essays"></figure>
+        <div class="mcard__body">
+          <span class="mcard__tag">01 · Writing</span>
+          <p>Writing college essays about myself, which is somehow harder than any of my AP exams</p>
+        </div>
+      </li>
+      <li class="mcard reveal" style="--i:1">
+        <figure class="media mcard__media" data-label="assets/meantime/running.jpg"><img src="assets/meantime/running.jpg" alt="Training run"></figure>
+        <div class="mcard__body">
+          <span class="mcard__tag">02 · Running</span>
+          <p>Half-training for a new 10K and 21K personal best, half-negotiating with my body about it</p>
+        </div>
+      </li>
+      <li class="mcard reveal" style="--i:2">
+        <figure class="media mcard__media" data-label="assets/meantime/tech-class.jpg"><img src="assets/meantime/tech-class.jpg" alt="A TechFoundation class"></figure>
+        <div class="mcard__body">
+          <span class="mcard__tag">03 · Teaching</span>
+          <p>Running free weekly tech classes to bring our elderly community back into the loop with the rest of us</p>
+        </div>
+      </li>
+      <li class="mcard reveal" style="--i:3">
+        <figure class="media mcard__media" data-label="assets/meantime/stem-week.jpg"><img src="assets/meantime/stem-week.jpg" alt="Planning STEM Week"></figure>
+        <div class="mcard__body">
+          <span class="mcard__tag">04 · Planning</span>
+          <p>Helping plan our school's annual STEM Week, which currently lives entirely in a group chat</p>
+        </div>
+      </li>
     </ul>
   </section>
 
@@ -129,7 +151,7 @@
       <article class="project-card reveal" style="--i:0">
         <span class="badge badge--dev">In Development</span>
         <h3>Focus Quest</h3>
-        <p>A gamified study-planning app that helps students actually stick to a schedule — built with FlutterFlow, Firebase, and AI-assisted scheduling.</p>
+        <p>A gamified study-planning app that helps students actually stick to a schedule, built with FlutterFlow, Firebase, and AI-assisted scheduling.</p>
         <a href="projects.html#focus-quest" class="card-link">See the full story <span aria-hidden="true">→</span></a>
       </article>
 
@@ -143,7 +165,7 @@
       <article class="project-card reveal" style="--i:2">
         <span class="badge badge--shipped">Shipped</span>
         <h3>Twenty1 Studio</h3>
-        <p>A small business selling squishies for kids — branding, social media, and a shopping site, built from the ground up.</p>
+        <p>A small business selling squishies for kids. Branding, social media, and a shopping site, built from the ground up.</p>
         <a href="projects.html#twenty1-studio" class="card-link">See the full story <span aria-hidden="true">→</span></a>
       </article>
 
@@ -154,36 +176,36 @@
   <section class="lead-mini">
     <div class="lead-mini__head">
       <span class="pillar">Lead</span>
-      <h2 class="reveal">Four years on Student Council, one direction: <em>forward.</em></h2>
+      <h2 class="reveal">Four years on Student Council</h2>
     </div>
     <ol class="tl-mini">
       <li class="tl-mini__stage reveal-x" style="--i:0; --w:1">
         <span class="tl-mini__grade">G8</span>
         <p class="tl-mini__role">Middle School President</p>
-        <span class="tl-mini__years">2022–23</span>
+        <span class="tl-mini__years">AY 2022-2023</span>
       </li>
       <li class="tl-mini__stage reveal-x" style="--i:1; --w:2">
         <span class="tl-mini__grade">G10</span>
         <p class="tl-mini__role">High School Treasurer &amp; Mentor</p>
-        <span class="tl-mini__years">2024–25</span>
+        <span class="tl-mini__years">AY 2024-2025</span>
       </li>
       <li class="tl-mini__stage reveal-x" style="--i:2; --w:3">
         <span class="tl-mini__grade">G11</span>
         <p class="tl-mini__role">High School Vice President</p>
-        <span class="tl-mini__years">2025–26</span>
+        <span class="tl-mini__years">AY 2025-2026</span>
       </li>
       <li class="tl-mini__stage reveal-x" style="--i:3; --w:4">
         <span class="tl-mini__grade">G12</span>
         <p class="tl-mini__role">Student Council President</p>
-        <span class="tl-mini__years">2026–27 · now</span>
+        <span class="tl-mini__years">AY 2026-2027</span> <span class="badge badge--dev">Now</span>
       </li>
     </ol>
-    <a href="leadership.html" class="text-link">See the full story <span aria-hidden="true">→</span></a>
+    <div class="lead-mini__more"><a href="leadership.html" class="text-link">See the full story <span aria-hidden="true">→</span></a></div>
   </section>
 
   <!-- CTA / closing -->
   <section class="cta" id="contact">
-    <p class="reveal">Somewhere out there is a version of me running a company before her morning run is even done. For now — I'm just getting started.</p>
+    <p class="reveal">Somewhere out there is a version of me running a company before her morning run is even done. For now, I'm just getting started.</p>
     <div class="cta__links">
       <!-- TODO: replace with your real email and links -->
       <a href="mailto:youremail@example.com">Email</a>
@@ -196,7 +218,7 @@
 </main>
 
 <footer class="footer">
-  <p>Kaknika Chea — built with more coffee than I'd like to admit.</p>
+  <p>Kaknika Chea</p>
 </footer>
 
 <script src="script.js"></script>

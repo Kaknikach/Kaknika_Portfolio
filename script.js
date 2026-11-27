@@ -46,41 +46,47 @@ if (nav && navMenu) {
 const heroWords = document.querySelectorAll('[data-word]');
 const hasCursor = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
+// Each word gets a --glow value from 0 to 1 (how close the cursor is).
+// It eases toward its target every frame, so it feels quick but smooth.
+// What the glow looks like (colour, outline, soft halo) lives in styles.css
+// under "Hero".
 if (!prefersReducedMotion && heroWords.length && hasCursor) {
-  let ticking = false;
+  const words = [...heroWords].map((el) => ({ el, current: 0, target: 0 }));
+  const reach = 170;      // how far away (px) the cursor starts to affect a word
+  const speed = 0.28;     // 0–1: higher = snappier
   let mouseX = -9999;
   let mouseY = -9999;
+  let running = false;
 
-  window.addEventListener('mousemove', (e) => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-    if (!ticking) {
-      requestAnimationFrame(updateWords);
-      ticking = true;
-    }
-  });
-
-  function updateWords() {
-    const green = getComputedStyle(html).getPropertyValue('--green').trim();
-    heroWords.forEach((word) => {
-      const rect = word.getBoundingClientRect();
-      const cx = rect.left + rect.width / 2;
-      const cy = rect.top + rect.height / 2;
-      const dist = Math.hypot(mouseX - cx, mouseY - cy);
-      const maxDist = 180;
-      const proximity = Math.max(0, Math.min(1, 1 - dist / maxDist));
-      const eased = proximity * proximity; // sharper response near the word
-
-      word.style.textShadow = eased > 0
-        ? `0 0 ${10 * eased}px ${green}, 0 0 ${26 * eased}px ${green}`
-        : 'none';
-      word.style.color = eased > 0
-        ? `color-mix(in srgb, ${green} ${Math.min(eased * 100, 100)}%, var(--text))`
-        : 'var(--text)';
-      word.style.fontVariationSettings = `'wght' ${700 + eased * 100}`;
+  const measure = () => {
+    words.forEach((w) => {
+      const r = w.el.getBoundingClientRect();
+      // distance to the word's box (not its centre), so long words light up evenly
+      const dx = Math.max(r.left - mouseX, 0, mouseX - r.right);
+      const dy = Math.max(r.top - mouseY, 0, mouseY - r.bottom);
+      const p = Math.max(0, 1 - Math.hypot(dx, dy) / reach);
+      w.target = p * p * (3 - 2 * p); // smoothstep: soft start, soft finish
     });
-    ticking = false;
-  }
+  };
+
+  const frame = () => {
+    measure();
+    let moving = false;
+    words.forEach((w) => {
+      w.current += (w.target - w.current) * speed;
+      if (Math.abs(w.target - w.current) < 0.002) w.current = w.target;
+      else moving = true;
+      w.el.style.setProperty('--glow', w.current.toFixed(3));
+    });
+    running = moving;
+    if (moving) requestAnimationFrame(frame);
+  };
+
+  const kick = () => { if (!running) { running = true; requestAnimationFrame(frame); } };
+
+  window.addEventListener('mousemove', (e) => { mouseX = e.clientX; mouseY = e.clientY; kick(); });
+  document.addEventListener('mouseleave', () => { mouseX = mouseY = -9999; kick(); });
+  window.addEventListener('scroll', kick, { passive: true });
 }
 
 // On phones and tablets (no cursor) the words take turns lighting up instead
@@ -247,7 +253,7 @@ if (!prefersReducedMotion) {
 
 // ===== A small hello for anyone who opens the developer tools =====
 console.log(
-  '%cHi, you found the console 👋%c\nI built this site by hand: HTML, CSS and plain JavaScript.\nIf you like poking around code, we should talk. — Kaknika',
+  '%cHi, you found the console 👋%c\nI built this site by hand: HTML, CSS and plain JavaScript.\nIf you like poking around code, we should talk. (Kaknika)',
   'font: 700 16px sans-serif; color: #00E39A;',
   'font: 13px sans-serif;'
 );
