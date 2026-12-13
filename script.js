@@ -141,7 +141,31 @@ const revealObserver = new IntersectionObserver((entries) => {
   });
 }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
 
-document.querySelectorAll('.reveal, .reveal-x').forEach((el) => revealObserver.observe(el));
+// .wipe = photos that wipe in, .sstep = project story parts (their big number fills in)
+document.querySelectorAll('.reveal, .reveal-x, .wipe, .sstep').forEach((el) => revealObserver.observe(el));
+
+// ===== Parallax: photos in project stories drift slightly as you scroll =====
+const parallaxEls = [...document.querySelectorAll('.parallax')];
+
+if (parallaxEls.length && !prefersReducedMotion) {
+  const drift = 28; // px: how far the photo moves inside its frame
+  let ticking = false;
+  const move = () => {
+    const vh = window.innerHeight;
+    parallaxEls.forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > vh) return;
+      // -1 when the frame enters at the bottom, +1 when it leaves at the top
+      const t = ((r.top + r.height / 2) - vh / 2) / (vh / 2 + r.height / 2);
+      el.style.setProperty('--py', (-t * drift).toFixed(1) + 'px');
+    });
+    ticking = false;
+  };
+  window.addEventListener('scroll', () => {
+    if (!ticking) { requestAnimationFrame(move); ticking = true; }
+  }, { passive: true });
+  move();
+}
 
 // ===== Student Council timeline (Leadership page) =====
 // Wide screens: the section pins in place and scrolling down moves the
@@ -234,6 +258,91 @@ document.querySelectorAll('.media img, .hero__photo img').forEach((img) => {
   if (img.complete && img.naturalWidth === 0) markEmpty();
   else img.addEventListener('error', markEmpty);
 });
+
+// ===== Videos: placeholder if missing, play silently only while on screen =====
+const videos = document.querySelectorAll('.media video');
+
+const videoObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    const v = entry.target;
+    if (entry.isIntersecting) v.play().catch(() => {});
+    else v.pause();
+  });
+}, { threshold: 0.35 });
+
+videos.forEach((video) => {
+  const markEmpty = () => {
+    video.parentElement.classList.add('media--empty');
+    videoObserver.unobserve(video);
+    video.remove();
+  };
+  if (video.error) { markEmpty(); return; }
+  video.addEventListener('error', markEmpty);
+
+  if (prefersReducedMotion) {
+    video.controls = true; // no autoplay: let people press play themselves
+  } else {
+    videoObserver.observe(video);
+  }
+});
+
+// ===== Projects side nav =====
+// Shows once the project list at the top has scrolled away, hides again
+// after the last project, and highlights the one you're reading.
+const pnav = document.getElementById('pnav');
+
+if (pnav) {
+  const index = document.querySelector('.pindex');
+  const cases = [...document.querySelectorAll('.case')];
+  const links = [...pnav.querySelectorAll('a')];
+
+  // Show / hide with the flash animation (styles.css: "Projects page: side nav").
+  // While it's leaving it gets .is-hiding for 0.6s, then disappears.
+  let state = 'hidden';
+  let hideTimer;
+
+  const setVisible = (want) => {
+    if (want && state !== 'shown') {
+      clearTimeout(hideTimer);
+      pnav.classList.remove('is-hiding');
+      pnav.classList.add('is-shown');
+      state = 'shown';
+    } else if (!want && state === 'shown') {
+      state = 'hiding';
+      pnav.classList.add('is-hiding');
+      hideTimer = setTimeout(() => {
+        pnav.classList.remove('is-shown', 'is-hiding');
+        state = 'hidden';
+      }, prefersReducedMotion ? 0 : 600);
+    }
+  };
+
+  const update = () => {
+    const pastIndex = index.getBoundingClientRect().bottom < 0;
+    const lastCase = cases[cases.length - 1].getBoundingClientRect();
+    const beforeEnd = lastCase.bottom > window.innerHeight * 0.4;
+    setVisible(pastIndex && beforeEnd);
+
+    // the current project is the last one whose top has passed 40% of the screen
+    let current = cases[0];
+    cases.forEach((c) => { if (c.getBoundingClientRect().top < window.innerHeight * 0.4) current = c; });
+    links.forEach((a) => {
+      const on = a.getAttribute('href') === '#' + current.id;
+      a.classList.toggle('is-active', on);
+      if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+  };
+
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      requestAnimationFrame(() => { update(); ticking = false; });
+      ticking = true;
+    }
+  }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+}
 
 // ===== Page transitions: quick fade when moving between pages =====
 if (!prefersReducedMotion) {

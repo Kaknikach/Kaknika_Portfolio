@@ -1424,3 +1424,403 @@ section:last-of-type { border-bottom: none; }
   font-size: 0.85rem;
   border-top: 1px solid var(--border);
 }
+
+/* ===== Projects page: side nav =====
+   Hidden until you scroll past the project list (script.js adds .is-shown).
+   It pops in with a quick flash (white in dark mode, black in light mode)
+   that fades into its normal colours, and flashes again as it leaves.
+   Wide screens: sits on the right. Phones: a pill of numbers at the bottom. */
+:root,
+[data-theme="dark"] { --flash: #F2F2F5; }
+[data-theme="light"] { --flash: #0A0A0F; }
+
+.pnav {
+  --pnav-base: translateY(-50%);
+  --pnav-from: translateX(18px);
+  position: fixed;
+  right: 20px;
+  top: 50%;
+  z-index: 90;
+  padding: 10px;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1.5px solid var(--green);
+  border-radius: 22px;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--green) 25%, transparent), 0 0 26px color-mix(in srgb, var(--green) 30%, transparent);
+  transform: var(--pnav-base);
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* The flash layer sits on top of the pill and fades away */
+.pnav::after {
+  content: '';
+  position: absolute;
+  inset: -1.5px;
+  border-radius: inherit;
+  background: var(--flash);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pnav.is-shown { opacity: 1; visibility: visible; animation: pnav-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.pnav.is-shown::after { animation: pnav-flash-in 0.9s ease-out both; }
+
+.pnav.is-hiding { animation: pnav-out 0.6s ease both; }
+.pnav.is-hiding::after { animation: pnav-flash-out 0.6s ease both; }
+
+@keyframes pnav-in {
+  from { opacity: 0; transform: var(--pnav-base) var(--pnav-from) scale(0.94); }
+  to { opacity: 1; transform: var(--pnav-base); }
+}
+
+@keyframes pnav-flash-in {
+  0%, 25% { opacity: 1; box-shadow: 0 0 40px var(--flash); }
+  100% { opacity: 0; box-shadow: 0 0 0 transparent; }
+}
+
+@keyframes pnav-out {
+  0%, 45% { opacity: 1; transform: var(--pnav-base); }
+  100% { opacity: 0; transform: var(--pnav-base) var(--pnav-from) scale(0.94); }
+}
+
+@keyframes pnav-flash-out {
+  0% { opacity: 0; }
+  40% { opacity: 1; box-shadow: 0 0 40px var(--flash); }
+  100% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pnav.is-shown, .pnav.is-shown::after, .pnav.is-hiding, .pnav.is-hiding::after { animation: none; }
+}
+
+.pnav ol { display: grid; gap: 2px; position: relative; }
+
+.pnav a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  color: var(--text-muted);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.pnav a:hover { background: var(--border); color: var(--text); }
+
+.pnav__num {
+  position: relative;
+  font-family: 'Martian Mono', monospace;
+  font-size: 0.72rem;
+  padding-left: 14px;
+}
+
+/* the little dot before each number */
+.pnav__num::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pnav__name {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  overflow: hidden;
+  max-width: 0;
+  opacity: 0;
+  transition: max-width 0.35s ease, opacity 0.25s ease;
+}
+
+/* Current project: pink dot, name showing */
+.pnav a.is-active { color: var(--text); }
+.pnav a.is-active .pnav__num { color: var(--pink); }
+.pnav a.is-active .pnav__num::before { background: var(--pink); box-shadow: 0 0 10px var(--pink); }
+
+.pnav a.is-active .pnav__name,
+.pnav:hover .pnav__name { max-width: 170px; opacity: 1; }
+
+/* Most laptops: names only on hover, so it never covers photos or text */
+@media (max-width: 1599px) {
+  .pnav a.is-active .pnav__name { max-width: 0; opacity: 0; }
+  .pnav:hover a .pnav__name { max-width: 170px; opacity: 1; }
+}
+
+@media (max-width: 900px) {
+  .pnav {
+    --pnav-base: translateX(-50%);
+    --pnav-from: translateY(18px);
+    top: auto;
+    right: auto;
+    left: 50%;
+    bottom: 16px;
+    padding: 6px;
+    border-radius: 999px;
+  }
+  .pnav ol { grid-auto-flow: column; gap: 0; }
+  .pnav a { padding: 8px 12px; border-radius: 999px; }
+  .pnav__name,
+  .pnav:hover .pnav__name,
+  .pnav a.is-active .pnav__name { display: none; }
+}
+
+/* ===== Projects page: story layout =====
+   Each part of a project (Problem, Idea, Design...) is an .sstep.
+   The layout class decides where the words and the photos/videos go:
+     sstep--lead       big statement, wide photo underneath
+     sstep--split      words left, photo right
+     sstep--flip       photo left, words right
+     sstep--duo        words, then two photos staggered
+     sstep--full       full-width video with the words on a card over it
+     sstep--statement  big centred words, no photo
+     sstep--plain      just words                                   */
+.pstory {
+  display: grid;
+  gap: clamp(80px, 11vw, 150px);
+}
+
+.sstep {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 32px 40px;
+  align-items: center;
+}
+
+.sstep__text { grid-column: 1 / span 5; }
+
+.sstep__head {
+  display: flex;
+  align-items: flex-end;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+/* Big outlined number that fills with colour when the step scrolls into view */
+.sstep__num {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 800;
+  font-size: clamp(3.4rem, 8vw, 6.5rem);
+  line-height: 0.8;
+  color: transparent;
+  -webkit-text-stroke: 1.5px color-mix(in srgb, var(--text) 35%, transparent);
+  transition: color 0.9s ease 0.15s, -webkit-text-stroke-color 0.9s ease 0.15s;
+}
+
+.sstep.is-visible .sstep__num { color: var(--green); -webkit-text-stroke-color: var(--green); }
+.sstep:nth-child(even).is-visible .sstep__num { color: var(--pink); -webkit-text-stroke-color: var(--pink); }
+
+.sstep__title {
+  font-family: 'Martian Mono', monospace;
+  font-weight: 400;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding-bottom: 6px;
+}
+
+.sstep__body { display: grid; gap: 14px; }
+
+.sstep__body p { color: var(--text-muted); }
+
+/* First sentence of each step: bigger and bolder */
+.sstep__body .sstep__lede {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--text);
+}
+
+.sstep__body ul { display: grid; gap: 8px; }
+
+.sstep__body li { padding-left: 18px; position: relative; color: var(--text-muted); }
+
+.sstep__body li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.75em;
+  width: 8px;
+  height: 1px;
+  background: var(--green);
+}
+
+/* Photos and videos inside a step */
+.pstory .media { margin: 0; }
+
+.sstep__media { grid-column: 7 / -1; aspect-ratio: 4 / 3; }
+
+.sstep__media img,
+.sstep__media video { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* Photo/video wipes up from the bottom as its frame scrolls into view.
+   (The frame stays put so the page can tell when it's on screen.) */
+.wipe img,
+.wipe video {
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 1.1s cubic-bezier(0.7, 0, 0.2, 1), transform 0.1s linear;
+}
+
+.wipe.is-visible img,
+.wipe.is-visible video { clip-path: inset(0 0 0 0); }
+
+/* Gentle drift as you scroll (script.js sets --py) */
+.parallax img,
+.parallax video { transform: translateY(var(--py, 0px)) scale(1.12); }
+
+.parallax:hover img,
+.parallax:hover video { transform: translateY(var(--py, 0px)) scale(1.17); transition: clip-path 1.1s cubic-bezier(0.7, 0, 0.2, 1), transform 0.6s ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  .wipe img, .wipe video { clip-path: none; transition: none; }
+  .parallax img, .parallax video { transform: none; }
+}
+
+/* Layouts */
+.sstep--flip .sstep__text { grid-column: 8 / -1; grid-row: 1; }
+.sstep--flip .sstep__media { grid-column: 1 / span 6; grid-row: 1; }
+
+.sstep--lead .sstep__text { grid-column: 1 / span 10; }
+.sstep--lead .sstep__lede { font-size: clamp(1.8rem, 4vw, 3rem); line-height: 1.15; }
+.sstep--lead .sstep__media { grid-column: 1 / -1; aspect-ratio: 21 / 9; }
+
+.sstep--duo { align-items: start; }
+.sstep--duo .sstep__text { grid-column: 1 / span 4; align-self: center; }
+.sstep--duo .sstep__media { aspect-ratio: 3 / 4; }
+.sstep--duo .sstep__media--a { grid-column: 5 / span 4; }
+.sstep--duo .sstep__media--b { grid-column: 9 / span 4; margin-top: 96px; }
+
+.sstep--full .sstep__media { grid-column: 1 / -1; grid-row: 1; aspect-ratio: 16 / 9; }
+.sstep--full .sstep__text {
+  grid-column: 2 / span 6;
+  grid-row: 2;
+  margin-top: -160px;
+  position: relative;
+  z-index: 1;
+  padding: 32px;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+}
+
+.sstep--statement,
+.sstep--plain { text-align: left; }
+.sstep--statement .sstep__text { grid-column: 2 / span 10; }
+.sstep--statement .sstep__lede { font-size: clamp(1.8rem, 4.2vw, 3.2rem); line-height: 1.15; }
+.sstep--plain .sstep__text { grid-column: 1 / span 8; }
+
+/* Phones and tablets: everything stacks, words first */
+@media (max-width: 900px) {
+  .sstep { grid-template-columns: 1fr; gap: 24px; }
+  .sstep .sstep__text,
+  .sstep .sstep__media { grid-column: 1 / -1; grid-row: auto; }
+  .sstep--duo { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .sstep--duo .sstep__text { grid-column: 1 / -1; }
+  .sstep--duo .sstep__media--a { grid-column: 1; }
+  .sstep--duo .sstep__media--b { grid-column: 2; margin-top: 40px; }
+  .sstep--full .sstep__text { margin: -48px 16px 0; padding: 24px; }
+  .sstep--lead .sstep__media { aspect-ratio: 4 / 3; }
+}
+
+/* Full-width layout: move the empty-slot file name out from under the text card */
+.sstep--full .media--empty::after { left: auto; right: 18px; bottom: auto; top: 14px; }
+
+/* =========================================================
+   Homepage spacing + details (round 3)
+   No divider lines between homepage sections, and tighter gaps.
+   ========================================================= */
+.hero {
+  min-height: auto;
+  padding: 150px 0 64px;
+}
+
+@media (max-width: 860px) {
+  .hero { padding: 120px 0 48px; }
+}
+
+.meantime,
+.projects,
+.lead-mini,
+.stats { border-bottom: none; }
+
+.meantime { padding: 72px 0 40px; }
+.stats { padding: 32px 0; }
+.projects { padding: 56px 0 40px; }
+.lead-mini { padding: 56px 0 48px; }
+
+@media (max-width: 768px) {
+  .meantime { padding: 56px 0 24px; }
+  .stats { padding: 24px 0; }
+  .projects { padding: 40px 0 24px; }
+  .lead-mini { padding: 40px 0 32px; }
+}
+
+/* Project cards: photo on top, words underneath */
+.project-card { padding: 0; gap: 0; overflow: hidden; }
+
+.project-card .project-card__media {
+  aspect-ratio: 16 / 10;
+  border: none;
+  border-radius: 0;
+}
+
+.project-card__media img { transition: transform 0.6s ease; }
+.project-card:hover .project-card__media img { transform: scale(1.05); }
+
+.project-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex-grow: 1;
+  padding: 26px 32px 32px;
+}
+
+.badge--shipped { background: color-mix(in srgb, var(--pink) 15%, transparent); color: var(--pink); }
+
+/* Timeline: closer to its heading, every role the same size, G12 in pink */
+.lead-mini__head { margin-bottom: 36px; }
+
+.tl-mini { margin-bottom: 32px; }
+
+.tl-mini__role {
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.tl-mini__stage:last-child { border-top-color: var(--pink); }
+
+/* Pink box around a word or two in a heading */
+.hl {
+  display: inline-block;
+  padding: 0 0.2em 0.04em;
+  border: 2px solid var(--pink);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--pink) 12%, transparent);
+  line-height: 1.15;
+}
+
+/* Homepage closing paragraph: wider, so it sits on about 3 lines */
+#contact > p { max-width: 770px; text-wrap: pretty; }
+
+/* Projects list: fixed-width badge column so the descriptions line up,
+   and the description turns white when you hover a row */
+.pindex__row { grid-template-columns: 56px 1.1fr 2fr 150px 24px; }
+.pindex__row .badge { justify-self: end; }
+.pindex__hook { transition: color 0.2s ease; }
+.pindex__row:hover .pindex__hook { color: var(--text); }
+
+@media (max-width: 768px) {
+  .pindex__row { grid-template-columns: 40px 1fr auto; }
+}

@@ -50,7 +50,7 @@
   <header class="page-head">
     <span class="pillar">Build</span>
     <h1 class="reveal">Things I've built, and the <em>why</em> behind them.</h1>
-    <p class="page-head__lede reveal" style="--i:1">Some of these are finished, some are tested, and some are still very much in progress. Each one starts with a problem I noticed.</p>
+    <p class="page-head__lede reveal" style="--i:1">Some of these are finished, some are tested, and some are still very much in progress. Either way, all of them start with a problem I noticed.</p>
   </header>
 
   <!-- Project index -->
@@ -94,6 +94,18 @@
     </nav>
   </section>
 
+  <!-- Side nav: appears once you scroll past the list above, and
+       highlights the project you're reading. (script.js: "Projects side nav") -->
+  <nav class="pnav" id="pnav" aria-label="Jump to project">
+    <ol>
+      <li><a href="#focus-quest"><span class="pnav__num">01</span><span class="pnav__name">Focus Quest</span></a></li>
+      <li><a href="#kirishield"><span class="pnav__num">02</span><span class="pnav__name">KiriShield</span></a></li>
+      <li><a href="#twenty1-studio"><span class="pnav__num">03</span><span class="pnav__name">Twenty1 Studio</span></a></li>
+      <li><a href="#techfoundation"><span class="pnav__num">04</span><span class="pnav__name">TechFoundation</span></a></li>
+      <li><a href="#stuco-platform"><span class="pnav__num">05</span><span class="pnav__name">STUCO Platform</span></a></li>
+    </ol>
+  </nav>
+
   <!-- =====================================================
        CASE STUDIES
        Template: Problem → Idea → Design → Development →
@@ -109,31 +121,91 @@
       <p class="case__hook reveal">A gamified study-planning app that helps students organize their workload and build consistent study habits.</p>
       <ul class="tags"><li>FlutterFlow</li><li>Firebase</li><li>AI-assisted development</li></ul>
     </header>
-
-    <figure class="media reveal" data-label="assets/projects/focus-quest.jpg">
-      <img src="assets/projects/focus-quest.jpg" alt="Focus Quest app screens">
-    </figure>
-
-    <dl class="steps">
-      <div class="step reveal"><dt><span>01</span>Problem</dt>
-        <dd><p>Students juggle exams, assignments and activities, and it's hard to turn all of that into a plan you actually stick to.</p>
-        <p class="todo">Why did this problem matter to you? Was it something you dealt with yourself?</p></dd></div>
-      <div class="step reveal"><dt><span>02</span>Idea</dt>
-        <dd><p>A study planner that feels like a game. XP, badges and achievements reward consistency, and AI tailors each schedule to the person using it.</p></dd></div>
-      <div class="step reveal"><dt><span>03</span>Design</dt>
-        <dd><p>The app is built around a few core pieces:</p>
-        <ul><li>Student onboarding and a profile (name, birthday, education level)</li><li>Upcoming exams and exam input</li><li>Availability, so the plan fits around real life</li><li>Automated study scheduling</li><li>A study timer and reminders</li><li>XP, badges and achievements</li></ul>
-        <p class="todo">Any sketches, Figma screens or design decisions you want to show?</p></dd></div>
-      <div class="step reveal"><dt><span>04</span>Development</dt>
-        <dd><p>Built in FlutterFlow with Firebase behind it, using AI-assisted development throughout.</p>
-        <p class="todo">Which features are working right now, and which are still planned?</p></dd></div>
-      <div class="step reveal"><dt><span>05</span>Challenges</dt>
-        <dd><p class="todo">What was hardest to build, or what broke along the way?</p></dd></div>
-      <div class="step reveal"><dt><span>06</span>What I learned</dt>
-        <dd><p class="todo">What do you know now that you didn't before starting?</p></dd></div>
-      <div class="step reveal"><dt><span>07</span>What's next</dt>
-        <dd><p class="todo">What are you building next for Focus Quest?</p></dd></div>
-    </dl>
+    <!-- Story: words + photos/videos for each part.
+         Photos and videos go in assets/projects/focus-quest/ -->
+    <div class="pstory">
+    <article class="sstep sstep--lead">
+      <div class="sstep__text reveal">
+        <div class="sstep__head"><span class="sstep__num">01</span><h3 class="sstep__title">Problem</h3></div>
+        <div class="sstep__body">
+          <p class="sstep__lede">Students juggle exams, assignments and activities, and it's hard to turn all of that into a plan you actually stick to.</p>
+          <p class="todo">Why did this problem matter to you? Was it something you dealt with yourself?</p>
+        </div>
+      </div>
+      <figure class="media sstep__media wipe parallax" data-kind="photo" data-label="assets/projects/focus-quest/cover.jpg">
+        <img src="assets/projects/focus-quest/cover.jpg" alt="Focus Quest: cover" loading="lazy">
+      </figure>
+    </article>
+    <article class="sstep sstep--split">
+      <div class="sstep__text reveal">
+        <div class="sstep__head"><span class="sstep__num">02</span><h3 class="sstep__title">Idea</h3></div>
+        <div class="sstep__body">
+          <p class="sstep__lede">A study planner that feels like a game. XP, badges and achievements reward consistency, and AI tailors each schedule to the person using it.</p>
+        </div>
+      </div>
+      <figure class="media sstep__media wipe parallax" data-kind="photo" data-label="assets/projects/focus-quest/photo-1.jpg">
+        <img src="assets/projects/focus-quest/photo-1.jpg" alt="Focus Quest: photo 1" loading="lazy">
+      </figure>
+    </article>
+    <article class="sstep sstep--duo">
+      <div class="sstep__text reveal">
+        <div class="sstep__head"><span class="sstep__num">03</span><h3 class="sstep__title">Design</h3></div>
+        <div class="sstep__body">
+          <p class="sstep__lede">The app is built around a few core pieces:</p>
+          <ul><li>Student onboarding and a profile (name, birthday, education level)</li><li>Upcoming exams and exam input</li><li>Availability, so the plan fits around real life</li><li>Automated study scheduling</li><li>A study timer and reminders</li><li>XP, badges and achievements</li></ul>
+          <p class="todo">Any sketches, Figma screens or design decisions you want to show?</p>
+        </div>
+      </div>
+      <figure class="media sstep__media sstep__media--a wipe parallax" data-kind="photo" data-label="assets/projects/focus-quest/photo-2.jpg">
+        <img src="assets/projects/focus-quest/photo-2.jpg" alt="Focus Quest: photo 2" loading="lazy">
+      </figure>
+      <figure class="media sstep__media sstep__media--b wipe parallax" data-kind="photo" data-label="assets/projects/focus-quest/photo-3.jpg">
+        <img src="assets/projects/focus-quest/photo-3.jpg" alt="Focus Quest: photo 3" loading="lazy">
+      </figure>
+    </article>
+    <article class="sstep sstep--full">
+      <div class="sstep__text reveal">
+        <div class="sstep__head"><span class="sstep__num">04</span><h3 class="sstep__title">Development</h3></div>
+        <div class="sstep__body">
+          <p class="sstep__lede">Built in FlutterFlow with Firebase behind it, using AI-assisted development throughout.</p>
+          <p class="todo">Which features are working right now, and which are still planned?</p>
+        </div>
+      </div>
+      <figure class="media sstep__media wipe parallax" data-kind="video" data-label="assets/projects/focus-quest/video-1.mp4">
+        <video src="assets/projects/focus-quest/video-1.mp4" muted loop playsinline preload="metadata" aria-label="Focus Quest: video 1"></video>
+      </figure>
+    </article>
+    <article class="sstep sstep--flip">
+      <div class="sstep__text reveal">
+        <div class="sstep__head"><span class="sstep__num">05</span><h3 class="sstep__title">Challenges</h3></div>
+        <div class="sstep__body">
+          <p class="todo">What was hardest to build, or what broke along the way?</p>
+        </div>
+      </div>
+      <figure class="media sstep__media wipe parallax" data-kind="photo" data-label="assets/projects/focus-quest/photo-4.jpg">
+        <img src="assets/projects/focus-quest/photo-4.jpg" alt="Focus Quest: photo 4" loading="lazy">
+      </figure>
+    </article>
+    <article class="sstep sstep--statement">
+      <div class="sstep__text reveal">
+        <div class="sstep__head"><span class="sstep__num">06</span><h3 class="sstep__title">What I learned</h3></div>
+        <div class="sstep__body">
+          <p class="todo">What do you know now that you didn't before starting?</p>
+        </div>
+      </div>
+    </article>
+    <article class="sstep sstep--split">
+      <div class="sstep__text reveal">
+        <div class="sstep__head"><span class="sstep__num">07</span><h3 class="sstep__title">What's next</h3></div>
+        <div class="sstep__body">
+          <p class="todo">What are you building next for Focus Quest?</p>
+        </div>
+      </div>
+      <figure class="media sstep__media wipe parallax" data-kind="video" data-label="assets/projects/focus-quest/video-2.mp4">
+        <video src="assets/projects/focus-quest/video-2.mp4" muted loop playsinline preload="metadata" aria-label="Focus Quest: video 2"></video>
+      </figure>
+    </article>
+    </div>
   </section>
 
   <!-- 02 KiriShield -->
@@ -144,37 +216,97 @@
       <p class="case__hook reveal">An AI-powered Telegram bot that helps Cambodian elderly users spot scam messages and content that may be AI-generated.</p>
       <ul class="tags"><li>Telegram bot</li><li>Google Gemini</li><li>API integration</li></ul>
     </header>
-
-    <figure class="media reveal" data-label="assets/projects/kirishield.jpg">
-      <img src="assets/projects/kirishield.jpg" alt="KiriShield checking a message in Telegram">
-    </figure>
-
-    <dl class="steps">
-      <div class="step reveal"><dt><span>01</span>Problem</dt>
-        <dd><p>Scam messages, fake links and AI-generated videos and pictures are getting harder to tell apart from the real thing, and elderly people in Cambodia are often the ones targeted.</p>
-        <p class="todo">Did something specific make you start this? A family member, a story you heard?</p></dd></div>
-      <div class="step reveal"><dt><span>02</span>Idea</dt>
-        <dd><p>A bot you can forward something suspicious to (a text, a link, a video, a picture or a file) and get back a clear risk check.</p></dd></div>
-      <div class="step reveal"><dt><span>03</span>Design</dt>
-        <dd><p class="todo">Why Telegram? How did you design the replies so they're easy for older users to understand?</p></dd></div>
-      <div class="step reveal"><dt><span>04</span>Development</dt>
-        <dd><ul><li>Integrated Google's Gemini model to analyse messages</li><li>Built the API client integration</li><li>Fixed crashes caused by Telegram's entity parsing</li><li>Tested it against a range of real scam scenarios</li></ul>
-        <p class="mono" style="margin-top:12px">Test results: risk score per scenario</p>
-        <div class="results">
+    <!-- Story: words + photos/videos for each part.
+         Photos and videos go in assets/projects/kirishield/ -->
+    <div class="pstory">
+    <article class="sstep sstep--lead">
+      <div class="sstep__text reveal">
+        <div class="sstep__head"><span class="sstep__num">01</span><h3 class="sstep__title">Problem</h3></div>
+        <div class="sstep__body">
+          <p class="sstep__lede">Scam messages, fake links and AI-generated videos and pictures are getting harder to tell apart from the real thing, and elderly people in Cambodia are often the ones targeted.</p>
+          <p class="todo">Did something specific make you start this? A family member, a story you heard?</p>
+        </div>
+      </div>
+      <figure class="media sstep__media wipe parallax" data-kind="photo" data-label="assets/projects/kirishield/cover.jpg">
+        <img src="assets/projects/kirishield/cover.jpg" alt="KiriShield: cover" loading="lazy">
+      </figure>
+    </article>
+    <article class="sstep sstep--split">
+      <div class="sstep__text reveal">
+        <div class="sstep__head"><span class="sstep__num">02</span><h3 class="sstep__title">Idea</h3></div>
+        <div class="sstep__body">
+          <p class="sstep__lede">A bot you can forward something suspicious to (a text, a link, a video, a picture or a file) and get back a clear risk check.</p>
+        </div>
+      </div>
+      <figure class="media sstep__media wipe parallax" data-kind="photo" data-label="assets/projects/kirishield/photo-1.jpg">
+        <img src="assets/projects/kirishield/photo-1.jpg" alt="KiriShield: photo 1" loading="lazy">
+      </figure>
+    </article>
+    <article class="sstep sstep--duo">
+      <div class="sstep__text reveal">
+        <div class="sstep__head"><span class="sstep__num">03</span><h3 class="sstep__title">Design</h3></div>
+        <div class="sstep__body">
+          <p class="todo">Why Telegram? How did you design the replies so they're easy for older users to understand?</p>
+        </div>
+      </div>
+      <figure class="media sstep__media sstep__media--a wipe parallax" data-kind="photo" data-label="assets/projects/kirishield/photo-2.jpg">
+        <img src="assets/projects/kirishield/photo-2.jpg" alt="KiriShield: photo 2" loading="lazy">
+      </figure>
+      <figure class="media sstep__media sstep__media--b wipe parallax" data-kind="photo" data-label="assets/projects/kirishield/photo-3.jpg">
+        <img src="assets/projects/kirishield/photo-3.jpg" alt="KiriShield: photo 3" loading="lazy">
+      </figure>
+    </article>
+    <article class="sstep sstep--full">
+      <div class="sstep__text reveal">
+        <div class="sstep__head"><span class="sstep__num">04</span><h3 class="sstep__title">Development</h3></div>
+        <div class="sstep__body">
+          <ul><li>Integrated Google's Gemini model to analyse messages</li><li>Built the API client integration</li><li>Fixed crashes caused by Telegram's entity parsing</li><li>Tested it against a range of real scam scenarios</li></ul>
+          <p class="mono" style="margin-top:12px">Test results: risk score per scenario</p>
+          <div class="results">
           <div class="result"><span class="result__name">Lottery / prize scam</span><span class="result__score">~98%</span><span class="result__bar"><i style="--v:98%"></i></span></div>
           <div class="result"><span class="result__name">Fake ABA Bank identity update</span><span class="result__score">~98%</span><span class="result__bar"><i style="--v:98%"></i></span></div>
           <div class="result"><span class="result__name">E-commerce job scam</span><span class="result__score">~95%</span><span class="result__bar"><i style="--v:95%"></i></span></div>
           <div class="result"><span class="result__name">Mobile top-up reward scam</span><span class="result__score">~95%</span><span class="result__bar"><i style="--v:95%"></i></span></div>
           <div class="result"><span class="result__name">Legitimate family message</span><span class="result__score result__score--safe">0%</span><span class="result__bar"><i style="--v:0%"></i></span></div>
-        </div></dd></div>
-      <div class="step reveal"><dt><span>05</span>Challenges</dt>
-        <dd><p>Telegram's message formatting kept crashing the bot until the entity parsing was fixed. Phishing links were another one: the bot needed to read the link's domain properly before it could judge it, and that took some work to get right.</p>
-        <p class="todo">Anything else that was hard? Add or reword in your own voice.</p></dd></div>
-      <div class="step reveal"><dt><span>06</span>What I learned</dt>
-        <dd><p class="todo">What did building and testing KiriShield teach you?</p></dd></div>
-      <div class="step reveal"><dt><span>07</span>What's next</dt>
-        <dd><p class="todo">Plans for launching it or getting it to real users?</p></dd></div>
-    </dl>
+          </div>
+        </div>
+      </div>
+      <figure class="media sstep__media wipe parallax" data-kind="video" data-label="assets/projects/kirishield/video-1.mp4">
+        <video src="assets/projects/kirishield/video-1.mp4" muted loop playsinline preload="metadata" aria-label="KiriShield: video 1"></video>
+      </figure>
+    </article>
+    <article class="sstep sstep--flip">
+      <div class="sstep__text reveal">
+        <div class="sstep__head"><span class="sstep__num">05</span><h3 class="sstep__title">Challenges</h3></div>
+        <div class="sstep__body">
+          <p class="sstep__lede">Telegram's message formatting kept crashing the bot until the entity parsing was fixed. Phishing links were another one: the bot needed to read the link's domain properly before it could judge it, and that took some work to get right.</p>
+          <p class="todo">Anything else that was hard? Add or reword in your own voice.</p>
+        </div>
+      </div>
+      <figure class="media sstep__media wipe parallax" data-kind="photo" data-label="assets/projects/kirishield/photo-4.jpg">
+        <img src="assets/projects/kirishield/photo-4.jpg" alt="KiriShield: photo 4" loading="lazy">
+      </figure>
+    </article>
+    <article class="sstep sstep--statement">
+      <div class="sstep__text reveal">
+        <div class="sstep__head"><span class="sstep__num">06</span><h3 class="sstep__title">What I learned</h3></div>
+        <div class="sstep__body">
+          <p class="todo">What did building and testing KiriShield teach you?</p>
+        </div>
+      </div>
+    </article>
+    <article class="sstep sstep--split">
+      <div class="sstep__text reveal">
+        <div class="sstep__head"><span class="sstep__num">07</span><h3 class="sstep__title">What's next</h3></div>
+        <div class="sstep__body">
+          <p class="todo">Plans for launching it or getting it to real users?</p>
+        </div>
+      </div>
+      <figure class="media sstep__media wipe parallax" data-kind="video" data-label="assets/projects/kirishield/video-2.mp4">
+        <video src="assets/projects/kirishield/video-2.mp4" muted loop playsinline preload="metadata" aria-label="KiriShield: video 2"></video>
+      </figure>
+    </article>
+    </div>
   </section>
 
   <!-- 03 Twenty1 Studio -->
@@ -185,29 +317,89 @@
       <p class="case__hook reveal">A small online business I co-founded, selling squishies for kids.</p>
       <ul class="tags"><li>Co-founder</li><li>Branding</li><li>Social media</li><li>Website</li></ul>
     </header>
-
-    <figure class="media reveal" data-label="assets/projects/twenty1.jpg">
-      <img src="assets/projects/twenty1.jpg" alt="Twenty1 Studio branding and shop">
-    </figure>
-
-    <dl class="steps">
-      <div class="step reveal"><dt><span>01</span>Problem</dt>
-        <dd><p class="todo">What gap did you see? Why squishies, and why kids?</p></dd></div>
-      <div class="step reveal"><dt><span>02</span>Idea</dt>
-        <dd><p class="todo">How did you and your co-founders decide to start it?</p></dd></div>
-      <div class="step reveal"><dt><span>03</span>Design</dt>
-        <dd><p>I handled the branding and the social media.</p>
-        <p class="todo">What does the brand look like, and how did you come up with it?</p></dd></div>
-      <div class="step reveal"><dt><span>04</span>Development</dt>
-        <dd><p>I built the website people use to shop.</p>
-        <p class="todo">What did you build it with? Add a link if it's still up.</p></dd></div>
-      <div class="step reveal"><dt><span>05</span>Challenges</dt>
-        <dd><p class="todo">What was harder than expected about running a real business?</p></dd></div>
-      <div class="step reveal"><dt><span>06</span>What I learned</dt>
-        <dd><p class="todo">What did it teach you about business and entrepreneurship?</p></dd></div>
-      <div class="step reveal"><dt><span>07</span>What's next</dt>
-        <dd><p class="todo">Is it still running? What's next for it?</p></dd></div>
-    </dl>
+    <!-- Story: words + photos/videos for each part.
+         Photos and videos go in assets/projects/twenty1-studio/ -->
+    <div class="pstory">
+    <article class="sstep sstep--lead">
+      <div class="sstep__text reveal">
+        <div class="sstep__head"><span class="sstep__num">01</span><h3 class="sstep__title">Problem</h3></div>
+        <div class="sstep__body">
+          <p class="todo">What gap did you see? Why squishies, and why kids?</p>
+        </div>
+      </div>
+      <figure class="media sstep__media wipe parallax" data-kind="photo" data-label="assets/projects/twenty1-studio/cover.jpg">
+        <img src="assets/projects/twenty1-studio/cover.jpg" alt="Twenty1 Studio: cover" loading="lazy">
+      </figure>
+    </article>
+    <article class="sstep sstep--split">
+      <div class="sstep__text reveal">
+        <div class="sstep__head"><span class="sstep__num">02</span><h3 class="sstep__title">Idea</h3></div>
+        <div class="sstep__body">
+          <p class="todo">How did you and your co-founders decide to start it?</p>
+        </div>
+      </div>
+      <figure class="media sstep__media wipe parallax" data-kind="photo" data-label="assets/projects/twenty1-studio/photo-1.jpg">
+        <img src="assets/projects/twenty1-studio/photo-1.jpg" alt="Twenty1 Studio: photo 1" loading="lazy">
+      </figure>
+    </article>
+    <article class="sstep sstep--duo">
+      <div class="sstep__text reveal">
+        <div class="sstep__head"><span class="sstep__num">03</span><h3 class="sstep__title">Design</h3></div>
+        <div class="sstep__body">
+          <p class="sstep__lede">I handled the branding and the social media.</p>
+          <p class="todo">What does the brand look like, and how did you come up with it?</p>
+        </div>
+      </div>
+      <figure class="media sstep__media sstep__media--a wipe parallax" data-kind="photo" data-label="assets/projects/twenty1-studio/photo-2.jpg">
+        <img src="assets/projects/twenty1-studio/photo-2.jpg" alt="Twenty1 Studio: photo 2" loading="lazy">
+      </figure>
+      <figure class="media sstep__media sstep__media--b wipe parallax" data-kind="photo" data-label="assets/projects/twenty1-studio/photo-3.jpg">
+        <img src="assets/projects/twenty1-studio/photo-3.jpg" alt="Twenty1 Studio: photo 3" loading="lazy">
+      </figure>
+    </article>
+    <article class="sstep sstep--full">
+      <div class="sstep__text reveal">
+        <div class="sstep__head"><span class="sstep__num">04</span><h3 class="sstep__title">Development</h3></div>
+        <div class="sstep__body">
+          <p class="sstep__lede">I built the website people use to shop.</p>
+          <p class="todo">What did you build it with? Add a link if it's still up.</p>
+        </div>
+      </div>
+      <figure class="media sstep__media wipe parallax" data-kind="video" data-label="assets/projects/twenty1-studio/video-1.mp4">
+        <video src="assets/projects/twenty1-studio/video-1.mp4" muted loop playsinline preload="metadata" aria-label="Twenty1 Studio: video 1"></video>
+      </figure>
+    </article>
+    <article class="sstep sstep--flip">
+      <div class="sstep__text reveal">
+        <div class="sstep__head"><span class="sstep__num">05</span><h3 class="sstep__title">Challenges</h3></div>
+        <div class="sstep__body">
+          <p class="todo">What was harder than expected about running a real business?</p>
+        </div>
+      </div>
+      <figure class="media sstep__media wipe parallax" data-kind="photo" data-label="assets/projects/twenty1-studio/photo-4.jpg">
+        <img src="assets/projects/twenty1-studio/photo-4.jpg" alt="Twenty1 Studio: photo 4" loading="lazy">
+      </figure>
+    </article>
+    <article class="sstep sstep--statement">
+      <div class="sstep__text reveal">
+        <div class="sstep__head"><span class="sstep__num">06</span><h3 class="sstep__title">What I learned</h3></div>
+        <div class="sstep__body">
+          <p class="todo">What did it teach you about business and entrepreneurship?</p>
+        </div>
+      </div>
+    </article>
+    <article class="sstep sstep--split">
+      <div class="sstep__text reveal">
+        <div class="sstep__head"><span class="sstep__num">07</span><h3 class="sstep__title">What's next</h3></div>
+        <div class="sstep__body">
+          <p class="todo">Is it still running? What's next for it?</p>
+        </div>
+      </div>
+      <figure class="media sstep__media wipe parallax" data-kind="video" data-label="assets/projects/twenty1-studio/video-2.mp4">
+        <video src="assets/projects/twenty1-studio/video-2.mp4" muted loop playsinline preload="metadata" aria-label="Twenty1 Studio: video 2"></video>
+      </figure>
+    </article>
+    </div>
   </section>
 
   <!-- 04 TechFoundation -->
@@ -218,28 +410,88 @@
       <p class="case__hook reveal">Free weekly tech classes, co-founded with friends, to bring our elderly community back into the loop with the rest of us.</p>
       <ul class="tags"><li>Co-founder</li><li>Canva</li><li>CapCut</li><li>AI tools</li><li>Digital security</li></ul>
     </header>
-
-    <figure class="media reveal" data-label="assets/projects/techfoundation.jpg">
-      <img src="assets/projects/techfoundation.jpg" alt="A TechFoundation class">
-    </figure>
-
-    <dl class="steps">
-      <div class="step reveal"><dt><span>01</span>Problem</dt>
-        <dd><p>Technology moves fast, and a lot of older people in our community get left out of tools the rest of us use every day.</p></dd></div>
-      <div class="step reveal"><dt><span>02</span>Idea</dt>
-        <dd><p>A free digital literacy initiative covering Canva, CapCut, AI and staying safe online.</p></dd></div>
-      <div class="step reveal"><dt><span>03</span>Design</dt>
-        <dd><p>A weekly online class, plus tips-and-tricks posts, posters and videos shared between sessions.</p>
-        <p class="todo">How often do the tips posts go out? (Your notes say both "weekly" and "every other day".)</p></dd></div>
-      <div class="step reveal"><dt><span>04</span>Development</dt>
-        <dd><p class="todo">How did you find your first learners? How many people come?</p></dd></div>
-      <div class="step reveal"><dt><span>05</span>Challenges</dt>
-        <dd><p class="todo">What's hard about teaching tech to people who didn't grow up with it?</p></dd></div>
-      <div class="step reveal"><dt><span>06</span>What I learned</dt>
-        <dd><p class="todo">What have your learners taught you?</p></dd></div>
-      <div class="step reveal"><dt><span>07</span>What's next</dt>
-        <dd><p class="todo">Where do you want TechFoundation to go?</p></dd></div>
-    </dl>
+    <!-- Story: words + photos/videos for each part.
+         Photos and videos go in assets/projects/techfoundation/ -->
+    <div class="pstory">
+    <article class="sstep sstep--lead">
+      <div class="sstep__text reveal">
+        <div class="sstep__head"><span class="sstep__num">01</span><h3 class="sstep__title">Problem</h3></div>
+        <div class="sstep__body">
+          <p class="sstep__lede">Technology moves fast, and a lot of older people in our community get left out of tools the rest of us use every day.</p>
+        </div>
+      </div>
+      <figure class="media sstep__media wipe parallax" data-kind="photo" data-label="assets/projects/techfoundation/cover.jpg">
+        <img src="assets/projects/techfoundation/cover.jpg" alt="TechFoundation: cover" loading="lazy">
+      </figure>
+    </article>
+    <article class="sstep sstep--split">
+      <div class="sstep__text reveal">
+        <div class="sstep__head"><span class="sstep__num">02</span><h3 class="sstep__title">Idea</h3></div>
+        <div class="sstep__body">
+          <p class="sstep__lede">A free digital literacy initiative covering Canva, CapCut, AI and staying safe online.</p>
+        </div>
+      </div>
+      <figure class="media sstep__media wipe parallax" data-kind="photo" data-label="assets/projects/techfoundation/photo-1.jpg">
+        <img src="assets/projects/techfoundation/photo-1.jpg" alt="TechFoundation: photo 1" loading="lazy">
+      </figure>
+    </article>
+    <article class="sstep sstep--duo">
+      <div class="sstep__text reveal">
+        <div class="sstep__head"><span class="sstep__num">03</span><h3 class="sstep__title">Design</h3></div>
+        <div class="sstep__body">
+          <p class="sstep__lede">A weekly online class, plus tips-and-tricks posts, posters and videos shared between sessions.</p>
+          <p class="todo">How often do the tips posts go out? (Your notes say both "weekly" and "every other day".)</p>
+        </div>
+      </div>
+      <figure class="media sstep__media sstep__media--a wipe parallax" data-kind="photo" data-label="assets/projects/techfoundation/photo-2.jpg">
+        <img src="assets/projects/techfoundation/photo-2.jpg" alt="TechFoundation: photo 2" loading="lazy">
+      </figure>
+      <figure class="media sstep__media sstep__media--b wipe parallax" data-kind="photo" data-label="assets/projects/techfoundation/photo-3.jpg">
+        <img src="assets/projects/techfoundation/photo-3.jpg" alt="TechFoundation: photo 3" loading="lazy">
+      </figure>
+    </article>
+    <article class="sstep sstep--full">
+      <div class="sstep__text reveal">
+        <div class="sstep__head"><span class="sstep__num">04</span><h3 class="sstep__title">Development</h3></div>
+        <div class="sstep__body">
+          <p class="todo">How did you find your first learners? How many people come?</p>
+        </div>
+      </div>
+      <figure class="media sstep__media wipe parallax" data-kind="video" data-label="assets/projects/techfoundation/video-1.mp4">
+        <video src="assets/projects/techfoundation/video-1.mp4" muted loop playsinline preload="metadata" aria-label="TechFoundation: video 1"></video>
+      </figure>
+    </article>
+    <article class="sstep sstep--flip">
+      <div class="sstep__text reveal">
+        <div class="sstep__head"><span class="sstep__num">05</span><h3 class="sstep__title">Challenges</h3></div>
+        <div class="sstep__body">
+          <p class="todo">What's hard about teaching tech to people who didn't grow up with it?</p>
+        </div>
+      </div>
+      <figure class="media sstep__media wipe parallax" data-kind="photo" data-label="assets/projects/techfoundation/photo-4.jpg">
+        <img src="assets/projects/techfoundation/photo-4.jpg" alt="TechFoundation: photo 4" loading="lazy">
+      </figure>
+    </article>
+    <article class="sstep sstep--statement">
+      <div class="sstep__text reveal">
+        <div class="sstep__head"><span class="sstep__num">06</span><h3 class="sstep__title">What I learned</h3></div>
+        <div class="sstep__body">
+          <p class="todo">What have your learners taught you?</p>
+        </div>
+      </div>
+    </article>
+    <article class="sstep sstep--split">
+      <div class="sstep__text reveal">
+        <div class="sstep__head"><span class="sstep__num">07</span><h3 class="sstep__title">What's next</h3></div>
+        <div class="sstep__body">
+          <p class="todo">Where do you want TechFoundation to go?</p>
+        </div>
+      </div>
+      <figure class="media sstep__media wipe parallax" data-kind="video" data-label="assets/projects/techfoundation/video-2.mp4">
+        <video src="assets/projects/techfoundation/video-2.mp4" muted loop playsinline preload="metadata" aria-label="TechFoundation: video 2"></video>
+      </figure>
+    </article>
+    </div>
   </section>
 
   <!-- 05 STUCO Opportunity Platform -->
@@ -250,23 +502,75 @@
       <p class="case__hook reveal">A digital platform for our school, putting events and opportunities in one place.</p>
       <ul class="tags"><li>Concept</li><li>AI extraction</li><li>Admin approval</li></ul>
     </header>
-
-    <dl class="steps">
-      <div class="step reveal"><dt><span>01</span>Problem</dt>
-        <dd><p class="todo">How do students find out about events and opportunities right now, and what's wrong with that?</p></dd></div>
-      <div class="step reveal"><dt><span>02</span>Idea</dt>
-        <dd><p>One platform with school events, an opportunity board, and a way for anyone to submit opportunities they find.</p></dd></div>
-      <div class="step reveal"><dt><span>03</span>Design</dt>
-        <dd><ul><li>School events calendar</li><li>Opportunity board and submissions</li><li>AI-assisted extraction and verification of submitted opportunities</li><li>Admin approval before anything goes live</li><li>Possible Gmail notifications and subscriptions</li></ul></dd></div>
-      <div class="step reveal"><dt><span>04</span>Development</dt>
-        <dd><p class="todo">What's built so far?</p></dd></div>
-      <div class="step reveal"><dt><span>05</span>Challenges</dt>
-        <dd><p class="todo">What's the hardest part of designing it?</p></dd></div>
-      <div class="step reveal"><dt><span>06</span>What I learned</dt>
-        <dd><p class="todo">What has planning it taught you so far?</p></dd></div>
-      <div class="step reveal"><dt><span>07</span>What's next</dt>
-        <dd><p class="todo">When do you hope to launch it?</p></dd></div>
-    </dl>
+    <!-- Story: words + photos/videos for each part.
+         Photos and videos go in assets/projects/stuco-platform/ -->
+    <div class="pstory">
+    <article class="sstep sstep--plain">
+      <div class="sstep__text reveal">
+        <div class="sstep__head"><span class="sstep__num">01</span><h3 class="sstep__title">Problem</h3></div>
+        <div class="sstep__body">
+          <p class="todo">How do students find out about events and opportunities right now, and what's wrong with that?</p>
+        </div>
+      </div>
+    </article>
+    <article class="sstep sstep--split">
+      <div class="sstep__text reveal">
+        <div class="sstep__head"><span class="sstep__num">02</span><h3 class="sstep__title">Idea</h3></div>
+        <div class="sstep__body">
+          <p class="sstep__lede">One platform with school events, an opportunity board, and a way for anyone to submit opportunities they find.</p>
+        </div>
+      </div>
+      <figure class="media sstep__media wipe parallax" data-kind="photo" data-label="assets/projects/stuco-platform/photo-1.jpg">
+        <img src="assets/projects/stuco-platform/photo-1.jpg" alt="STUCO Opportunity Platform: photo 1" loading="lazy">
+      </figure>
+    </article>
+    <article class="sstep sstep--duo">
+      <div class="sstep__text reveal">
+        <div class="sstep__head"><span class="sstep__num">03</span><h3 class="sstep__title">Design</h3></div>
+        <div class="sstep__body">
+          <ul><li>School events calendar</li><li>Opportunity board and submissions</li><li>AI-assisted extraction and verification of submitted opportunities</li><li>Admin approval before anything goes live</li><li>Possible Gmail notifications and subscriptions</li></ul>
+        </div>
+      </div>
+      <figure class="media sstep__media sstep__media--a wipe parallax" data-kind="photo" data-label="assets/projects/stuco-platform/photo-2.jpg">
+        <img src="assets/projects/stuco-platform/photo-2.jpg" alt="STUCO Opportunity Platform: photo 2" loading="lazy">
+      </figure>
+      <figure class="media sstep__media sstep__media--b wipe parallax" data-kind="photo" data-label="assets/projects/stuco-platform/photo-3.jpg">
+        <img src="assets/projects/stuco-platform/photo-3.jpg" alt="STUCO Opportunity Platform: photo 3" loading="lazy">
+      </figure>
+    </article>
+    <article class="sstep sstep--plain">
+      <div class="sstep__text reveal">
+        <div class="sstep__head"><span class="sstep__num">04</span><h3 class="sstep__title">Development</h3></div>
+        <div class="sstep__body">
+          <p class="todo">What's built so far?</p>
+        </div>
+      </div>
+    </article>
+    <article class="sstep sstep--plain">
+      <div class="sstep__text reveal">
+        <div class="sstep__head"><span class="sstep__num">05</span><h3 class="sstep__title">Challenges</h3></div>
+        <div class="sstep__body">
+          <p class="todo">What's the hardest part of designing it?</p>
+        </div>
+      </div>
+    </article>
+    <article class="sstep sstep--statement">
+      <div class="sstep__text reveal">
+        <div class="sstep__head"><span class="sstep__num">06</span><h3 class="sstep__title">What I learned</h3></div>
+        <div class="sstep__body">
+          <p class="todo">What has planning it taught you so far?</p>
+        </div>
+      </div>
+    </article>
+    <article class="sstep sstep--plain">
+      <div class="sstep__text reveal">
+        <div class="sstep__head"><span class="sstep__num">07</span><h3 class="sstep__title">What's next</h3></div>
+        <div class="sstep__body">
+          <p class="todo">When do you hope to launch it?</p>
+        </div>
+      </div>
+    </article>
+    </div>
   </section>
 
   <!-- Lighter-weight work -->
