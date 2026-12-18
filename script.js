@@ -863,6 +863,10 @@ document.querySelectorAll('.site-preview[data-site]').forEach((box) => {
 
   const fit = () => {
     if (!frame) return;
+    if (box.dataset.fit === 'none') { // things like slide decks size themselves
+      frame.style.width = '100%'; frame.style.height = '100%'; frame.style.transform = 'none';
+      return;
+    }
     const w = screen.clientWidth;
     const narrow = w < 560; // on phones show the site's own phone layout
     const base = narrow ? w : DESKTOP;
@@ -872,12 +876,19 @@ document.querySelectorAll('.site-preview[data-site]').forEach((box) => {
     frame.style.transform = `scale(${scale})`;
   };
 
+  // no cover picture yet? show a plain coloured screen instead of a broken image
+  const cover = screen.querySelector('img');
+  const noCover = () => { cover?.remove(); box.classList.add('no-cover'); };
+  if (cover) { if (cover.complete && cover.naturalWidth === 0) noCover(); else cover.addEventListener('error', noCover); }
+
   btn?.addEventListener('click', () => {
     if (frame) return;
     frame = document.createElement('iframe');
     frame.src = box.dataset.site;
     frame.title = `Live website: ${box.querySelector('.site-preview__url')?.textContent || ''}`;
     frame.loading = 'eager';
+    frame.allow = 'fullscreen';
+    frame.allowFullscreen = true;
     frame.addEventListener('load', () => box.classList.add('is-live'));
     screen.appendChild(frame);
     box.classList.add('is-loading');

@@ -49,7 +49,7 @@ const CHAT_FAQ = [
   {
     id: 'scamsafe',
     keys: 'scamsafe scam safe youth founders summit yfs pitch competition won first place 1st cybersecurity singapore',
-    answer: `<b>ScamSafe</b> is an AI scam-awareness concept for checking suspicious screenshots, videos and texts. It won <b>1st Place at Youth Founders Summit Cambodia 2026</b> and earned an invitation to Youth Founders Summit Singapore. It's still a concept, so not every pitched feature is built yet. <a href="projects.html#scamsafe">Full story →</a>`,
+    answer: `<b>ScamSafe</b> is an AI scam-awareness concept for checking suspicious screenshots, videos and texts. It won <b>1st Place at Youth Founders Summit Cambodia 2026</b> and earned an invitation to Youth Founders Summit Singapore. There's an early demo and the pitch deck on the <a href="projects.html#scamsafe">Projects page →</a> Not every pitched feature is built yet.`,
   },
   {
     id: 'twenty1', chip: 'Tell me about Twenty1 Studio',
@@ -59,7 +59,7 @@ const CHAT_FAQ = [
   {
     id: 'eagle',
     keys: 'eagle bookings booking rooms room reserve',
-    answer: `<b>Eagle Bookings</b> is a room-booking platform she's building as Student Council President, so the around 40 clubs at her school can reserve meeting spaces more easily. It's still in development and not used schoolwide yet. <a href="projects.html#eagle-bookings">More →</a>`,
+    answer: `<b>Eagle Bookings</b> is a room-booking platform she's building as Student Council President, so the around 40 clubs at her school can reserve meeting spaces more easily. It's still in development and not used schoolwide yet, but you can try a preview on the <a href="projects.html#eagle-bookings">Projects page →</a>`,
   },
   {
     id: 'focus',
