@@ -186,6 +186,7 @@ const MUSIC_CARD = {
         }
         sync();
         w.addEventListener('hashchange', sync);
+        shareDockHeight();
       });
       document.body.appendChild(frame);
     };
@@ -227,9 +228,23 @@ const MUSIC_CARD = {
         if (act === 'close') { controller?.pause(); playing = false; dock.hidden = true; notify(); }
       });
       document.body.appendChild(dock);
+      new ResizeObserver(() => shareDockHeight()).observe(dock);
+      window.addEventListener('resize', () => shareDockHeight());
     }
 
+    // tell the page inside the frame how tall the player is, so things
+    // pinned to the bottom on phones (like the chat button) can move up
+    const shareDockHeight = () => {
+      try {
+        const h = dock && !dock.hidden && window.matchMedia('(max-width: 600px)').matches ? dock.offsetHeight + 12 : 0;
+        const d = frame?.contentDocument?.documentElement;
+        if (d) d.style.setProperty('--dock-h', `${h}px`);
+        root.style.setProperty('--dock-h', `${h}px`);
+      } catch (e) { /* left the site */ }
+    };
+
     function updateDock() {
+      shareDockHeight();
       if (!dock) return;
       const t = state().track;
       dock.querySelector('.music-dock__race').textContent = t ? (t.race || t.song) : '';

@@ -627,6 +627,7 @@ if (hasCursor && !prefersReducedMotion) {
   document.querySelectorAll(selector).forEach((el) => {
     // skip pictures that sit inside a card that already tilts
     if (el.matches('.media') && el.parentElement.closest('.project-card, .mcard, .pcard, .hl-card')) return;
+    if (el.matches('.site-preview')) return; // a live website: keep it still so it's easy to use
     const inCarousel = el.parentElement.classList.contains('carousel__track');
     el.classList.add('tilt');
 
@@ -846,4 +847,41 @@ document.querySelectorAll('.phone[data-clips]').forEach((phone) => {
     if (!v) return;
     if (entry.isIntersecting) v.play().catch(() => {}); else v.pause();
   }, { threshold: 0.3 }).observe(phone);
+});
+
+
+// ===== Live website previews (Projects) =====
+// A .site-preview shows a cover picture until someone presses "Try the live
+// site". Then the real website loads inside it, drawn at desktop size and
+// scaled down to fit, so it looks like a little browser window.
+// "Full screen" opens the actual website in a new tab.
+document.querySelectorAll('.site-preview[data-site]').forEach((box) => {
+  const screen = box.querySelector('.site-preview__screen');
+  const btn = box.querySelector('.site-preview__load');
+  const DESKTOP = 1280; // the width the website thinks it has
+  let frame = null;
+
+  const fit = () => {
+    if (!frame) return;
+    const w = screen.clientWidth;
+    const narrow = w < 560; // on phones show the site's own phone layout
+    const base = narrow ? w : DESKTOP;
+    const scale = w / base;
+    frame.style.width = `${base}px`;
+    frame.style.height = `${screen.clientHeight / scale}px`;
+    frame.style.transform = `scale(${scale})`;
+  };
+
+  btn?.addEventListener('click', () => {
+    if (frame) return;
+    frame = document.createElement('iframe');
+    frame.src = box.dataset.site;
+    frame.title = `Live website: ${box.querySelector('.site-preview__url')?.textContent || ''}`;
+    frame.loading = 'eager';
+    frame.addEventListener('load', () => box.classList.add('is-live'));
+    screen.appendChild(frame);
+    box.classList.add('is-loading');
+    fit();
+    new ResizeObserver(fit).observe(screen);
+  });
 });
