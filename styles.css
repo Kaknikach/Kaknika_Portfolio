@@ -3247,3 +3247,142 @@ html:has(.pcols) { scroll-snap-type: y proximity; }
   color: rgba(255, 255, 255, 0.6);
 }
 @media (prefers-reduced-motion: reduce) { .phone__clip { transition: none; } }
+
+/* carousel stopped on a clicked card: the card settles smoothly, no cursor steering */
+.carousel.is-locked .carousel__track { cursor: pointer; }
+.carousel.is-locked .carousel__track > .is-current { cursor: pointer; }
+
+/* play button on the Race Day cover: plays every song clip from #1 */
+.playlist__cover { position: relative; }
+.playlist__play {
+  position: absolute; right: 10px; top: 10px;
+  width: 46px; height: 46px; border-radius: 50%; border: 0; cursor: pointer;
+  display: grid; place-items: center;
+  background: #0A0A0F; color: #fff;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+  opacity: 0.92; transform: translateY(4px) scale(0.94);
+  transition: transform 0.25s ease, opacity 0.25s ease, box-shadow 0.25s ease;
+}
+.playlist__cover:hover .playlist__play, .playlist__play:focus-visible, .playlist.is-running .playlist__play {
+  opacity: 1; transform: none;
+}
+.playlist__play:hover { transform: scale(1.07); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45); }
+.playlist__play:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+.playlist__play svg { width: 20px; height: 20px; fill: currentColor; }
+.playlist__play .i-pause { display: none; }
+.playlist.is-running .playlist__play .i-play { display: none; }
+.playlist.is-running .playlist__play .i-pause { display: block; }
+@media (max-width: 600px) { .playlist__play { width: 38px; height: 38px; right: 7px; top: 7px; } .playlist__play svg { width: 16px; height: 16px; } }
+
+/* =========================================================
+   Music that keeps playing across pages (music.js)
+   ========================================================= */
+/* the shell: the site runs inside this frame once music starts */
+.site-frame {
+  position: fixed; inset: 0; width: 100%; height: 100%;
+  border: 0; z-index: 900; background: var(--bg);
+  opacity: 0; pointer-events: none;
+}
+html.is-shell, html.is-shell body { overflow: hidden; height: 100%; }
+html.is-shell .site-frame { opacity: 1; pointer-events: auto; }
+
+/* shared glass for the docked player and the welcome card */
+.music-dock, .music-card {
+  position: fixed; right: 20px; bottom: 20px; z-index: 1000;
+  width: min(370px, calc(100vw - 24px));
+  border-radius: 22px;
+  color: var(--text);
+  background-color: var(--glass);
+  background-image: var(--lg-fill);
+  -webkit-backdrop-filter: blur(18px) saturate(200%);
+          backdrop-filter: blur(18px) saturate(200%);
+  box-shadow: var(--lg-depth), 0 24px 60px -20px rgba(0, 0, 0, 0.55);
+  isolation: isolate;
+}
+.music-dock::before, .music-card::before {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1.2px;
+  background: var(--lg-rim);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  pointer-events: none;
+}
+[data-theme="light"] :is(.music-dock, .music-card) {
+  border: 2px solid color-mix(in srgb, var(--green) 55%, transparent);
+  box-shadow: 0 22px 50px -18px rgba(8, 60, 40, 0.45);
+}
+
+/* ---- docked player ---- */
+.music-dock { padding: 10px 10px 10px; animation: dock-in 0.5s cubic-bezier(.2, .9, .3, 1.2) both; }
+.music-dock[hidden] { display: none; }
+@keyframes dock-in { from { opacity: 0; transform: translateY(24px) scale(0.96); } }
+.music-dock__top { display: flex; align-items: center; gap: 6px; padding: 2px 2px 8px 6px; }
+.music-dock__now { flex: 1; min-width: 0; display: grid; line-height: 1.25; }
+.music-dock__now .mono { font-family: 'Martian Mono', monospace; font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--green); }
+.music-dock__race { font-size: 0.86rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.music-dock__eq, .music-card__eq { display: flex; align-items: flex-end; gap: 3px; height: 16px; margin-right: 4px; }
+.music-dock__eq i, .music-card__eq i { width: 3px; height: 100%; background: var(--green); border-radius: 2px; transform-origin: bottom; animation: mdeq 0.8s ease-in-out infinite alternate; }
+.music-dock__eq i:nth-child(2), .music-card__eq i:nth-child(2) { animation-delay: -0.3s; }
+.music-dock__eq i:nth-child(3), .music-card__eq i:nth-child(3) { animation-delay: -0.55s; }
+.music-card__eq i:nth-child(4) { animation-delay: -0.15s; }
+.music-dock:not(.is-playing) .music-dock__eq i { animation-play-state: paused; transform: scaleY(0.3); }
+@keyframes mdeq { from { transform: scaleY(0.25); } to { transform: scaleY(1); } }
+.music-dock__btn {
+  flex: none; width: 32px; height: 32px; border-radius: 50%;
+  display: grid; place-items: center; cursor: pointer;
+  border: 0; background: transparent; color: var(--text);
+  transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+.music-dock__btn:hover { background: color-mix(in srgb, var(--text) 10%, transparent); color: var(--green); }
+.music-dock__btn:active { transform: scale(0.9); }
+.music-dock__btn:focus-visible { outline: 2px solid var(--green); outline-offset: 1px; }
+.music-dock__btn svg { width: 18px; height: 18px; fill: currentColor; }
+.music-dock__embed { border-radius: 14px; overflow: hidden; height: 80px; transition: height 0.35s ease, opacity 0.25s ease; }
+.music-dock__embed iframe { display: block; border: 0; }
+.music-dock.is-small { width: auto; max-width: min(370px, calc(100vw - 24px)); }
+.music-dock.is-small .music-dock__top { padding-bottom: 2px; }
+.music-dock.is-small .music-dock__embed { height: 0; opacity: 0; }
+
+/* ---- welcome card ---- */
+.music-card {
+  padding: 22px 22px 20px;
+  opacity: 0; transform: translateY(30px) scale(0.97);
+  transition: opacity 0.5s ease, transform 0.6s cubic-bezier(.2, .9, .3, 1.15);
+}
+.music-card.is-in { opacity: 1; transform: none; }
+.music-card .mono { display: inline-block; margin-top: 12px; font-family: 'Martian Mono', monospace; font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--green); }
+.music-card h3 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 1.45rem; font-weight: 800; margin: 4px 0 8px; }
+.music-card p { color: var(--text-muted); font-size: 0.92rem; line-height: 1.55; margin: 0 0 18px; }
+.music-card__btns { display: flex; gap: 10px; align-items: center; }
+.music-card__play {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 11px 20px 11px 16px; border-radius: 999px; border: 0; cursor: pointer;
+  background: var(--green); color: #0A0A0F; font: 700 0.95rem 'Plus Jakarta Sans', sans-serif;
+  box-shadow: 0 10px 24px -10px color-mix(in srgb, var(--green) 80%, transparent);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+[data-theme="light"] .music-card__play { color: #fff; }
+.music-card__play:hover { transform: translateY(-2px) scale(1.03); }
+.music-card__play svg { width: 18px; height: 18px; fill: currentColor; }
+.music-card__skip {
+  padding: 11px 14px; border-radius: 999px; border: 0; cursor: pointer; background: transparent;
+  color: var(--text-muted); font: 600 0.9rem 'Plus Jakarta Sans', sans-serif;
+}
+.music-card__skip:hover { color: var(--text); background: color-mix(in srgb, var(--text) 8%, transparent); }
+.music-card__x {
+  position: absolute; top: 12px; right: 12px; width: 30px; height: 30px; border-radius: 50%;
+  display: grid; place-items: center; border: 0; cursor: pointer; background: transparent; color: var(--text-muted);
+}
+.music-card__x:hover { color: var(--text); background: color-mix(in srgb, var(--text) 8%, transparent); }
+.music-card__x svg { width: 16px; height: 16px; fill: currentColor; }
+.music-card :is(button):focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+
+@media (max-width: 600px) {
+  .music-dock, .music-card { right: 12px; left: 12px; bottom: 12px; width: auto; }
+  .music-dock.is-small { left: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .music-dock, .music-card { animation: none; transition: none; }
+  .music-dock__eq i, .music-card__eq i { animation: none; }
+}
+/* keep the card and player readable over photos */
+.music-dock, .music-card { background-color: color-mix(in srgb, var(--surface) 90%, transparent); }

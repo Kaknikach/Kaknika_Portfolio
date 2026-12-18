@@ -63,7 +63,6 @@
         <p>In 2025 I qualified for the Cambodian National Youth Running Team. Right now I'm training for a new 10K and 21K personal best.</p>
         <p>I've also started doing aquathlons: Top 4 at the Phnom Penh International Aquathlon in 2025, and Top 3 in my age category in 2026.</p>
         <p>Running has taught me discipline, consistency and mental endurance, mostly by making me show up on the days I didn't want to.</p>
-        <p class="todo">A line or two in your own words: what does running give you?</p>
       </div>
       <div class="figures reveal">
         <div><b>22:21</b><span>5K personal best</span></div>
@@ -83,66 +82,84 @@
             (looks like https://open.spotify.com/track/4uLU6hMCjMI75M1A2tKUQC)
          2. Paste the part after /track/ into data-spotify="..."
          3. Put "Song – Artist" in data-song="..."
-         Rows with a song become clickable and play it in the bar below. -->
-    <div class="playlist reveal">
+         Rows with a song become clickable. The music keeps playing on every
+         page (see music.js). -->
+    <div class="playlist reveal" id="playlist">
       <div class="playlist__head">
-        <div class="playlist__cover" aria-hidden="true"><span>RACE<br>DAY</span></div>
+        <div class="playlist__cover"><span aria-hidden="true">RACE<br>DAY</span><button class="playlist__play" type="button" aria-label="Play Race Day Highlights from the top"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5.5v13l11-6.5z"/><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button></div>
         <div class="playlist__meta">
           <span class="mono">Playlist</span>
-          <h3 class="playlist__title">Race Day</h3>
-          <p class="muted">Kaknika · 7 results · 2024–2026</p>
+          <h3 class="playlist__title">Race Day Highlights</h3>
+          <p class="muted">Kaknika · 10 results · 2024–2026</p>
         </div>
       </div>
       <div class="playlist__cols" aria-hidden="true"><span>#</span><span>Race</span><span>Distance</span><span>Result</span></div>
       <ol class="playlist__tracks">
-        <li class="track" data-spotify="" data-song="">
+        <li class="track" data-spotify="0FDzzruyVECATHXKHFs9eJ" data-song="A Sky Full of Stars – Coldplay">
           <span class="track__num"><span>1</span></span>
           <span class="track__title">Phnom Penh International Aquathlon<small>2026</small></span>
           <span class="track__dist">Aquathlon</span>
           <span class="track__result">Top 3 age cat.</span>
         </li>
-        <li class="track" data-spotify="" data-song="">
+        <li class="track" data-spotify="21YaOfHL08GQa3nnmVySbU" data-song="Don&#39;t Stop Me Now – Queen">
           <span class="track__num"><span>2</span></span>
-          <span class="track__title">Susu Phnom Penh City Run 5K<small>2026</small></span>
+          <span class="track__title">Amret Fun Run 5K<small>2026</small></span>
           <span class="track__dist">5K</span>
           <span class="track__result">Top 4 women</span>
         </li>
-        <li class="track" data-spotify="" data-song="">
+        <li class="track" data-spotify="7gaA3wERFkFkgivjwbSvkG" data-song="yes, and? – Ariana Grande">
           <span class="track__num"><span>3</span></span>
-          <span class="track__title">Phnom Penh International Aquathlon<small>2025</small></span>
-          <span class="track__dist">Aquathlon</span>
-          <span class="track__result">Top 4</span>
+          <span class="track__title">Phnom Penh City Run Part 2<small>2026</small></span>
+          <span class="track__dist">10K</span>
+          <span class="track__result">10th place</span>
         </li>
-        <li class="track" data-spotify="" data-song="">
+        <li class="track" data-spotify="2sFepQNyl1WjpROruP8bJ0" data-song="Housewife – Tate McRae">
           <span class="track__num"><span>4</span></span>
+          <span class="track__title">Women's Run 10K<small>2025</small></span>
+          <span class="track__dist">10K</span>
+          <span class="track__result">Top 10 women</span>
+        </li>
+        <li class="track" data-spotify="0mBREiw4ppCXccM7rsk2RC" data-song="Wavin&#39; Flag – K&#39;naan">
+          <span class="track__num"><span>5</span></span>
           <span class="track__title">Cambodian National Youth Running Team<small>2025</small></span>
           <span class="track__dist">Team trial</span>
           <span class="track__result">Qualified</span>
         </li>
-        <li class="track" data-spotify="" data-song="">
-          <span class="track__num"><span>5</span></span>
+        <li class="track" data-spotify="1rqqCSm0Qe4I9rUvWncaom" data-song="High Hopes – Panic! At The Disco">
+          <span class="track__num"><span>6</span></span>
           <span class="track__title">Romdoul Charity Run 8K<small>2025</small></span>
           <span class="track__dist">8K</span>
           <span class="track__result">Top 5 women</span>
         </li>
-        <li class="track" data-spotify="" data-song="">
-          <span class="track__num"><span>6</span></span>
+        <li class="track" data-spotify="1X1DWw2pcNZ8zSub3uhlNz" data-song="Hall of Fame – The Script ft. will.i.am">
+          <span class="track__num"><span>7</span></span>
           <span class="track__title">Susu Stride to Inspire 10K<small>2024</small></span>
           <span class="track__dist">10K</span>
-          <span class="track__result">1st age cat.</span>
+          <span class="track__result">1st age cat.<br>Top 8 women</span>
         </li>
-        <li class="track" data-spotify="" data-song="">
-          <span class="track__num"><span>7</span></span>
+        <li class="track" data-spotify="0WbMK4wrZ1wFSty9F7FCgu" data-song="Good Luck, Babe! – Chappell Roan">
+          <span class="track__num"><span>8</span></span>
           <span class="track__title">NISC Cross Country 4K<small>2024</small></span>
           <span class="track__dist">4K</span>
           <span class="track__result">1st age cat.</span>
+        </li>
+        <li class="track" data-spotify="42UBPzRMh5yyz0EDPr6fr1" data-song="Manchild – Sabrina Carpenter">
+          <span class="track__num"><span>9</span></span>
+          <span class="track__title">Sprint for Spin Fun Run 5K<small>2024</small></span>
+          <span class="track__dist">5K</span>
+          <span class="track__result">Top 7 women</span>
+        </li>
+        <li class="track" data-spotify="3rUGC1vUpkDG9CZFHMur1t" data-song="greedy – Tate McRae">
+          <span class="track__num"><span>10</span></span>
+          <span class="track__title">Phnom Penh International Half Marathon<small>2024</small></span>
+          <span class="track__dist">10K</span>
+          <span class="track__result">Top 24 women</span>
         </li>
       </ol>
       <div class="nowplaying">
         <span class="nowplaying__eq" aria-hidden="true"><i></i><i></i><i></i></span>
         <div class="nowplaying__text"><span class="mono">Now playing</span><b>Training for a new 10K and 21K personal best</b></div>
         <div class="nowplaying__bar" aria-hidden="true"><i></i></div>
-        <div class="nowplaying__player" id="npPlayer" hidden><div id="npEmbed"></div></div>
         <div class="nowplaying__pbs"><span>5K PB <b>22:21</b></span><span>10K PB <b>50:51</b></span></div>
       </div>
     </div>
@@ -247,5 +264,6 @@
 </footer>
 
 <script src="script.js"></script>
+<script src="music.js"></script>
 </body>
 </html>

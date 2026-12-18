@@ -469,6 +469,7 @@ document.querySelectorAll('[data-carousel]').forEach((carousel) => {
   const n = slides.length;
   let pos = 0;            // which slide is in the middle (can be in-between while following the cursor)
   let following = false; // true while the cursor is steering it
+  let locked = false;    // true after a card is clicked: it stays put until the cursor leaves
 
   slides.forEach((s) => s.classList.remove('reveal'));
 
@@ -516,11 +517,13 @@ document.querySelectorAll('[data-carousel]').forEach((carousel) => {
   if (hasCursor && !prefersReducedMotion) {
     let target = 0, raf = 0;
     const glide = () => {
+      if (locked) { raf = 0; return; }        // a click stopped it
       pos += (target - pos) * 0.12;
       layout();
       raf = Math.abs(target - pos) > 0.002 ? requestAnimationFrame(glide) : 0;
     };
     carousel.addEventListener('mousemove', (e) => {
+      if (locked) return;
       const r = carousel.getBoundingClientRect();
       const f = Math.min(1, Math.max(0, (e.clientX - r.left - r.width * 0.1) / (r.width * 0.8)));
       if (!following) { following = true; pos = ((pos % n) + n) % n; }
@@ -529,16 +532,24 @@ document.querySelectorAll('[data-carousel]').forEach((carousel) => {
       if (!raf) raf = requestAnimationFrame(glide);
     });
     carousel.addEventListener('mouseleave', () => {
-      carousel.classList.remove('is-following');
+      locked = false;
+      carousel.classList.remove('is-following', 'is-locked');
       cancelAnimationFrame(raf); raf = 0;
       go(Math.round(pos));
       restart();
     });
   }
 
-  // clicking a side card brings it to the middle (instead of following its link)
+  // Clicking a card stops the carousel on it (it stays there until the
+  // cursor leaves). Clicking that same card again follows its link.
   slides.forEach((s) => s.addEventListener('click', (e) => {
-    if (!s.classList.contains('is-current')) { e.preventDefault(); go(slides.indexOf(s)); }
+    const isCurrent = s.classList.contains('is-current');
+    if (locked && isCurrent) return;            // second click: open it
+    e.preventDefault();
+    go(slides.indexOf(s));
+    locked = true;
+    carousel.classList.add('is-locked');
+    carousel.classList.remove('is-following');
   }, true));
 
   // swipe on phones
@@ -548,7 +559,7 @@ document.querySelectorAll('[data-carousel]').forEach((carousel) => {
     if (startX === null) return;
     const dx = e.clientX - startX;
     startX = null;
-    if (Math.abs(dx) > 40) { swiped = true; go(Math.round(pos) + (dx < 0 ? 1 : -1)); restart(); }
+    if (Math.abs(dx) > 40) { swiped = true; locked = false; carousel.classList.remove('is-locked'); go(Math.round(pos) + (dx < 0 ? 1 : -1)); restart(); }
   });
   track.addEventListener('click', (e) => { if (swiped) { e.preventDefault(); e.stopPropagation(); swiped = false; } }, true);
 
@@ -565,7 +576,7 @@ document.querySelectorAll('[data-carousel]').forEach((carousel) => {
     clearInterval(timer);
     if (prefersReducedMotion) return;
     timer = setInterval(() => {
-      if (!carousel.matches(':hover') && !carousel.matches(':focus-within')) go(Math.round(pos) + 1);
+      if (!locked && !carousel.matches(':hover') && !carousel.matches(':focus-within')) go(Math.round(pos) + 1);
     }, 3800);
   };
 
@@ -656,68 +667,7 @@ if (hasCursor && !prefersReducedMotion) {
   });
 }
 
-// ===== Race Day playlist: click a race to play its song =====
-// Each .track can carry data-spotify="<track id>" and data-song="Song – Artist".
-// The first click loads Spotify's official embed player into the
-// "Now playing" bar (nothing from Spotify loads before that).
-const playlist = document.querySelector('.playlist');
-if (playlist) {
-  const tracks = [...playlist.querySelectorAll('.track')].filter((t) => t.dataset.spotify);
-  const bar = playlist.querySelector('.nowplaying');
-  const title = bar?.querySelector('.nowplaying__text b');
-  const label = bar?.querySelector('.nowplaying__text .mono');
-  const holder = document.getElementById('npPlayer');
-  const defaultTitle = title?.textContent;
-  let controller = null;
-  let pending = null;
-  let apiRequested = false;
-
-  const loadApi = () => {
-    if (apiRequested) return;
-    apiRequested = true;
-    window.onSpotifyIframeApiReady = (api) => {
-      api.createController(document.getElementById('npEmbed'), { width: '100%', height: 80, uri: pending }, (c) => {
-        controller = c;
-        controller.addListener('ready', () => controller.play());
-        controller.addListener('playback_update', (e) => {
-          bar.classList.toggle('is-playing', !e.data.isPaused);
-        });
-      });
-    };
-    const sc = document.createElement('script');
-    sc.src = 'https://open.spotify.com/embed/iframe-api/v1';
-    sc.async = true;
-    document.body.appendChild(sc);
-  };
-
-  const play = (track) => {
-    const uri = `spotify:track:${track.dataset.spotify}`;
-    tracks.forEach((t) => t.classList.toggle('is-playing', t === track));
-    const raceName = track.querySelector('.track__title')?.firstChild?.textContent.trim();
-    if (title) title.textContent = track.dataset.song || raceName || defaultTitle;
-    if (label) label.textContent = raceName ? `Now playing · ${raceName}` : 'Now playing';
-    holder.hidden = false;
-    bar.classList.add('has-player');
-    pending = uri;
-    if (controller) { controller.loadUri(uri); controller.play(); }
-    else loadApi();
-  };
-
-  tracks.forEach((track) => {
-    track.classList.add('has-song');
-    track.tabIndex = 0;
-    track.setAttribute('role', 'button');
-    track.setAttribute('aria-label', `Play ${track.dataset.song || 'song'} for ${track.querySelector('.track__title')?.firstChild?.textContent.trim()}`);
-    if (track.dataset.song) {
-      const small = document.createElement('span');
-      small.className = 'track__song';
-      small.textContent = `♪ ${track.dataset.song}`;
-      track.querySelector('.track__title')?.appendChild(small);
-    }
-    track.addEventListener('click', () => play(track));
-    track.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(track); } });
-  });
-}
+// ===== Race Day playlist + music player: see music.js =====
 
 // ===== Drawing trail =====
 // A glowing line follows the cursor and fades behind it, inside one area
