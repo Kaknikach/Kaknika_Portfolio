@@ -50,7 +50,7 @@
   <header class="page-head">
     <span class="pillar">Learn</span>
     <h1 class="reveal">Challenging myself, <em>on purpose.</em></h1>
-    <p class="page-head__lede reveal" style="--i:1">Academics, STEM competitions, Model UN and debate, and the experiences that changed how I see things.</p>
+    <p class="page-head__lede reveal" style="--i:1">Academics, STEM and innovation, entrepreneurship, Model UN and debate, and the experiences that changed how I see things.</p>
   </header>
 
   <!-- AP courses: count and courses only, never scores -->
@@ -107,48 +107,62 @@
 
   <!-- Filterable awards.
        To add one: copy an <li class="award">, set data-cat to
-       academic / stem / global / athletics, and add data-highlight
+       academic / stem / business / global / athletics, and add data-highlight
        if it should show in the default "Highlights" view. -->
   <section id="awards" style="scroll-margin-top:90px">
     <span class="pillar">Awards &amp; competitions</span>
     <h2 class="section-label reveal">The highlights, and everything else</h2>
 
+    <!-- Highlights carousel: filled in by script.js from every award
+         below that has data-feature (7 picked across categories) -->
+    <div class="carousel carousel--awards" data-carousel="coverflow" data-from-awards aria-roledescription="carousel" aria-label="Highlights">
+      <ul class="carousel__track hl-track"></ul>
+    </div>
+
     <div class="filters" role="group" aria-label="Filter achievements">
       <button class="chip" data-filter="highlights" aria-pressed="true">Highlights</button>
       <button class="chip" data-filter="academic" aria-pressed="false">Academic</button>
-      <button class="chip" data-filter="stem" aria-pressed="false">STEM</button>
-      <button class="chip" data-filter="global" aria-pressed="false">Global</button>
+      <button class="chip" data-filter="stem" aria-pressed="false">STEM &amp; Innovation</button>
+      <button class="chip" data-filter="business" aria-pressed="false">Entrepreneurship</button>
+      <button class="chip" data-filter="global" aria-pressed="false">Global &amp; Leadership</button>
       <button class="chip" data-filter="athletics" aria-pressed="false">Athletics</button>
       <button class="chip" data-filter="all" aria-pressed="false">All</button>
     </div>
+    <p class="muted" style="margin-bottom:12px; max-width:640px">Each entry says what it was: a placing I won, a competition I qualified for, an event I was selected for, or one I took part in.</p>
     <p class="mono" id="awardCount" style="margin-bottom:16px" aria-live="polite"></p>
 
     <ul class="awards">
       <!-- Academic -->
-      <li class="award" data-cat="academic" data-highlight><span class="award__year">G9 &amp; G10</span><span class="award__title">Academic Achiever Award<small>Highest cumulative GPA in my grade level, both years</small></span><span class="award__cat">Academic</span></li>
+      <li class="award" data-cat="academic" data-highlight data-feature><span class="award__year">G9 &amp; G10</span><span class="award__title">Academic Achiever Award<small>Highest cumulative GPA in my grade level, both years</small></span><span class="award__cat">Academic</span></li>
       <li class="award" data-cat="academic" data-highlight><span class="award__year">G9</span><span class="award__title">Khmer Physics Outstanding Student<small>Top 1 at CIA First</small></span><span class="award__cat">Academic</span></li>
+      <li class="award" data-cat="academic" data-highlight data-feature><span class="award__year"></span><span class="award__title">AP Scholar with Distinction<small>College Board award</small></span><span class="award__cat">Academic</span></li>
       <li class="award" data-cat="academic"><span class="award__year"></span><span class="award__title">English &amp; Khmer SLO awards<small>Around 20 across both programs</small></span><span class="award__cat">Academic</span></li>
       <li class="award" data-cat="academic"><span class="award__year"></span><span class="award__title">Teeneagle<small>Bronze</small></span><span class="award__cat">Academic</span></li>
 
       <!-- STEM -->
-      <li class="award" data-cat="stem" data-highlight><span class="award__year"></span><span class="award__title">Copernicus Physics &amp; Astronomy Olympiad<small>Silver · Global Round Qualifier</small></span><span class="award__cat">STEM</span></li>
-      <li class="award" data-cat="stem"><span class="award__year"></span><span class="award__title">SIMSO<small>Bronze · Global Round Qualifier</small></span><span class="award__cat">STEM</span></li>
-      <li class="award" data-cat="stem"><span class="award__year"></span><span class="award__title">Math Kangaroo<small>Silver</small></span><span class="award__cat">STEM</span></li>
-      <li class="award" data-cat="stem"><span class="award__year">2026</span><span class="award__title">STEAM 3D Pen Competition<small>Top 3</small></span><span class="award__cat">STEM</span></li>
-      <li class="award" data-cat="stem"><span class="award__year">2026</span><span class="award__title">STEM Cambodia<small>Participant</small></span><span class="award__cat">STEM</span></li>
+      <li class="award" data-cat="stem" data-highlight data-feature><span class="award__year"></span><span class="award__title">Copernicus Physics &amp; Astronomy Olympiad<small>Silver · Qualified for the Global Round</small></span><span class="award__cat">STEM &amp; Innovation</span></li>
+      <li class="award" data-cat="stem"><span class="award__year"></span><span class="award__title">SIMSO<small>Bronze · Qualified for the Global Round</small></span><span class="award__cat">STEM &amp; Innovation</span></li>
+      <li class="award" data-cat="stem"><span class="award__year"></span><span class="award__title">Math Kangaroo<small>Silver</small></span><span class="award__cat">STEM &amp; Innovation</span></li>
+      <li class="award" data-cat="stem" data-highlight><span class="award__year">2026</span><span class="award__title">STEAM 3D Pen Competition<small>Top 3</small></span><span class="award__cat">STEM &amp; Innovation</span></li>
+      <li class="award" data-cat="stem"><span class="award__year">2026</span><span class="award__title">STEM Cambodia<small>Participant</small></span><span class="award__cat">STEM &amp; Innovation</span></li>
+
+      <!-- Entrepreneurship -->
+      <li class="award" data-cat="business" data-highlight data-feature><span class="award__year">2026</span><span class="award__title">Youth Founders Summit Cambodia<small>1st Place · ScamSafe</small></span><span class="award__cat">Entrepreneurship</span></li>
+      <li class="award" data-cat="business" data-highlight><span class="award__year">2026</span><span class="award__title">Youth Founders Summit Singapore<small>Selected to take part (an invitation, not a placing)</small></span><span class="award__cat">Entrepreneurship</span></li>
 
       <!-- Global: MUN, debate, WSC -->
-      <li class="award" data-cat="global" data-highlight><span class="award__year">2026</span><span class="award__title">YaleMUN Singapore<small>Delegate</small></span><span class="award__cat">Global</span></li>
-      <li class="award" data-cat="global" data-highlight><span class="award__year">2023–25</span><span class="award__title">7 Model UN conferences<small>6× Delegate, 1× Chair · Best Delegate · multiple Honorable Mentions</small></span><span class="award__cat">Global</span></li>
-      <li class="award" data-cat="global" data-highlight><span class="award__year">2025</span><span class="award__title">World Scholar's Cup<small>Top 10 · Global Round Qualifier</small></span><span class="award__cat">Global</span></li>
-      <li class="award" data-cat="global"><span class="award__year">2024</span><span class="award__title">EXPODebate</span><span class="award__cat">Global</span></li>
-      <li class="award" data-cat="global"><span class="award__year">2024</span><span class="award__title">Voice of the Youth<small>Debate</small></span><span class="award__cat">Global</span></li>
-      <li class="award" data-cat="global"><span class="award__year">2023</span><span class="award__title">Cambodian Debate League</span><span class="award__cat">Global</span></li>
+      <li class="award" data-cat="global" data-highlight><span class="award__year">2026</span><span class="award__title">YaleMUN Singapore<small>Delegate</small></span><span class="award__cat">Global &amp; Leadership</span></li>
+      <li class="award" data-cat="global" data-highlight data-feature><span class="award__year">2023–25</span><span class="award__title">7 Model UN conferences<small>6× Delegate, 1× Chair · Best Delegate · multiple Honorable Mentions</small></span><span class="award__cat">Global &amp; Leadership</span></li>
+      <li class="award" data-cat="global" data-highlight data-feature><span class="award__year">2025</span><span class="award__title">World Scholar's Cup<small>Top 10 · Qualified for the Global Round</small></span><span class="award__cat">Global &amp; Leadership</span></li>
+      <li class="award" data-cat="global"><span class="award__year">2024</span><span class="award__title">EXPODebate</span><span class="award__cat">Global &amp; Leadership</span></li>
+      <li class="award" data-cat="global"><span class="award__year">2024</span><span class="award__title">Voice of the Youth<small>Debate</small></span><span class="award__cat">Global &amp; Leadership</span></li>
+      <li class="award" data-cat="global"><span class="award__year">2023</span><span class="award__title">Cambodian Debate League</span><span class="award__cat">Global &amp; Leadership</span></li>
 
       <!-- Athletics -->
-      <li class="award" data-cat="athletics" data-highlight><span class="award__year">2025</span><span class="award__title">Cambodian National Youth Running Team<small>Qualified</small></span><span class="award__cat">Athletics</span></li>
-      <li class="award" data-cat="athletics" data-highlight><span class="award__year">2026</span><span class="award__title">Phnom Penh International Aquathlon<small>Top 3, age category (Top 4 in 2025)</small></span><span class="award__cat">Athletics</span></li>
-      <li class="award" data-cat="athletics"><span class="award__year">2026</span><span class="award__title">Susu Phnom Penh City Run 5K<small>Top 4 women</small></span><span class="award__cat">Athletics</span></li>
+      <li class="award" data-cat="athletics" data-highlight data-feature><span class="award__year">2025</span><span class="award__title">Cambodian National Youth Running Team<small>Qualified</small></span><span class="award__cat">Athletics</span></li>
+      <li class="award" data-cat="athletics" data-highlight><span class="award__year">2026</span><span class="award__title">Phnom Penh International Aquathlon<small>Top 3, age category</small></span><span class="award__cat">Athletics</span></li>
+      <li class="award" data-cat="athletics"><span class="award__year">2025</span><span class="award__title">Phnom Penh International Aquathlon<small>Top 4</small></span><span class="award__cat">Athletics</span></li>
+      <li class="award" data-cat="athletics" data-highlight><span class="award__year">2026</span><span class="award__title">Susu Phnom Penh City Run 5K<small>Top 4 women</small></span><span class="award__cat">Athletics</span></li>
       <li class="award" data-cat="athletics"><span class="award__year"></span><span class="award__title">Phnom Penh City Run Part 2 (10K)<small>10th place</small></span><span class="award__cat">Athletics</span></li>
       <li class="award" data-cat="athletics"><span class="award__year">2025</span><span class="award__title">Women's Run 10K<small>Top 10 women</small></span><span class="award__cat">Athletics</span></li>
       <li class="award" data-cat="athletics"><span class="award__year">2025</span><span class="award__title">Romdoul Charity Run 8K<small>Top 5 women</small></span><span class="award__cat">Athletics</span></li>
@@ -165,7 +179,7 @@
   <section class="cta" id="contact">
     <h2 class="reveal">Say <em>hi.</em></h2>
     <div class="cta__links">
-      <!-- TODO: replace with your real email and links -->
+      <!-- PLACEHOLDER LINKS: replace youremail@example.com and each href="#" with your real email, GitHub, LinkedIn, TikTok and résumé -->
       <a href="mailto:youremail@example.com">Email</a>
       <a href="#">GitHub</a>
       <a href="#">LinkedIn</a>

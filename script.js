@@ -46,49 +46,11 @@ if (nav && navMenu) {
 const heroWords = document.querySelectorAll('[data-word]');
 const hasCursor = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-// Each word gets a --glow value from 0 to 1 (how close the cursor is).
-// It eases toward its target every frame, so it feels quick but smooth.
-// What the glow looks like (colour, outline, soft halo) lives in styles.css
-// under "Hero".
-if (!prefersReducedMotion && heroWords.length && hasCursor) {
-  const words = [...heroWords].map((el) => ({ el, current: 0, target: 0 }));
-  const reach = 170;      // how far away (px) the cursor starts to affect a word
-  const speed = 0.28;     // 0–1: higher = snappier
-  let mouseX = -9999;
-  let mouseY = -9999;
-  let running = false;
-
-  const measure = () => {
-    words.forEach((w) => {
-      const r = w.el.getBoundingClientRect();
-      // distance to the word's box (not its centre), so long words light up evenly
-      const dx = Math.max(r.left - mouseX, 0, mouseX - r.right);
-      const dy = Math.max(r.top - mouseY, 0, mouseY - r.bottom);
-      const p = Math.max(0, 1 - Math.hypot(dx, dy) / reach);
-      w.target = p * p * (3 - 2 * p); // smoothstep: soft start, soft finish
-    });
-  };
-
-  const frame = () => {
-    measure();
-    let moving = false;
-    words.forEach((w) => {
-      w.current += (w.target - w.current) * speed;
-      if (Math.abs(w.target - w.current) < 0.002) w.current = w.target;
-      else moving = true;
-      w.el.style.setProperty('--glow', w.current.toFixed(3));
-    });
-    running = moving;
-    if (moving) requestAnimationFrame(frame);
-  };
-
-  const kick = () => { if (!running) { running = true; requestAnimationFrame(frame); } };
-
-  window.addEventListener('mousemove', (e) => { mouseX = e.clientX; mouseY = e.clientY; kick(); });
-  document.addEventListener('mouseleave', () => { mouseX = mouseY = -9999; kick(); });
-  window.addEventListener('scroll', kick, { passive: true });
-}
-
+// On computers the glow is a soft green spotlight that follows the cursor
+// *inside the letters*: the script eases a point toward the cursor and
+// tells every letter where that point is (--mx / --my) and how close it is
+// (--a, 0–1). What it looks like lives in styles.css under "Hero spotlight".
+// (The letters are split into <span class="hero__char"> further down.)
 // On phones and tablets (no cursor) the words take turns lighting up instead
 if (!prefersReducedMotion && heroWords.length && !hasCursor) {
   let lit = 0;
@@ -106,16 +68,17 @@ const statNumbers = document.querySelectorAll('[data-count]');
 const countUp = (el) => {
   const target = parseInt(el.dataset.count, 10);
   const suffix = el.dataset.suffix || '';
-  if (prefersReducedMotion) { el.textContent = target + suffix; return; }
+  const prefix = el.dataset.prefix || '';
+  if (prefersReducedMotion) { el.textContent = prefix + target + suffix; return; }
   const duration = 1200;
   const start = performance.now();
 
   const step = (now) => {
     const progress = Math.min((now - start) / duration, 1);
     const eased = 1 - Math.pow(1 - progress, 3); // ease-out cubic
-    el.textContent = Math.floor(eased * target) + suffix;
+    el.textContent = prefix + Math.floor(eased * target) + suffix;
     if (progress < 1) requestAnimationFrame(step);
-    else el.textContent = target + suffix;
+    else el.textContent = prefix + target + suffix;
   };
   requestAnimationFrame(step);
 };
@@ -366,3 +329,571 @@ console.log(
   'font: 700 16px sans-serif; color: #00E39A;',
   'font: 13px sans-serif;'
 );
+
+// ===== Round 6 =====
+
+// Hero: split each word into letters, then flip one word at a time
+document.querySelectorAll('.hero__word').forEach((word) => {
+  const text = word.textContent.trim();
+  word.innerHTML = [...text].map((ch, i) => `<span class="hero__char" style="--c:${i}">${ch}</span>`).join('');
+});
+
+const heroTitle = document.querySelector('.hero__words');
+if (heroTitle && hasCursor && !prefersReducedMotion) {
+  heroTitle.classList.add('has-spot');
+  const chars = [...heroTitle.querySelectorAll('.hero__char')];
+  const REACH = 160;   // px: how close the cursor must be to the title to switch it on
+  const GLOW = 120;    // px: how far the halo reaches around the cursor
+  const EASE = 0.18;   // 0–1: lower = the light glides more slowly behind the cursor
+  const spot = { x: -9999, y: -9999, tx: -9999, ty: -9999, on: 0, target: 0 };
+  let running = false;
+
+  const frame = () => {
+    if (spot.x < -9000) { spot.x = spot.tx; spot.y = spot.ty; }
+    spot.x += (spot.tx - spot.x) * EASE;
+    spot.y += (spot.ty - spot.y) * EASE;
+    spot.on += (spot.target - spot.on) * 0.12;
+    chars.forEach((c) => {
+      const r = c.getBoundingClientRect();
+      const mx = spot.x - r.left;
+      const my = spot.y - r.top;
+      // distance to the letter's centre, so only letters right by the cursor glow
+      const d = Math.hypot(spot.x - (r.left + r.width / 2), spot.y - (r.top + r.height / 2));
+      const p = Math.max(0, 1 - d / GLOW);
+      c.style.setProperty('--mx', mx.toFixed(1) + 'px');
+      c.style.setProperty('--my', my.toFixed(1) + 'px');
+      c.style.setProperty('--a', (p * p * (3 - 2 * p) * spot.on).toFixed(3));
+    });
+    const settled = Math.abs(spot.tx - spot.x) < 0.3 && Math.abs(spot.ty - spot.y) < 0.3 && Math.abs(spot.target - spot.on) < 0.005;
+    if (settled) running = false;
+    else requestAnimationFrame(frame);
+  };
+  const kick = () => { if (!running) { running = true; requestAnimationFrame(frame); } };
+
+  window.addEventListener('mousemove', (e) => {
+    spot.tx = e.clientX; spot.ty = e.clientY;
+    const r = heroTitle.getBoundingClientRect();
+    const near = e.clientX > r.left - REACH && e.clientX < r.right + REACH && e.clientY > r.top - REACH && e.clientY < r.bottom + REACH;
+    spot.target = near ? 1 : 0;
+    kick();
+  });
+  document.addEventListener('mouseleave', () => { spot.target = 0; kick(); });
+  window.addEventListener('scroll', kick, { passive: true });
+}
+
+if (!prefersReducedMotion) {
+  const flipWords = [...document.querySelectorAll('.hero__word')];
+  let flipIndex = 0;
+  const flipNext = () => {
+    const word = flipWords[flipIndex];
+    word.classList.remove('is-flipping');
+    void word.offsetWidth; // restart the animation
+    word.classList.add('is-flipping');
+    flipIndex = (flipIndex + 1) % flipWords.length;
+  };
+  if (flipWords.length) {
+    setTimeout(() => { flipNext(); setInterval(flipNext, 2600); }, 1400);
+  }
+}
+
+// Photos that are only decoration (wheel cards, project cards, strips):
+// if the file isn't there yet, just drop the <img> so the gradient shows.
+document.querySelectorAll('.wcard img, .pcard__img img, .strip img, .drift img, .phone__poster').forEach((img) => {
+  const drop = () => img.remove();
+  if (img.complete && img.naturalWidth === 0) drop();
+  else img.addEventListener('error', drop);
+});
+
+// ===== Homepage wheel: drawing trail + hold on card hover =====
+const wheel = document.querySelector('.wheel');
+
+if (wheel) {
+  // Only stop turning while you're on an actual card, and for a moment after.
+  let holdTimer;
+  wheel.querySelectorAll('.wcard').forEach((card) => {
+    card.addEventListener('mouseenter', () => { clearTimeout(holdTimer); wheel.classList.add('is-held'); });
+    card.addEventListener('mouseleave', () => {
+      holdTimer = setTimeout(() => wheel.classList.remove('is-held'), 700);
+    });
+  });
+
+  // Cards lean toward the cursor in 3D, with a light sheen where it points
+  if (hasCursor && !prefersReducedMotion) {
+    const TILT = 14; // max degrees
+    wheel.querySelectorAll('.wcard').forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const r = card.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width;   // 0 → 1 across
+        const py = (e.clientY - r.top) / r.height;   // 0 → 1 down
+        card.style.setProperty('--ry', ((px - 0.5) * 2 * TILT).toFixed(2) + 'deg');
+        card.style.setProperty('--rx', ((0.5 - py) * 2 * TILT).toFixed(2) + 'deg');
+        card.style.setProperty('--sx', (px * 100).toFixed(1) + '%');
+        card.style.setProperty('--sy', (py * 100).toFixed(1) + '%');
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.setProperty('--rx', '0deg');
+        card.style.setProperty('--ry', '0deg');
+      });
+    });
+  }
+
+}
+
+// ===== Carousels =====
+// Any element with data-carousel slides sideways. On a computer the cursor
+// steers it (move left/right across it); on phones you swipe. When nobody
+// is steering, it moves on by itself every few seconds.
+// Achievements: build the highlight cards from the awards list first.
+document.querySelectorAll('[data-from-awards] .carousel__track').forEach((track) => {
+  document.querySelectorAll('.award[data-feature]').forEach((award) => {
+    const li = document.createElement('li');
+    li.className = 'hl-card';
+    const year = award.querySelector('.award__year')?.innerHTML || '';
+    const title = award.querySelector('.award__title');
+    const small = title?.querySelector('small')?.innerHTML || '';
+    const name = title ? [...title.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join('').trim() : '';
+    const cat = award.querySelector('.award__cat')?.innerHTML || '';
+    li.innerHTML = `<span class="hl-card__top"><span class="hl-card__year">${year}</span><span class="hl-card__cat">${cat}</span></span><span class="hl-card__title">${name}</span>${small ? `<span class="hl-card__note">${small}</span>` : ''}`;
+    track.appendChild(li);
+  });
+});
+
+// Two looks, set with data-carousel="...":
+//   coverflow – big card in the middle, the others turned away in 3D (Achievements)
+//   linear    – cards in a straight row, the middle one larger and glowing (Home)
+document.querySelectorAll('[data-carousel]').forEach((carousel) => {
+  const mode = carousel.dataset.carousel || 'linear';
+  carousel.classList.add(`carousel--${mode}`);
+  const track = carousel.querySelector('.carousel__track');
+  const slides = [...track.children];
+  const n = slides.length;
+  let pos = 0;            // which slide is in the middle (can be in-between while following the cursor)
+  let following = false; // true while the cursor is steering it
+
+  slides.forEach((s) => s.classList.remove('reveal'));
+
+  const size = () => {
+    const h = Math.max(...slides.map((s) => s.offsetHeight));
+    track.style.height = `${h + (mode === 'linear' ? 70 : 40)}px`;
+  };
+
+  const layout = () => {
+    const w = slides[0].offsetWidth;
+    const nearest = ((Math.round(pos) % n) + n) % n;
+    slides.forEach((s, i) => {
+      let d = i - pos;
+      if (!following) {           // auto mode loops round
+        d = ((d % n) + n) % n;
+        if (d > n / 2) d -= n;
+      }
+      const a = Math.abs(d);
+      let t, o;
+      if (mode === 'coverflow') {
+        const side = Math.min(a, 1);
+        const x = Math.sign(d) * (side * w * 0.78 + Math.max(0, a - 1) * w * 0.3);
+        const rot = -Math.sign(d) * side * 50;
+        t = `translateX(${x}px) translateZ(${-a * 160}px) rotateY(${rot}deg)`;
+        o = a <= 3 ? 1 - a * 0.18 : Math.max(0, 0.46 - (a - 3) * 0.92);
+      } else {
+        const x = d * (w * 1.06);
+        const sc = 1.08 - Math.min(a, 1) * 0.24;
+        t = `translateX(${x}px) scale(${sc})`;
+        o = a <= 1 ? 1 - a * 0.5 : Math.max(0, 0.5 * (2 - a));
+      }
+      s.style.transform = `${t} rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg))`;
+      s.style.opacity = o.toFixed(3);
+      s.style.zIndex = String(100 - Math.round(a * 10));
+      s.style.pointerEvents = o < 0.05 ? 'none' : '';
+      s.classList.toggle('is-current', i === nearest);
+      s.setAttribute('aria-hidden', i === nearest ? 'false' : 'true');
+    });
+  };
+
+  const go = (i) => { following = false; pos = ((i % n) + n) % n; layout(); };
+
+  // Cursor steering: where the cursor is across the carousel picks the slide.
+  // Far left = first card, far right = last card, and everything glides in between.
+  if (hasCursor && !prefersReducedMotion) {
+    let target = 0, raf = 0;
+    const glide = () => {
+      pos += (target - pos) * 0.12;
+      layout();
+      raf = Math.abs(target - pos) > 0.002 ? requestAnimationFrame(glide) : 0;
+    };
+    carousel.addEventListener('mousemove', (e) => {
+      const r = carousel.getBoundingClientRect();
+      const f = Math.min(1, Math.max(0, (e.clientX - r.left - r.width * 0.1) / (r.width * 0.8)));
+      if (!following) { following = true; pos = ((pos % n) + n) % n; }
+      target = f * (n - 1);
+      carousel.classList.add('is-following');
+      if (!raf) raf = requestAnimationFrame(glide);
+    });
+    carousel.addEventListener('mouseleave', () => {
+      carousel.classList.remove('is-following');
+      cancelAnimationFrame(raf); raf = 0;
+      go(Math.round(pos));
+      restart();
+    });
+  }
+
+  // clicking a side card brings it to the middle (instead of following its link)
+  slides.forEach((s) => s.addEventListener('click', (e) => {
+    if (!s.classList.contains('is-current')) { e.preventDefault(); go(slides.indexOf(s)); }
+  }, true));
+
+  // swipe on phones
+  let startX = null, swiped = false;
+  track.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') { startX = e.clientX; swiped = false; } });
+  window.addEventListener('pointerup', (e) => {
+    if (startX === null) return;
+    const dx = e.clientX - startX;
+    startX = null;
+    if (Math.abs(dx) > 40) { swiped = true; go(Math.round(pos) + (dx < 0 ? 1 : -1)); restart(); }
+  });
+  track.addEventListener('click', (e) => { if (swiped) { e.preventDefault(); e.stopPropagation(); swiped = false; } }, true);
+
+  // keyboard
+  carousel.tabIndex = 0;
+  carousel.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') { go(Math.round(pos) + 1); restart(); }
+    if (e.key === 'ArrowLeft') { go(Math.round(pos) - 1); restart(); }
+  });
+
+  // moves on by itself when nobody is steering it
+  let timer;
+  const restart = () => {
+    clearInterval(timer);
+    if (prefersReducedMotion) return;
+    timer = setInterval(() => {
+      if (!carousel.matches(':hover') && !carousel.matches(':focus-within')) go(Math.round(pos) + 1);
+    }, 3800);
+  };
+
+  size();
+  layout();
+  restart();
+  window.addEventListener('resize', () => { size(); layout(); });
+  window.addEventListener('load', () => { size(); layout(); });
+});
+
+// ===== Beyond gallery: the photo touching the cursor pops up =====
+// The rows keep drifting, so each frame we check which photo is under
+// the cursor now; it rises, and drops again once it slides away.
+document.querySelectorAll('.drift').forEach((drift) => {
+  if (!hasCursor) return;
+  const items = [...drift.querySelectorAll('.drift__item')];
+  let x = 0, y = 0, inside = false, running = false;
+  const frame = () => {
+    items.forEach((item) => {
+      const r = item.getBoundingClientRect();
+      const hit = inside && x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
+      item.classList.toggle('is-up', hit);
+    });
+    if (inside) requestAnimationFrame(frame);
+    else running = false;
+  };
+  drift.addEventListener('mousemove', (e) => {
+    x = e.clientX; y = e.clientY; inside = true;
+    if (!running) { running = true; requestAnimationFrame(frame); }
+  });
+  drift.addEventListener('mouseleave', () => {
+    inside = false;
+    items.forEach((item) => item.classList.remove('is-up'));
+  });
+});
+
+// ===== Tilt: every card and picture leans toward the cursor =====
+// Uses the `rotate` property (separate from `transform`), so it adds to
+// whatever else a card is already doing (hover lift, reveal, etc.).
+// Carousel slides get --rx / --ry instead, which the carousel folds in.
+if (hasCursor && !prefersReducedMotion) {
+  const TILT_MAX = 9; // degrees
+  const selector = [
+    '.project-card', '.mcard', '.pcard', '.hl-card', '.strip', '.spotlight',
+    '.playlist__cover', '.hero__photo', '.tl__photo', '.media', '.feature .media', '.phone',
+  ].join(',');
+
+  document.querySelectorAll(selector).forEach((el) => {
+    // skip pictures that sit inside a card that already tilts
+    if (el.matches('.media') && el.parentElement.closest('.project-card, .mcard, .pcard, .hl-card')) return;
+    const inCarousel = el.parentElement.classList.contains('carousel__track');
+    el.classList.add('tilt');
+
+    el.addEventListener('mouseenter', () => {
+      if (inCarousel) return;
+      // look at it from its own centre, so it doesn't skew
+      const parent = el.parentElement;
+      const pr = parent.getBoundingClientRect();
+      const r = el.getBoundingClientRect();
+      parent.style.perspective = '1000px';
+      parent.style.perspectiveOrigin = `${r.left - pr.left + r.width / 2}px ${r.top - pr.top + r.height / 2}px`;
+    });
+
+    el.addEventListener('mousemove', (e) => {
+      const r = el.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - 0.5;   // -0.5 → 0.5
+      const py = (e.clientY - r.top) / r.height - 0.5;
+      const rx = -py * 2 * TILT_MAX;
+      const ry = px * 2 * TILT_MAX;
+      el.style.setProperty('--sx', `${(px + 0.5) * 100}%`);
+      el.style.setProperty('--sy', `${(py + 0.5) * 100}%`);
+      if (inCarousel) {
+        el.style.setProperty('--rx', `${rx.toFixed(2)}deg`);
+        el.style.setProperty('--ry', `${ry.toFixed(2)}deg`);
+      } else {
+        const angle = Math.hypot(rx, ry);
+        el.style.rotate = angle < 0.01 ? '' : `${rx.toFixed(3)} ${ry.toFixed(3)} 0 ${angle.toFixed(2)}deg`;
+      }
+      el.classList.add('is-tilting');
+    });
+
+    el.addEventListener('mouseleave', () => {
+      el.classList.remove('is-tilting');
+      el.style.rotate = '';
+      el.style.setProperty('--rx', '0deg');
+      el.style.setProperty('--ry', '0deg');
+    });
+  });
+}
+
+// ===== Race Day playlist: click a race to play its song =====
+// Each .track can carry data-spotify="<track id>" and data-song="Song – Artist".
+// The first click loads Spotify's official embed player into the
+// "Now playing" bar (nothing from Spotify loads before that).
+const playlist = document.querySelector('.playlist');
+if (playlist) {
+  const tracks = [...playlist.querySelectorAll('.track')].filter((t) => t.dataset.spotify);
+  const bar = playlist.querySelector('.nowplaying');
+  const title = bar?.querySelector('.nowplaying__text b');
+  const label = bar?.querySelector('.nowplaying__text .mono');
+  const holder = document.getElementById('npPlayer');
+  const defaultTitle = title?.textContent;
+  let controller = null;
+  let pending = null;
+  let apiRequested = false;
+
+  const loadApi = () => {
+    if (apiRequested) return;
+    apiRequested = true;
+    window.onSpotifyIframeApiReady = (api) => {
+      api.createController(document.getElementById('npEmbed'), { width: '100%', height: 80, uri: pending }, (c) => {
+        controller = c;
+        controller.addListener('ready', () => controller.play());
+        controller.addListener('playback_update', (e) => {
+          bar.classList.toggle('is-playing', !e.data.isPaused);
+        });
+      });
+    };
+    const sc = document.createElement('script');
+    sc.src = 'https://open.spotify.com/embed/iframe-api/v1';
+    sc.async = true;
+    document.body.appendChild(sc);
+  };
+
+  const play = (track) => {
+    const uri = `spotify:track:${track.dataset.spotify}`;
+    tracks.forEach((t) => t.classList.toggle('is-playing', t === track));
+    const raceName = track.querySelector('.track__title')?.firstChild?.textContent.trim();
+    if (title) title.textContent = track.dataset.song || raceName || defaultTitle;
+    if (label) label.textContent = raceName ? `Now playing · ${raceName}` : 'Now playing';
+    holder.hidden = false;
+    bar.classList.add('has-player');
+    pending = uri;
+    if (controller) { controller.loadUri(uri); controller.play(); }
+    else loadApi();
+  };
+
+  tracks.forEach((track) => {
+    track.classList.add('has-song');
+    track.tabIndex = 0;
+    track.setAttribute('role', 'button');
+    track.setAttribute('aria-label', `Play ${track.dataset.song || 'song'} for ${track.querySelector('.track__title')?.firstChild?.textContent.trim()}`);
+    if (track.dataset.song) {
+      const small = document.createElement('span');
+      small.className = 'track__song';
+      small.textContent = `♪ ${track.dataset.song}`;
+      track.querySelector('.track__title')?.appendChild(small);
+    }
+    track.addEventListener('click', () => play(track));
+    track.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(track); } });
+  });
+}
+
+// ===== Drawing trail =====
+// A glowing line follows the cursor and fades behind it, inside one area
+// of the page. getZone() returns that area's top and bottom (page px).
+// White on dark mode, deep green on light mode.
+function makeTrail(getZone) {
+  if (!hasCursor || prefersReducedMotion) return;
+  const canvas = document.createElement('canvas');
+  canvas.className = 'trail';
+  canvas.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(canvas);
+  const ctx = canvas.getContext('2d');
+  const LIFE = 650; // ms each bit of the line stays visible
+  let points = [];
+  let running = false;
+  let zone = { top: 0, bottom: 0 };
+
+  const resize = () => {
+    const dpr = window.devicePixelRatio || 1;
+    zone = getZone();
+    const w = document.documentElement.clientWidth;
+    const h = Math.max(1, zone.bottom - zone.top);
+    canvas.style.top = zone.top + 'px';
+    canvas.style.width = w + 'px';
+    canvas.style.height = h + 'px';
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  resize();
+  window.addEventListener('resize', resize);
+  window.addEventListener('load', resize);
+
+  // The raw mouse path gets its corners cut off a few times over
+  // (Chaikin smoothing) before it's drawn, so even quick zig-zags
+  // come out as soft, rounded curves.
+  const GAP = 120;     // ms without movement before a new stroke starts
+  const ROUNDS = 4;    // more = rounder (3–5 is a good range)
+  let stroke = 0;
+  let lastMove = 0;
+
+  const smooth = (pts) => {
+    let out = pts;
+    for (let n = 0; n < ROUNDS; n++) {
+      if (out.length < 3) break;
+      const next = [out[0]];
+      for (let i = 0; i < out.length - 1; i++) {
+        const a = out[i], b = out[i + 1];
+        next.push({ x: a.x * 0.75 + b.x * 0.25, y: a.y * 0.75 + b.y * 0.25, t: a.t * 0.75 + b.t * 0.25 });
+        next.push({ x: a.x * 0.25 + b.x * 0.75, y: a.y * 0.25 + b.y * 0.75, t: a.t * 0.25 + b.t * 0.75 });
+      }
+      next.push(out[out.length - 1]);
+      out = next;
+    }
+    return out;
+  };
+
+  const draw = () => {
+    const now = performance.now();
+    points = points.filter((p) => now - p.t < LIFE);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.shadowBlur = 12;
+
+    // white on dark mode, a deeper version of the green accent on light mode
+    const light = document.documentElement.dataset.theme === 'light';
+    const ink = light ? '8, 128, 86' : '255, 255, 255';
+
+    // split into strokes, smooth each one, then draw it fading at the tail
+    const strokes = new Map();
+    points.forEach((p) => {
+      if (!strokes.has(p.s)) strokes.set(p.s, []);
+      strokes.get(p.s).push(p);
+    });
+    strokes.forEach((raw) => {
+      const pts = smooth(raw);
+      for (let i = 1; i < pts.length; i++) {
+        const life = Math.max(0, 1 - (now - pts[i].t) / LIFE);
+        const fade = life * life * (3 - 2 * life); // soft fade
+        if (fade <= 0.01) continue;
+        ctx.strokeStyle = `rgba(${ink}, ${fade * 0.85})`;
+        ctx.shadowColor = `rgba(${ink}, ${fade * (light ? 0.5 : 0.9)})`;
+        ctx.lineWidth = 0.8 + fade * 2.4;
+        ctx.beginPath();
+        ctx.moveTo(pts[i - 1].x, pts[i - 1].y);
+        ctx.lineTo(pts[i].x, pts[i].y);
+        ctx.stroke();
+      }
+    });
+
+    if (points.length) requestAnimationFrame(draw);
+    else running = false;
+  };
+
+  window.addEventListener('mousemove', (e) => {
+    const x = e.clientX;
+    const y = e.clientY + window.scrollY - zone.top;   // inside the zone, scrolls with the page
+    const now = performance.now();
+    if (y < 0 || y > zone.bottom - zone.top) { lastMove = 0; return; } // outside: stop drawing
+    if (now - lastMove > GAP) stroke++;
+    lastMove = now;
+    points.push({ x, y, t: now, s: stroke });
+    if (!running) { running = true; requestAnimationFrame(draw); }
+  });
+}
+
+// Home: from the top of the page down to the "Build · Lead · Learn · Create" strip
+const trailStop = document.querySelector('.marquee');
+if (document.querySelector('.wheel') && trailStop) {
+  makeTrail(() => ({ top: 0, bottom: trailStop.getBoundingClientRect().top + window.scrollY }));
+}
+
+// Beyond: across the drifting photo gallery
+const galleryZone = document.querySelector('.drift');
+if (galleryZone) {
+  makeTrail(() => {
+    const r = galleryZone.getBoundingClientRect();
+    return { top: r.top + window.scrollY - 40, bottom: r.bottom + window.scrollY + 40 };
+  });
+}
+
+// ===== Phone: your clips play one after another, like scrolling TikTok =====
+document.querySelectorAll('.phone[data-clips]').forEach((phone) => {
+  const screen = phone.querySelector('.phone__screen');
+  const dotsEl = phone.querySelector('.phone__dots');
+  const files = phone.dataset.clips.split(',').map((f) => f.trim()).filter(Boolean);
+  let videos = [];
+  let current = 0;
+
+  const show = (i) => {
+    if (!videos.length) return;
+    const prev = videos[current];
+    current = (i + videos.length) % videos.length;
+    videos.forEach((v, k) => {
+      v.classList.toggle('is-on', k === current);
+      v.classList.toggle('is-past', k !== current && v === prev);
+      if (k !== current) v.pause();
+    });
+    const v = videos[current];
+    v.currentTime = 0;
+    v.play().catch(() => {});
+    [...dotsEl.children].forEach((d, k) => d.classList.toggle('is-on', k === current));
+  };
+
+  // load every clip, then play them in the listed order (missing ones are skipped)
+  Promise.all(files.map((src) => new Promise((resolve) => {
+    const v = document.createElement('video');
+    v.className = 'phone__clip';
+    v.muted = true;
+    v.playsInline = true;
+    v.preload = 'auto';
+    v.setAttribute('aria-hidden', 'true');
+    v.addEventListener('loadeddata', () => resolve(v), { once: true });
+    v.addEventListener('error', () => resolve(null), { once: true });
+    v.src = src;
+  }))).then((loaded) => {
+    videos = loaded.filter(Boolean);
+    if (!videos.length) return;
+    videos.forEach((v) => {
+      screen.appendChild(v);
+      v.addEventListener('ended', () => show(videos.indexOf(v) + 1));
+    });
+    phone.classList.add('has-clips');
+    dotsEl.innerHTML = videos.map(() => '<i></i>').join('');
+    current = 0;
+    show(0);
+  });
+
+  // tap / click to skip to the next clip
+  phone.addEventListener('click', () => show(current + 1));
+
+  // only play while the phone is on screen
+  new IntersectionObserver(([entry]) => {
+    const v = videos[current];
+    if (!v) return;
+    if (entry.isIntersecting) v.play().catch(() => {}); else v.pause();
+  }, { threshold: 0.3 }).observe(phone);
+});

@@ -61,8 +61,13 @@
       <p class="feature__role">Cambodian National Youth Running Team · 2025</p>
       <div class="feature__body reveal">
         <p>In 2025 I qualified for the Cambodian National Youth Running Team. Right now I'm training for a new 10K and 21K personal best.</p>
+        <p>I've also started doing aquathlons: Top 4 at the Phnom Penh International Aquathlon in 2025, and Top 3 in my age category in 2026.</p>
         <p>Running has taught me discipline, consistency and mental endurance, mostly by making me show up on the days I didn't want to.</p>
         <p class="todo">A line or two in your own words: what does running give you?</p>
+      </div>
+      <div class="figures reveal">
+        <div><b>22:21</b><span>5K personal best</span></div>
+        <div><b>50:51</b><span>10K personal best</span></div>
       </div>
     </div>
     <figure class="media reveal" data-label="assets/beyond/running.jpg">
@@ -72,14 +77,75 @@
 
   <section>
     <span class="pillar">Recent races</span>
-    <h2 class="section-label reveal">A few results</h2>
-    <ul class="races reveal">
-      <li class="race"><span class="race__year">2026</span><span>Phnom Penh International Aquathlon</span><span class="race__place">Top 3 age cat.</span></li>
-      <li class="race"><span class="race__year">2026</span><span>Susu Phnom Penh City Run 5K</span><span class="race__place">Top 4 women</span></li>
-      <li class="race"><span class="race__year">2025</span><span>Romdoul Charity Run 8K</span><span class="race__place">Top 5 women</span></li>
-      <li class="race"><span class="race__year">2024</span><span>Susu Stride to Inspire 10K</span><span class="race__place">1st age cat.</span></li>
-      <li class="race"><span class="race__year">2024</span><span>NISC Cross Country 4K</span><span class="race__place">1st age cat.</span></li>
-    </ul>
+    <h2 class="section-label reveal">On repeat: race day</h2>
+    <!-- SONGS: give each race its song.
+         1. Open the song in Spotify → Share → Copy Song Link
+            (looks like https://open.spotify.com/track/4uLU6hMCjMI75M1A2tKUQC)
+         2. Paste the part after /track/ into data-spotify="..."
+         3. Put "Song – Artist" in data-song="..."
+         Rows with a song become clickable and play it in the bar below. -->
+    <div class="playlist reveal">
+      <div class="playlist__head">
+        <div class="playlist__cover" aria-hidden="true"><span>RACE<br>DAY</span></div>
+        <div class="playlist__meta">
+          <span class="mono">Playlist</span>
+          <h3 class="playlist__title">Race Day</h3>
+          <p class="muted">Kaknika · 7 results · 2024–2026</p>
+        </div>
+      </div>
+      <div class="playlist__cols" aria-hidden="true"><span>#</span><span>Race</span><span>Distance</span><span>Result</span></div>
+      <ol class="playlist__tracks">
+        <li class="track" data-spotify="" data-song="">
+          <span class="track__num"><span>1</span></span>
+          <span class="track__title">Phnom Penh International Aquathlon<small>2026</small></span>
+          <span class="track__dist">Aquathlon</span>
+          <span class="track__result">Top 3 age cat.</span>
+        </li>
+        <li class="track" data-spotify="" data-song="">
+          <span class="track__num"><span>2</span></span>
+          <span class="track__title">Susu Phnom Penh City Run 5K<small>2026</small></span>
+          <span class="track__dist">5K</span>
+          <span class="track__result">Top 4 women</span>
+        </li>
+        <li class="track" data-spotify="" data-song="">
+          <span class="track__num"><span>3</span></span>
+          <span class="track__title">Phnom Penh International Aquathlon<small>2025</small></span>
+          <span class="track__dist">Aquathlon</span>
+          <span class="track__result">Top 4</span>
+        </li>
+        <li class="track" data-spotify="" data-song="">
+          <span class="track__num"><span>4</span></span>
+          <span class="track__title">Cambodian National Youth Running Team<small>2025</small></span>
+          <span class="track__dist">Team trial</span>
+          <span class="track__result">Qualified</span>
+        </li>
+        <li class="track" data-spotify="" data-song="">
+          <span class="track__num"><span>5</span></span>
+          <span class="track__title">Romdoul Charity Run 8K<small>2025</small></span>
+          <span class="track__dist">8K</span>
+          <span class="track__result">Top 5 women</span>
+        </li>
+        <li class="track" data-spotify="" data-song="">
+          <span class="track__num"><span>6</span></span>
+          <span class="track__title">Susu Stride to Inspire 10K<small>2024</small></span>
+          <span class="track__dist">10K</span>
+          <span class="track__result">1st age cat.</span>
+        </li>
+        <li class="track" data-spotify="" data-song="">
+          <span class="track__num"><span>7</span></span>
+          <span class="track__title">NISC Cross Country 4K<small>2024</small></span>
+          <span class="track__dist">4K</span>
+          <span class="track__result">1st age cat.</span>
+        </li>
+      </ol>
+      <div class="nowplaying">
+        <span class="nowplaying__eq" aria-hidden="true"><i></i><i></i><i></i></span>
+        <div class="nowplaying__text"><span class="mono">Now playing</span><b>Training for a new 10K and 21K personal best</b></div>
+        <div class="nowplaying__bar" aria-hidden="true"><i></i></div>
+        <div class="nowplaying__player" id="npPlayer" hidden><div id="npEmbed"></div></div>
+        <div class="nowplaying__pbs"><span>5K PB <b>22:21</b></span><span>10K PB <b>50:51</b></span></div>
+      </div>
+    </div>
     <p style="margin-top:24px"><a class="text-link" href="achievements.html#athletics">All results <span aria-hidden="true">→</span></a></p>
 
     <h3 class="reveal" style="margin:72px 0 20px; font-size:1.2rem">CIA Eagles</h3>
@@ -92,18 +158,61 @@
 
   <!-- Content creation -->
   <section class="feature">
-    <figure class="media reveal" data-label="assets/beyond/content.jpg">
-      <img src="assets/beyond/content.jpg" alt="Behind the scenes of a TikTok video">
+    <!-- Phone with your clips.
+         Put vertical videos (9:16) in assets/beyond/ as clip-1.mp4, clip-2.mp4 …
+         and list them in data-clips below, in the order you want.
+         Missing files are skipped; with none, the phone shows content.jpg. -->
+    <figure class="phone reveal" data-clips="assets/beyond/clip-1.mp4, assets/beyond/clip-2.mp4, assets/beyond/clip-3.mp4" aria-label="My TikTok clips">
+      <div class="phone__body">
+        <span class="phone__island" aria-hidden="true"></span>
+        <div class="phone__screen">
+          <img class="phone__poster" src="assets/beyond/content.jpg" alt="Behind the scenes of a TikTok video">
+        </div>
+        <span class="phone__dots" aria-hidden="true"></span>
+      </div>
     </figure>
     <div>
       <span class="pillar">Content</span>
       <h2 class="reveal">Documenting it all.</h2>
-      <p class="feature__role">TikTok · CapCut · Canva</p>
+      <p class="feature__role">TikTok · Video editing · CapCut · Canva</p>
       <div class="feature__body reveal">
         <p>I make TikToks about student life, productivity, personal growth and the occasional productive day-in-my-life. I like documenting things as they happen and sharing them.</p>
         <p>I also create and manage TikTok and Facebook content for my uncle's durian business.</p>
+        <p>I also created a promotional video campaign for CollaNote. <a class="text-link" href="#collanote">More below <span aria-hidden="true">↓</span></a></p>
         <p class="todo">Add a link to your TikTok, or name a favourite video.</p>
       </div>
+    </div>
+  </section>
+
+  <!-- CollaNote campaign. Put the video at assets/beyond/collanote.mp4 -->
+  <section class="feature" id="collanote" style="scroll-margin-top:90px">
+    <div>
+      <span class="pillar">Campaign</span>
+      <h2 class="reveal">CollaNote campaign</h2>
+      <p class="feature__role">Promotional video · Completed</p>
+      <div class="feature__body reveal">
+        <p>A promotional video campaign I created for the note-taking app CollaNote.</p>
+        <p class="todo">How did the campaign come about, what was the idea behind the video, and where was it posted?</p>
+      </div>
+      <div class="figures reveal">
+        <div><b>9,057</b><span>views</span></div>
+        <div><b>616</b><span>likes</span></div>
+        <div><b>5</b><span>sales from the campaign</span></div>
+      </div>
+    </div>
+    <figure class="media reveal" data-kind="video" data-label="assets/beyond/collanote.mp4">
+      <video src="assets/beyond/collanote.mp4" muted loop playsinline preload="metadata" aria-label="The CollaNote campaign video"></video>
+    </figure>
+  </section>
+
+  <!-- Photo gallery: put real race, event and project photos in
+       assets/beyond/gallery-1.jpg ... gallery-8.jpg -->
+  <section>
+    <span class="pillar">Gallery</span>
+    <h2 class="section-label reveal">Some of it, in pictures</h2>
+    <div class="drift bleed">
+      <div class="drift__row "><div class="drift__track"><figure class="drift__item"><img src="assets/beyond/gallery-1.jpg" alt="Race photo" loading="lazy"></figure><figure class="drift__item"><img src="assets/beyond/gallery-2.jpg" alt="Aquathlon" loading="lazy"></figure><figure class="drift__item"><img src="assets/beyond/gallery-3.jpg" alt="Filming content" loading="lazy"></figure><figure class="drift__item"><img src="assets/beyond/gallery-4.jpg" alt="School event" loading="lazy"></figure><figure class="drift__item"><img src="assets/beyond/gallery-1.jpg" aria-hidden="true" alt="Race photo" loading="lazy"></figure><figure class="drift__item"><img src="assets/beyond/gallery-2.jpg" aria-hidden="true" alt="Aquathlon" loading="lazy"></figure><figure class="drift__item"><img src="assets/beyond/gallery-3.jpg" aria-hidden="true" alt="Filming content" loading="lazy"></figure><figure class="drift__item"><img src="assets/beyond/gallery-4.jpg" aria-hidden="true" alt="School event" loading="lazy"></figure></div></div>
+      <div class="drift__row drift__row--rev"><div class="drift__track"><figure class="drift__item"><img src="assets/beyond/gallery-5.jpg" alt="Giving back" loading="lazy"></figure><figure class="drift__item"><img src="assets/beyond/gallery-6.jpg" alt="Student Council" loading="lazy"></figure><figure class="drift__item"><img src="assets/beyond/gallery-7.jpg" alt="Training run" loading="lazy"></figure><figure class="drift__item"><img src="assets/beyond/gallery-8.jpg" alt="With friends" loading="lazy"></figure><figure class="drift__item"><img src="assets/beyond/gallery-5.jpg" aria-hidden="true" alt="Giving back" loading="lazy"></figure><figure class="drift__item"><img src="assets/beyond/gallery-6.jpg" aria-hidden="true" alt="Student Council" loading="lazy"></figure><figure class="drift__item"><img src="assets/beyond/gallery-7.jpg" aria-hidden="true" alt="Training run" loading="lazy"></figure><figure class="drift__item"><img src="assets/beyond/gallery-8.jpg" aria-hidden="true" alt="With friends" loading="lazy"></figure></div></div>
     </div>
   </section>
 
@@ -123,7 +232,7 @@
   <section class="cta" id="contact">
     <h2 class="reveal">Say <em>hi.</em></h2>
     <div class="cta__links">
-      <!-- TODO: replace with your real email and links -->
+      <!-- PLACEHOLDER LINKS: replace youremail@example.com and each href="#" with your real email, GitHub, LinkedIn, TikTok and résumé -->
       <a href="mailto:youremail@example.com">Email</a>
       <a href="#">GitHub</a>
       <a href="#">LinkedIn</a>
