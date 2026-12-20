@@ -621,7 +621,7 @@ if (hasCursor && !prefersReducedMotion) {
   const TILT_MAX = 9; // degrees
   const selector = [
     '.project-card', '.mcard', '.pcard', '.hl-card', '.strip', '.spotlight',
-    '.playlist__cover', '.hero__photo', '.tl__photo', '.media', '.feature .media', '.phone',
+    '.playlist__cover', '.hero__photo', '.tl__photo', '.media', '.feature .media', '.phone', '.pgallery__item',
   ].join(',');
 
   document.querySelectorAll(selector).forEach((el) => {
@@ -896,3 +896,4 @@ document.querySelectorAll('.site-preview[data-site]').forEach((box) => {
     new ResizeObserver(fit).observe(screen);
   });
 });
+

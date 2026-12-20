@@ -160,98 +160,189 @@
     <!-- Story: words + photos/videos for each part.
          Photos and videos go in assets/projects/kirishield/ -->
     <div class="pstory">
-    <article class="sstep sstep--lead">
+    <article class="sstep sstep--lead sstep--half">
       <div class="sstep__text reveal">
         <div class="sstep__head"><span class="sstep__num">01</span><h3 class="sstep__title">Problem</h3></div>
         <div class="sstep__body">
-          <p class="sstep__lede">Scam messages, fake links and AI-generated videos and pictures are getting harder to tell apart from the real thing, and elderly people in Cambodia are often the ones targeted.</p>
-          <p>KiriShield started with my grandmother.</p>
-          <p class="todo">What happened with your grandmother that made you start this? One or two sentences in your words.</p>
+          <p class="sstep__lede">Scam messages, fake links and AI-generated videos and pictures are getting harder to tell apart from the real thing, and <mark class="pk">elderly people in Cambodia</mark> are often the ones targeted.</p>
+          <p>KiriShield started with <mark class="pk">my grandmother</mark>.</p>
+          <blockquote class="kiri-quote">
+            <p>“Amy! Look at this building exploding. It was on fire at first, and now the whole thing collapsed!” My grandma gasped.</p>
+            <p>“Grandma, that’s not real, it’s AI!”</p>
+          </blockquote>
         </div>
       </div>
-      <figure class="media sstep__media wipe parallax" data-kind="photo" data-label="assets/projects/kirishield/cover.jpg">
-        <img src="assets/projects/kirishield/cover.jpg" alt="KiriShield: cover" loading="lazy">
+      <!-- ANIMATED MOCKUP: a phone playing a fake "breaking news" video of a building
+           on fire collapsing, then stamped AI-GENERATED. Pure HTML/CSS, no video file. -->
+      <figure class="media sstep__media kfake media--bare wipe" role="img" aria-label="Animation: a phone plays a viral video of a building on fire that collapses into dust, then a stamp appears saying AI-generated, not real">
+        <figcaption class="media__tag">Illustration</figcaption>
+        <div class="kfake__phone" aria-hidden="true">
+          <div class="kfake__screen">
+            <svg class="kfake__scene" viewBox="0 0 180 320" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <linearGradient id="kfSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1630"/><stop offset=".55" stop-color="#7a2e2a"/><stop offset="1" stop-color="#d2632c"/></linearGradient>
+                <clipPath id="kfGround"><rect x="0" y="0" width="180" height="262"/></clipPath>
+                <radialGradient id="kfGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffb347" stop-opacity=".8"/><stop offset="1" stop-color="#ff5a1f" stop-opacity="0"/></radialGradient>
+              </defs>
+              <rect width="180" height="320" fill="url(#kfSky)"/>
+              <circle class="kf-glow" cx="92" cy="120" r="80" fill="url(#kfGlow)"/>
+              <g fill="#1a1020" opacity=".75">
+                <rect x="0" y="190" width="26" height="80"/><rect x="22" y="170" width="20" height="100"/>
+                <rect x="140" y="180" width="22" height="90"/><rect x="158" y="160" width="22" height="110"/>
+              </g>
+              <g clip-path="url(#kfGround)">
+                <g class="kf-tower">
+                  <rect x="58" y="62" width="68" height="200" fill="#2b2030"/>
+                  <rect x="58" y="62" width="68" height="6" fill="#3a2c40"/>
+                  <g class="kf-windows" fill="#ffcf6b">
+                    <rect x="66" y="78" width="10" height="12"/><rect x="87" y="78" width="10" height="12"/><rect x="108" y="78" width="10" height="12"/>
+                    <rect x="66" y="102" width="10" height="12"/><rect x="87" y="102" width="10" height="12" opacity=".3"/><rect x="108" y="102" width="10" height="12"/>
+                    <rect x="66" y="126" width="10" height="12" opacity=".3"/><rect x="87" y="126" width="10" height="12"/><rect x="108" y="126" width="10" height="12" opacity=".3"/>
+                    <rect x="66" y="150" width="10" height="12"/><rect x="87" y="150" width="10" height="12" opacity=".3"/><rect x="108" y="150" width="10" height="12"/>
+                    <rect x="66" y="174" width="10" height="12" opacity=".3"/><rect x="87" y="174" width="10" height="12"/><rect x="108" y="174" width="10" height="12" opacity=".3"/>
+                    <rect x="66" y="198" width="10" height="12"/><rect x="87" y="198" width="10" height="12" opacity=".3"/><rect x="108" y="198" width="10" height="12"/>
+                    <rect x="66" y="222" width="10" height="12" opacity=".3"/><rect x="87" y="222" width="10" height="12"/><rect x="108" y="222" width="10" height="12" opacity=".3"/>
+                  </g>
+                  <g class="kf-fire">
+                    <path class="kf-flame" d="M72 66c-6-10 2-16 0-26 8 6 12 14 8 26z" fill="#ff7a1a"/>
+                    <path class="kf-flame f2" d="M88 66c-8-14 4-22 2-36 10 10 14 22 8 36z" fill="#ffb21f"/>
+                    <path class="kf-flame f3" d="M104 66c-6-12 2-18 0-30 9 8 12 18 7 30z" fill="#ff7a1a"/>
+                    <path class="kf-flame f2" d="M114 66c-4-8 2-12 0-20 6 5 8 12 5 20z" fill="#ffd25a"/>
+                    <path class="kf-flame f3" d="M64 110c-5-8 1-12 0-20 6 5 9 12 6 20z" fill="#ff8a1f"/>
+                    <path class="kf-flame" d="M120 134c-5-8 1-12 0-20 6 5 9 12 6 20z" fill="#ffb21f"/>
+                  </g>
+                </g>
+              </g>
+              <g class="kf-smoke" fill="#4a3a44">
+                <circle cx="80" cy="40" r="16"/><circle cx="100" cy="28" r="20"/><circle cx="118" cy="44" r="14"/>
+              </g>
+              <g class="kf-dust" fill="#b8a898">
+                <ellipse cx="92" cy="250" rx="70" ry="26"/><ellipse cx="60" cy="236" rx="34" ry="22"/><ellipse cx="124" cy="232" rx="38" ry="24"/><ellipse cx="92" cy="214" rx="40" ry="26"/>
+              </g>
+              <rect x="0" y="262" width="180" height="58" fill="#120c14"/>
+            </svg>
+            <div class="kfake__top"><span class="kfake__live">● LIVE</span> Breaking news</div>
+            <div class="kfake__side"><span>♥<b>24.1K</b></span><span>💬<b>3.2K</b></span><span>↗<b>9.8K</b></span></div>
+            <div class="kfake__cap"><b>@newsnow_kh</b> Building explodes and collapses in the city 😱🔥 #breaking</div>
+            <div class="kfake__bar"><i></i></div>
+            <div class="kfake__stamp"><b>AI-GENERATED</b><small>This never happened</small></div>
+          </div>
+        </div>
       </figure>
     </article>
-    <article class="sstep sstep--split">
+    <article class="sstep sstep--split sstep--wide">
       <div class="sstep__text reveal">
         <div class="sstep__head"><span class="sstep__num">02</span><h3 class="sstep__title">Idea</h3></div>
         <div class="sstep__body">
-          <p class="sstep__lede">A bot you can forward something suspicious to and get back a clear risk check, in Khmer.</p>
-          <p>KiriShield talks like a warm, respectful virtual grandchild. It calls the user “លោកអ្នក”, answers politely, and never makes anyone feel silly for asking.</p>
+          <p class="sstep__lede">A bot you can forward something suspicious to and get back a <mark class="pk">clear risk check</mark>, in Khmer.</p>
+          <p>KiriShield talks like a <mark class="pk">warm, respectful virtual grandchild</mark>. It calls the user “លោកអ្នក”, answers politely, and never makes anyone feel silly for asking.</p>
         </div>
       </div>
-      <figure class="media sstep__media wipe parallax" data-kind="photo" data-label="assets/projects/kirishield/photo-1.jpg">
-        <img src="assets/projects/kirishield/photo-1.jpg" alt="KiriShield: photo 1" loading="lazy">
+      <figure class="media media--shot sstep__media wipe">
+        <img src="assets/projects/kirishield/idea-khmer-english.png" alt="A job scam message checked by KiriShield: the original Khmer chat on the left and an English translation on the right. KiriShield rates it a high-risk scam at 95% and explains why." loading="lazy">
       </figure>
     </article>
     <article class="sstep sstep--duo">
       <div class="sstep__text reveal">
         <div class="sstep__head"><span class="sstep__num">03</span><h3 class="sstep__title">Design</h3></div>
         <div class="sstep__body">
-          <p class="sstep__lede">Every full answer follows the same four parts, so it's easy to read:</p>
-          <ul><li>A risk level: safe, caution, or high risk</li><li>A risk percentage</li><li>The reason, in two or three plain Khmer sentences</li><li>What to do next</li></ul>
-          <p>If a message is unclear, like a relative asking for money with no details, it asks one gentle question first instead of guessing.</p>
-          <p class="todo">Why Telegram? (One line is enough.)</p>
+          <p class="sstep__lede">Every full answer follows the <mark class="pk">same four parts</mark>, so it's easy to read:</p>
+          <ul><li>A <mark class="pk">risk level</mark>: safe, caution, or high risk</li><li>A <mark class="pk">risk percentage</mark></li><li>The <mark class="pk">reason</mark>, in two or three plain Khmer sentences</li><li><mark class="pk">What to do next</mark></li></ul>
+          <p class="mono" style="margin-top:14px">Why Telegram?</p>
+          <p>The Telecommunication Regulator of Cambodia (TRC) highlights that <mark class="pk">scams on Telegram</mark> are circulating more than ever before!</p>
         </div>
       </div>
-      <figure class="media sstep__media sstep__media--a wipe parallax" data-kind="photo" data-label="assets/projects/kirishield/photo-2.jpg">
-        <img src="assets/projects/kirishield/photo-2.jpg" alt="KiriShield: photo 2" loading="lazy">
+      <figure class="media media--shot sstep__media sstep__media--a wipe">
+        <img src="assets/projects/kirishield/design-khmer.png" alt="KiriShield's reply in Khmer to a fake Cellcard prize message asking for an OTP code" loading="lazy">
+        <figcaption class="media__tag">Khmer</figcaption>
       </figure>
-      <figure class="media sstep__media sstep__media--b wipe parallax" data-kind="photo" data-label="assets/projects/kirishield/photo-3.jpg">
-        <img src="assets/projects/kirishield/photo-3.jpg" alt="KiriShield: photo 3" loading="lazy">
+      <figure class="media media--shot sstep__media sstep__media--b wipe">
+        <img src="assets/projects/kirishield/design-english.png" alt="The same KiriShield reply translated into English: high risk scam, 95%, the reason, and what to do next" loading="lazy">
+        <figcaption class="media__tag">English</figcaption>
       </figure>
     </article>
-    <article class="sstep sstep--full">
+    <article class="sstep sstep--split sstep--even">
       <div class="sstep__text reveal">
         <div class="sstep__head"><span class="sstep__num">04</span><h3 class="sstep__title">Development</h3></div>
         <div class="sstep__body">
-          <p class="sstep__lede">Written in Python, using the Gemini API.</p>
-          <ul><li>Wrote the system instructions: the grandchild persona, strict Khmer spelling rules, the risk-scoring scale and the reply format</li><li>Parsed incoming Telegram messages and fixed the crashes caused by Telegram's entity parsing</li><li>Kept a separate conversation for each user, so a follow-up answer keeps its context</li><li>Tested it on lottery scams, phishing links, fake ABA links, suspicious job offers and top-up scams</li></ul>
-          <p class="mono" style="margin-top:12px">Test results: risk score per scenario</p>
-          <div class="results">
-          <div class="result"><span class="result__name">Lottery / prize scam</span><span class="result__score">~98%</span><span class="result__bar"><i style="--v:98%"></i></span></div>
-          <div class="result"><span class="result__name">Fake ABA Bank identity update</span><span class="result__score">~98%</span><span class="result__bar"><i style="--v:98%"></i></span></div>
-          <div class="result"><span class="result__name">E-commerce job scam</span><span class="result__score">~95%</span><span class="result__bar"><i style="--v:95%"></i></span></div>
-          <div class="result"><span class="result__name">Mobile top-up reward scam</span><span class="result__score">~95%</span><span class="result__bar"><i style="--v:95%"></i></span></div>
-          <div class="result"><span class="result__name">Legitimate family message</span><span class="result__score result__score--safe">0%</span><span class="result__bar"><i style="--v:0%"></i></span></div>
-          </div>
+          <p class="sstep__lede">Written in <mark class="pk">Python</mark>, using the <mark class="pk">Gemini API</mark>.</p>
+          <ul><li>Wrote the <mark class="pk">system instructions</mark>: the grandchild persona, strict Khmer spelling rules, the risk-scoring scale and the reply format</li><li>Parsed incoming Telegram messages and fixed the crashes caused by Telegram's <mark class="pk">entity parsing</mark></li><li>Kept a <mark class="pk">separate conversation for each user</mark>, so a follow-up answer keeps its context</li><li>Tested it on lottery scams, phishing links, fake ABA links, suspicious job offers and top-up scams</li></ul>
+          
         </div>
       </div>
-      <figure class="media sstep__media wipe parallax" data-kind="video" data-label="assets/projects/kirishield/video-1.mp4">
-        <video src="assets/projects/kirishield/video-1.mp4" muted loop playsinline preload="metadata" aria-label="KiriShield: video 1"></video>
+      <figure class="media media--shot media--code sstep__media wipe">
+        <img src="assets/projects/kirishield/dev-code.webp" alt="KiriShield's code in VS Code: the system prompt with its persona and strict Khmer spelling rules" loading="lazy">
       </figure>
+
     </article>
-    <article class="sstep sstep--flip">
+    <article class="sstep sstep--flip sstep--flipwide">
       <div class="sstep__text reveal">
         <div class="sstep__head"><span class="sstep__num">05</span><h3 class="sstep__title">Challenges</h3></div>
         <div class="sstep__body">
-          <p class="sstep__lede">Telegram's message formatting kept crashing the bot until the entity parsing was fixed. Phishing links were another one: the bot needed to read the link's domain properly before it could judge it, and that took some work to get right.</p>
-          <p class="todo">Anything else that was hard? Add or reword in your own voice.</p>
+          <p class="sstep__lede">Telegram's message formatting kept crashing the bot until I fixed how it handled <mark class="pk">entity parsing</mark>.</p>
+          <p>Phishing links were another challenge: the bot had to <mark class="pk">read a link's domain</mark> properly before it could judge it, and that took some work to get right.</p>
+          <p>The hardest part was the <mark class="pk">risk percentage</mark>. Getting the bot to give a number that actually matched how dangerous a message was took a lot of testing.</p>
         </div>
       </div>
-      <figure class="media sstep__media wipe parallax" data-kind="photo" data-label="assets/projects/kirishield/photo-4.jpg">
-        <img src="assets/projects/kirishield/photo-4.jpg" alt="KiriShield: photo 4" loading="lazy">
+      <figure class="media media--shot sstep__media wipe">
+        <img src="assets/projects/kirishield/challenge-parsing.png" alt="A KiriShield reply where the bold tags show up as plain text instead of bold letters" loading="lazy">
+        <figcaption class="media__note">Before the fix: Telegram showed the <code>&lt;b&gt;</code> and <code>&lt;/b&gt;</code> tags as text instead of turning them into <b>bold</b>.</figcaption>
       </figure>
     </article>
     <article class="sstep sstep--statement">
       <div class="sstep__text reveal">
         <div class="sstep__head"><span class="sstep__num">06</span><h3 class="sstep__title">What I learned</h3></div>
         <div class="sstep__body">
-          <p class="todo">What did building and testing KiriShield teach you?</p>
+          <p class="sstep__lede">Building and testing KiriShield taught me how much <mark class="pk">system prompting</mark> matters: one small detail can completely change the response.</p>
+          <p>I had to pay close attention to <mark class="pk">every word</mark> the bot used, so it sounded as natural and authentic as possible, while also checking <mark class="pk">its reasoning</mark> so the risk percentages weren't too far off.</p>
+          <p>A big <mark class="pk">margin of error</mark> would hurt the people it's meant to protect. KiriShield is supposed to help elders avoid scams, so if a message is most likely a scam but the bot says it's safe, it <mark class="pk">defeats its whole purpose</mark> and could lead someone straight into falling for one. That's why I check every detail, and why I've learned to think of <mark class="pk">every type of scam message</mark> I can, so I can test them all.</p>
         </div>
       </div>
     </article>
-    <article class="sstep sstep--split">
+    <article class="sstep sstep--split sstep--mascot">
       <div class="sstep__text reveal">
         <div class="sstep__head"><span class="sstep__num">07</span><h3 class="sstep__title">What's next</h3></div>
         <div class="sstep__body">
-          <p>Right now KiriShield is a tested prototype, not a public product.</p>
-          <p class="todo">Plans for getting it to real users?</p>
+          <p class="sstep__lede">Right now KiriShield is a <mark class="pk">tested prototype</mark>, not a public product. Here's my plan to get it to real people:</p>
+          <ol class="steps">
+            <li>Keep testing scam messages and use <mark class="pk">pattern recognition</mark> to make the risk percentage as accurate as possible, so the margin of error gets smaller</li>
+            <li>Make sure it can check screenshots of text, <mark class="pk">AI-generated images and AI-generated videos</mark></li>
+            <li>Make full conversations with follow-up questions work properly. Sometimes the bot loses its <mark class="pk">chat memory</mark>, so that's what I'm fixing</li>
+            <li>Have <mark class="pk">real people test it</mark>, including my grandma</li>
+            <li><mark class="pk">Launch it</mark> for people in Cambodia</li>
+            <li>Add <mark class="pk">more languages</mark>, so it can help people around the world</li>
+          </ol>
         </div>
       </div>
-      <figure class="media sstep__media wipe parallax" data-kind="video" data-label="assets/projects/kirishield/video-2.mp4">
-        <video src="assets/projects/kirishield/video-2.mp4" muted loop playsinline preload="metadata" aria-label="KiriShield: video 2"></video>
+      <figure class="kmascot sstep__media" role="img" aria-label="Illustration of KiriShield as a friendly shield-shaped robot waving hello">
+        <p class="kmascot__say" aria-hidden="true"><span lang="km">សួស្តី!</span> Hi, I'm KiriShield.</p>
+        <svg viewBox="0 0 260 300" aria-hidden="true">
+          <defs>
+            <linearGradient id="kmBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6EE7B7"/><stop offset="1" stop-color="#10B981"/></linearGradient>
+            <radialGradient id="kmBulb"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#F472B6"/><stop offset="1" stop-color="#DB2777"/></radialGradient>
+          </defs>
+          <ellipse class="km-shadow" cx="130" cy="286" rx="62" ry="9" fill="#000" opacity=".35"/>
+          <g class="km-bot">
+            <line x1="130" y1="40" x2="130" y2="64" stroke="#6EE7B7" stroke-width="5" stroke-linecap="round"/>
+            <circle class="km-bulb" cx="130" cy="33" r="9" fill="url(#kmBulb)"/>
+            <path d="M52 166 C38 172 28 182 24 194" stroke="#10B981" stroke-width="14" stroke-linecap="round" fill="none"/>
+            <circle cx="22" cy="198" r="10" fill="#6EE7B7"/>
+            <g class="km-wave">
+              <path d="M208 150 C222 140 230 128 234 114" stroke="#10B981" stroke-width="14" stroke-linecap="round" fill="none"/>
+              <circle cx="236" cy="108" r="11" fill="#6EE7B7"/>
+            </g>
+            <path d="M130 60 C172 60 202 69 214 78 L214 150 C214 204 176 236 130 254 C84 236 46 204 46 150 L46 78 C58 69 88 60 130 60Z" fill="url(#kmBody)"/>
+            <path d="M130 60 C172 60 202 69 214 78 L214 96 C190 84 162 78 130 78 C98 78 70 84 46 96 L46 78 C58 69 88 60 130 60Z" fill="#fff" opacity=".18"/>
+            <rect x="70" y="94" width="120" height="78" rx="28" fill="#0E1A17"/>
+            <g class="km-eyes" fill="#A7F3D0">
+              <ellipse cx="106" cy="128" rx="9" ry="11"/><ellipse cx="154" cy="128" rx="9" ry="11"/>
+            </g>
+            <circle cx="88" cy="152" r="6" fill="#F472B6" opacity=".65"/><circle cx="172" cy="152" r="6" fill="#F472B6" opacity=".65"/>
+            <path d="M114 150 Q130 163 146 150" stroke="#A7F3D0" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <circle cx="130" cy="207" r="17" fill="#fff" opacity=".22"/>
+            <path d="M121 207 l6 6 l12 -13" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </g>
+        </svg>
       </figure>
     </article>
     </div>
@@ -262,7 +353,7 @@
     <header class="case__head">
       <div class="case__meta"><span class="case__num">02</span><span class="badge badge--winner">Competition Winner</span></div>
       <h2 class="reveal">ScamSafe</h2>
-      <p class="case__hook reveal">An AI-powered scam awareness concept that won 1st Place at Youth Founders Summit Cambodia 2026.</p>
+      <p class="case__hook reveal">A 3-in-1 digital safety app my team built and pitched in one day. It won 1st Place at Young Founders Summit Cambodia 2026.</p>
       <ul class="tags"><li>AI</li><li>Cybersecurity awareness</li><li>Accessibility</li><li>Social impact</li><li>Pitch</li></ul>
     </header>
     <!-- Photos and videos go in assets/projects/scamsafe/ -->
@@ -271,8 +362,8 @@
       <div class="sstep__text reveal">
         <div class="sstep__head"><span class="sstep__num">01</span><h3 class="sstep__title">Problem</h3></div>
         <div class="sstep__body">
-          <p class="sstep__lede">Scams don't only arrive as texts anymore. They come as screenshots, videos and messages that look completely real.</p>
-          <p class="todo">How does ScamSafe connect to KiriShield? Was it the same team, or a new idea?</p>
+          <p class="sstep__lede">Scams don't only arrive as texts anymore. They come as screenshots, videos and messages that look <mark class="pk">completely real</mark>.</p>
+          <p>ScamSafe combines two of my other projects: <a class="xlink" href="#kirishield">KiriShield</a> and <a class="xlink" href="#techfoundation">TechFoundation</a>. Like KiriShield, it has a built-in AI chatbot. Like TechFoundation, it has teaching courses. On top of that, it adds an <mark class="pk">AI automation system</mark> built into other social media platforms, which scans text messages and files to check whether they're a scam.</p>
         </div>
       </div>
       <!-- LIVE SITE: the ScamSafe demo -->
@@ -288,52 +379,99 @@
         </div>
       </figure>
     </article>
-    <article class="sstep sstep--split">
+    <article class="sstep sstep--split sstep--wide sstep--tall">
       <div class="sstep__text reveal">
-        <div class="sstep__head"><span class="sstep__num">02</span><h3 class="sstep__title">The concept</h3></div>
+        <div class="sstep__head"><span class="sstep__num">02</span><h3 class="sstep__title">The summit</h3></div>
         <div class="sstep__body">
-          <p class="sstep__lede">ScamSafe is designed to let anyone upload a suspicious screenshot, video or text message and understand what they're looking at.</p>
-          <p class="mono">Planned features</p>
-          <ul><li>A scam risk assessment</li><li>An explanation of the suspicious signs it found</li><li>Recommended safety actions</li><li>Learning resources about common scams</li></ul>
-          <p class="muted">These are the features we pitched. There's an early demo you can try at the top of this story, but not all of them are built yet.</p>
+          <p class="sstep__lede">Young Founders Summit (YFS) is an entrepreneurship program where young people explore ideas, learn from others and discover what they can build.</p>
+          <p>In <mark class="pk">one day</mark>, we learned about entrepreneurship with technology, found a problem our community is facing, came up with a solution and <mark class="pk">pitched it</mark>. We also had to build a <mark class="pk">working demo</mark> to show in the pitch.</p>
+          <p>On October 25, 2026, <mark class="pk">98 young people</mark> in Phnom Penh turned their ideas into <mark class="pk">22 prototypes</mark>. I teamed up with students from other international schools: two from Western International School and one from BELTEI International School. We called our team <mark class="pk">4tech</mark>.</p>
+          <p>See more from YFS on <a class="xlink" href="https://www.instagram.com/wavesparks.co/" target="_blank" rel="noopener">Wavesparks' Instagram ↗</a></p>
         </div>
       </div>
-      <figure class="media sstep__media wipe parallax" data-kind="photo" data-label="assets/projects/scamsafe/photo-1.jpg">
-        <img src="assets/projects/scamsafe/photo-1.jpg" alt="ScamSafe: photo 1" loading="lazy">
+      <figure class="media sstep__media wipe parallax">
+        <img src="assets/projects/scamsafe/workshop.jpg" alt="A workshop session at Young Founders Summit Cambodia, with sticky notes on the table and a speaker at the front" loading="lazy">
+        <figcaption class="media__tag">A workshop at the summit</figcaption>
       </figure>
     </article>
-    <article class="sstep sstep--flip">
+    <article class="sstep sstep--concept">
       <div class="sstep__text reveal">
-        <div class="sstep__head"><span class="sstep__num">03</span><h3 class="sstep__title">The result</h3></div>
+        <div class="sstep__head"><span class="sstep__num">03</span><h3 class="sstep__title">The concept</h3></div>
         <div class="sstep__body">
-          <p class="sstep__lede">1st Place at Youth Founders Summit Cambodia 2026, and an invitation to take part in Youth Founders Summit Singapore.</p>
-          <p class="todo">Who was on your team, what was your role, and what did the judges respond to?</p>
+          <p class="sstep__lede">ScamSafe is a <mark class="pk">3-in-1 app</mark>: an AI automation system, an AI chatbot and technology courses, so people can check suspicious messages in one place.</p>
         </div>
       </div>
       <!-- PITCH DECK: the Canva slides (the design must stay shared as "anyone with the link can view") -->
       <figure class="media sstep__media site-preview wipe" data-site="https://www.canva.com/design/DAHeELCDthw/g2AQq-059YiX1WQTwXZqLw/view?embed" data-fit="none">
         <div class="site-preview__bar">
           <span class="site-preview__dots" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span class="site-preview__url">Pitch deck · Youth Founders Summit 2026</span>
+          <span class="site-preview__url">Pitch deck · YFS Cambodia 2026</span>
           <a class="site-preview__full" href="https://www.canva.com/design/DAHeELCDthw/g2AQq-059YiX1WQTwXZqLw/view" target="_blank" rel="noopener">Full screen <span aria-hidden="true">↗</span></a>
         </div>
         <div class="site-preview__screen">
-          <img src="assets/projects/scamsafe/photo-2.jpg" alt="" loading="lazy">
+          <img src="assets/projects/scamsafe/deck-cover.jpg" alt="" loading="lazy">
           <button class="site-preview__load" type="button"><span aria-hidden="true">▶</span> View the pitch deck</button>
         </div>
       </figure>
+      <div class="sstep__side sstep__body reveal">
+        <p>It's designed to let anyone upload a suspicious screenshot, video or text message and understand what they're looking at.</p>
+        <p class="mono">Planned features</p>
+          <ul><li>A scam risk assessment</li><li>An explanation of the suspicious signs it found</li><li>Recommended safety actions</li><li>Learning resources about common scams</li></ul>
+
+        <p><b>My role:</b> I was in charge of <mark class="pk">building the demo app</mark> and <mark class="pk">explaining it in our pitch</mark>. We built it with ChatGPT Sites, and you can try the early demo at the top of this story. Not every feature is built yet.</p>
+      </div>
+
     </article>
-    <article class="sstep sstep--split">
+    <article class="sstep sstep--concept sstep--mirror">
       <div class="sstep__text reveal">
-        <div class="sstep__head"><span class="sstep__num">04</span><h3 class="sstep__title">What's next</h3></div>
+        <div class="sstep__head"><span class="sstep__num">04</span><h3 class="sstep__title">The result</h3></div>
         <div class="sstep__body">
-          <p class="sstep__lede">Youth Founders Summit Singapore.</p>
-          <p class="todo">What do you want to have ready for Singapore?</p>
+          <p class="sstep__lede">Our team, 4tech, won <mark class="pk">1st Place</mark> at Young Founders Summit Cambodia 2026.</p>
+          <p>It was my <mark class="pk">first time</mark> joining a hackathon-style competition, and our team brought together different specialties:</p>
         </div>
       </div>
-      <figure class="media sstep__media wipe parallax" data-kind="photo" data-label="assets/projects/scamsafe/photo-3.jpg">
-        <img src="assets/projects/scamsafe/photo-3.jpg" alt="ScamSafe: photo 3" loading="lazy">
+      <figure class="media media--natural sstep__media wipe">
+        <img src="assets/projects/scamsafe/winners.jpg" alt="Our team holding our prizes after winning 1st place at Young Founders Summit Cambodia 2026" loading="lazy">
+        <figcaption class="media__tag">1st place</figcaption>
       </figure>
+      <div class="sstep__side sstep__body reveal">
+          <ul>
+            <li><b>Me, the software engineer:</b> I designed and built our app demo</li>
+            <li><b>Our hardware engineer:</b> she helped me build the AI automation demo</li>
+            <li><b>Our pitcher:</b> she introduced the problem and presented our idea</li>
+            <li><b>Our business lead:</b> she looked for ways to make money from the app, and we chose a <mark class="pk">B2B</mark> model</li>
+          </ul>
+        <p>The judges really liked our <mark class="pk">3-in-1 combo</mark>!</p>
+        <p>The winners' prize was a Nespresso blanket scarf.</p>
+      </div>
+
+    </article>
+    <div class="pgallery pgallery--4" aria-label="More photos from the day">
+      <figure class="pgallery__item wipe">
+        <img src="assets/projects/scamsafe/summit-group.jpg" alt="A group photo of everyone at Young Founders Summit Cambodia 2026" loading="lazy">
+        <figcaption>YFS Cambodia 2026</figcaption>
+      </figure>
+      <figure class="pgallery__item wipe">
+        <img src="assets/projects/scamsafe/team-selfie.jpg" alt="A selfie of our team of four at the summit" loading="lazy">
+        <figcaption>Team 4tech</figcaption>
+      </figure>
+      <figure class="pgallery__item wipe">
+        <img src="assets/projects/scamsafe/question.jpg" alt="Me asking a question with a microphone during a session" loading="lazy">
+        <figcaption>Asking a question during a session</figcaption>
+      </figure>
+      <figure class="pgallery__item wipe">
+        <img src="assets/projects/scamsafe/team-selfie-prizes.jpg" alt="Our team taking a selfie while holding our prizes" loading="lazy">
+        <figcaption>Taking our prizes home</figcaption>
+      </figure>
+    </div>
+    <article class="sstep sstep--plain sstep--widetext">
+      <div class="sstep__text reveal">
+        <div class="sstep__head"><span class="sstep__num">05</span><h3 class="sstep__title">YFS Singapore</h3></div>
+        <div class="sstep__body">
+          <p class="sstep__lede">After the summit, I applied for YFS Singapore, a 6-day program.</p>
+          <p>I made it through the <mark class="pk">shortlist</mark> and an <mark class="pk">interview</mark>, and was offered a <mark class="pk">50% scholarship</mark>. In the end I didn't go: my schedule was too tight, and I needed a full scholarship to attend.</p>
+        </div>
+      </div>
     </article>
     </div>
   </section>
@@ -343,7 +481,7 @@
     <header class="case__head">
       <div class="case__meta"><span class="case__num">03</span><span class="badge badge--active">Active</span></div>
       <h2 class="reveal">Twenty1 Studio</h2>
-      <p class="case__hook reveal">A small business I co-founded in April 2026. It started with an accidental order of 21 NeeDoh cubes.</p>
+      <p class="case__hook reveal">A small business I co-founded in April 2026. It started because my sister wanted me to order her NeeDoh Nice Cubes from Taobao.</p>
       <ul class="tags"><li>Co-founder</li><li>Branding</li><li>Social media</li><li>Website</li><li>Telegram automation</li></ul>
       <div class="figures reveal"><div><b>~$5K</b><span>in sales, first four months</span></div><div><b>Apr 2026</b><span>founded</span></div></div>
     </header>
@@ -354,8 +492,8 @@
       <div class="sstep__text reveal">
         <div class="sstep__head"><span class="sstep__num">01</span><h3 class="sstep__title">Problem</h3></div>
         <div class="sstep__body">
-          <p class="sstep__lede">In April 2026 we accidentally ordered 21 NeeDoh cubes. So we sold the extras.</p>
-          <p class="todo">What happened next? Who bought the first ones?</p>
+          <p class="sstep__lede">In April 2026, my sister asked me to order her a stress ball from China.</p>
+          <p>I decided to add <mark class="pk">21</mark> to the cart, and my co-founder and I <mark class="pk">split the cost</mark>. I gave my sister one and sold the other <mark class="pk">20</mark> to her friends and my friends at school. Soon, both the <mark class="pk">middle school and high school</mark> students knew about our business.</p>
         </div>
       </div>
       <!-- LIVE SITE: the real website runs inside this frame. To use it on another
@@ -377,7 +515,8 @@
         <div class="sstep__head"><span class="sstep__num">02</span><h3 class="sstep__title">Idea</h3></div>
         <div class="sstep__body">
           <p class="sstep__lede">Selling the extras turned into a real shop.</p>
-          <p>We started with squishies, then expanded into Pokémon cards, Pop Mart collectibles and other products.</p>
+          <p>After <mark class="pk">testing the market</mark> with the first 20 NeeDoh Nice Cubes, we decided to buy more. We bought different types of squishies and stress balls in different colors, and soon we had a whole <mark class="pk">list of preorders</mark>. Our products hadn't even arrived yet, and people were already booking them.</p>
+          <p>As our income grew, we kept expanding our stock, then moved into <mark class="pk">Pokémon cards</mark>, <mark class="pk">Pop Mart collectibles</mark> and other products.</p>
         </div>
       </div>
       <figure class="media sstep__media wipe parallax" data-kind="photo" data-label="assets/projects/twenty1-studio/photo-1.jpg">
@@ -389,7 +528,9 @@
         <div class="sstep__head"><span class="sstep__num">03</span><h3 class="sstep__title">Design</h3></div>
         <div class="sstep__body">
           <p class="sstep__lede">I handled the branding and the social media.</p>
-          <p class="todo">What does the brand look like, and how did you come up with it?</p>
+          <p>My partner handled the <mark class="pk">inventory</mark> and ordering new goods: looking at the market for newer products and deciding what to sell.</p>
+          <p>I started by designing several versions of our <mark class="pk">logo</mark> and setting up our <mark class="pk">TikTok</mark> and <mark class="pk">Instagram</mark> pages. I made sure to post at least <mark class="pk">one video a day</mark> on both accounts showing our products.</p>
+          <p>One of the first things that made our TikTok <mark class="pk">go viral</mark> was a day-in-my-life vlog: I added a small clip of me playing with the NeeDoh cube and tagged our business account in the caption for anyone who wanted one too.</p>
         </div>
       </div>
       <figure class="media sstep__media sstep__media--a wipe parallax" data-kind="photo" data-label="assets/projects/twenty1-studio/photo-2.jpg">

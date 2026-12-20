@@ -1616,7 +1616,7 @@ section:last-of-type { border-bottom: none; }
 }
 
 .sstep.is-visible .sstep__num { color: var(--green); -webkit-text-stroke-color: var(--green); }
-.sstep:nth-child(even).is-visible .sstep__num { color: var(--pink); -webkit-text-stroke-color: var(--pink); }
+.sstep:nth-of-type(even).is-visible .sstep__num { color: var(--pink); -webkit-text-stroke-color: var(--pink); }
 
 .sstep__title {
   font-family: 'Martian Mono', monospace;
@@ -3537,3 +3537,257 @@ html.is-shell .site-frame { opacity: 1; pointer-events: auto; }
     var(--surface);
 }
 .site-preview.no-cover.is-live .site-preview__screen { background: #fff; }
+
+/* ===== KiriShield story bits ===== */
+.kiri-quote { margin: 14px 0 4px; padding: 14px 18px; border-left: 3px solid var(--pink); border-radius: 4px 14px 14px 4px; background: color-mix(in srgb, var(--pink) 8%, transparent); }
+.kiri-quote p { margin: 0; font-family: 'Instrument Serif', serif; font-size: 1.28rem; line-height: 1.4; }
+.kiri-quote p + p { margin-top: 8px; color: var(--pink); }
+mark.pk { background: none; color: var(--pink); font-weight: 600; }
+/* screenshots: show the whole picture, never crop it */
+.media--shot { aspect-ratio: auto !important; background: #10181e; display: flex; flex-direction: column; justify-content: center; }
+.media--shot img { height: auto !important; object-fit: contain; }
+.media__tag {
+  position: absolute; top: 12px; left: 12px; z-index: 2;
+  padding: 4px 10px; border-radius: 999px; font: 600 0.72rem 'Martian Mono', monospace; letter-spacing: 0.04em;
+  color: #fff; background: rgba(10, 10, 15, 0.7); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+.media__note { padding: 12px 16px 14px; font-size: 0.84rem; line-height: 1.5; color: #c9d3dd; background: #10181e; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+.media__note code { font-family: 'Martian Mono', monospace; font-size: 0.78rem; color: var(--pink); }
+.media--shot .media__tag { position: static; align-self: flex-start; margin: 10px 12px 12px; background: #1f2c3c; }
+
+/* =========================================================
+   KiriShield: animated "fake viral video" phone mockup
+   One 8s loop: on fire → shakes → collapses into dust → AI-GENERATED stamp
+   ========================================================= */
+.kfake {
+  display: grid; place-items: center;
+  background:
+    radial-gradient(50% 70% at 50% 60%, color-mix(in srgb, var(--pink) 22%, transparent), transparent 70%),
+    radial-gradient(40% 60% at 20% 20%, color-mix(in srgb, var(--green) 14%, transparent), transparent 70%),
+    var(--surface);
+}
+.kfake__phone {
+  height: 88%; aspect-ratio: 9 / 18.5; padding: 7px; border-radius: 30px;
+  background: linear-gradient(145deg, #2a2a33, #0c0c11); box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.7), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+.kfake__screen { position: relative; width: 100%; height: 100%; border-radius: 24px; overflow: hidden; background: #000; container-type: size; }
+.kfake__scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.kfake__top {
+  position: absolute; top: 4%; left: 6%; right: 6%; display: flex; align-items: center; gap: 6px;
+  font: 700 max(9px, 4.6cqw) 'Plus Jakarta Sans', sans-serif; color: #fff; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+}
+.kfake__live { padding: 2px 6px; border-radius: 4px; background: #e5243b; font-size: 0.85em; animation: kf-live 1s steps(2) infinite; }
+.kfake__side { position: absolute; right: 5%; bottom: 22%; display: grid; gap: 10px; text-align: center; font-size: max(11px, 6cqw); color: #fff; }
+.kfake__side span { display: grid; line-height: 1.1; }
+.kfake__side b { font: 700 max(7px, 3.4cqw) 'Plus Jakarta Sans', sans-serif; }
+.kfake__cap { position: absolute; left: 6%; right: 22%; bottom: 7%; font: 500 max(8px, 4.2cqw)/1.35 'Plus Jakarta Sans', sans-serif; color: #fff; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7); }
+.kfake__cap b { display: block; font-weight: 700; }
+.kfake__bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255, 255, 255, 0.25); }
+.kfake__bar i { display: block; height: 100%; background: #fff; animation: kf-bar 8s linear infinite; }
+.kfake__stamp {
+  position: absolute; left: 50%; top: 44%; translate: -50% -50%; rotate: -12deg;
+  display: grid; gap: 2px; padding: 8px 14px; text-align: center; border: 3px solid var(--pink); border-radius: 10px;
+  background: rgba(10, 10, 15, 0.78); color: var(--pink); opacity: 0; scale: 2;
+  animation: kf-stamp 8s ease infinite;
+}
+.kfake__stamp b { font: 800 max(12px, 9cqw) 'Bricolage Grotesque', sans-serif; letter-spacing: 0.02em; white-space: nowrap; }
+.kfake__stamp small { font: 600 max(7px, 4cqw) 'Plus Jakarta Sans', sans-serif; color: #fff; }
+
+.kfake svg * { transform-box: fill-box; }
+.kf-tower { transform-origin: 50% 100%; animation: kf-tower 8s cubic-bezier(.55, 0, .7, .4) infinite; }
+.kf-flame { transform-origin: 50% 100%; animation: kf-flame 0.5s ease-in-out infinite alternate; }
+.kf-flame.f2 { animation-duration: 0.38s; }
+.kf-flame.f3 { animation-duration: 0.62s; animation-delay: -0.2s; }
+.kf-windows rect:nth-child(3n) { animation: kf-flicker 0.7s steps(2) infinite; }
+.kf-smoke { animation: kf-smoke 8s ease-in-out infinite; transform-origin: 50% 100%; }
+.kf-dust { transform-origin: 50% 100%; opacity: 0; animation: kf-dust 8s ease-out infinite; }
+.kf-glow { transform-origin: 50% 50%; animation: kf-glow 8s ease-in-out infinite; }
+
+@keyframes kf-flame { from { transform: scaleY(0.85) skewX(-4deg); } to { transform: scaleY(1.15) skewX(5deg); } }
+@keyframes kf-flicker { 50% { opacity: 0.25; } }
+@keyframes kf-live { 50% { opacity: 0.5; } }
+@keyframes kf-bar { from { width: 0; } to { width: 100%; } }
+@keyframes kf-tower {
+  0%, 30% { transform: none; }
+  32% { transform: translateX(-1.5px) rotate(-0.6deg); }
+  34% { transform: translateX(1.5px) rotate(0.6deg); }
+  36% { transform: translateX(-1px); }
+  38% { transform: none; }
+  58% { transform: translateY(105%) scaleY(0.9); }
+  100% { transform: translateY(105%) scaleY(0.9); }
+}
+@keyframes kf-smoke { 0% { transform: translateY(6px) scale(0.9); opacity: 0.7; } 35% { transform: translateY(-6px) scale(1.15); opacity: 0.9; } 55%, 100% { transform: translateY(-20px) scale(1.4); opacity: 0; } }
+@keyframes kf-dust { 0%, 38% { opacity: 0; transform: scale(0.3, 0.2); } 50% { opacity: 0.95; transform: scale(1, 0.9); } 72% { opacity: 0.8; transform: scale(1.35, 1.3); } 90%, 100% { opacity: 0; transform: scale(1.6, 1.6); } }
+@keyframes kf-glow { 0%, 38% { opacity: 1; transform: scale(1); } 55%, 100% { opacity: 0.25; transform: scale(0.8); } }
+@keyframes kf-stamp { 0%, 62% { opacity: 0; scale: 2; } 67% { opacity: 1; scale: 0.95; } 70%, 94% { opacity: 1; scale: 1; } 100% { opacity: 0; scale: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .kf-tower, .kf-flame, .kf-windows rect, .kf-smoke, .kf-dust, .kf-glow, .kfake__bar i, .kfake__live { animation: none; }
+  .kfake__stamp { animation: none; opacity: 1; scale: 1; }
+}
+
+/* KiriShield layout tweaks */
+@media (min-width: 901px) {
+  /* Problem: words and the landscape animation share the row half and half */
+  .sstep--lead.sstep--half .sstep__text { grid-column: 1 / span 6; }
+  .sstep--lead.sstep--half .sstep__media { grid-column: 7 / -1; aspect-ratio: 4 / 3; }
+  .sstep--lead.sstep--half .sstep__lede { font-size: clamp(1.3rem, 2vw, 1.7rem); }
+  /* Stack: words on top, a big picture underneath at full width */
+  .sstep--stack .sstep__text { grid-column: 1 / span 8; }
+  .sstep--stack .sstep__media { grid-column: 1 / -1; }
+}
+.media--code { background: #1e1e1e; }
+.sstep__body .sstep__lede + p { margin-top: 2px; }
+
+/* ===== Round 12: KiriShield fixes + tighter spacing ===== */
+/* Less space between project stories and between their steps */
+.case { padding: 80px 0; }
+.pstory { gap: clamp(56px, 7vw, 96px); }
+@media (max-width: 768px) { .case { padding: 56px 0; } }
+
+/* Problem animation: just the phone, label on top */
+.kfake.media--bare {
+  background: none; border: 0; box-shadow: none; overflow: visible;
+  aspect-ratio: auto !important; display: flex; flex-direction: column; align-items: center; gap: 12px;
+}
+.kfake.media--bare .media__tag { position: static; }
+.kfake.media--bare .kfake__phone { height: min(600px, 74vh); }
+@media (max-width: 900px) { .kfake.media--bare .kfake__phone { height: min(520px, 70vh); } }
+
+@media (min-width: 901px) {
+  .sstep--lead.sstep--half .sstep__media { aspect-ratio: auto; }
+  /* Idea: half and half, picture a little bigger */
+  .sstep--wide .sstep__text { grid-column: 1 / span 5; }
+  .sstep--wide .sstep__media { grid-column: 6 / -1; }
+  /* Challenges: words moved left, away from the side menu */
+  .sstep--flip .sstep__text { grid-column: 7 / span 5; }
+}
+
+/* Numbered plan list */
+.sstep__body ol.steps { display: grid; gap: 10px; counter-reset: st; list-style: none; padding: 0; margin: 0; }
+.sstep__body ol.steps li { counter-increment: st; padding-left: 40px; }
+.sstep__body ol.steps li::before {
+  content: counter(st); left: 0; top: 0.1em; width: 26px; height: 26px; border-radius: 50%;
+  display: grid; place-items: center; background: color-mix(in srgb, var(--pink) 16%, transparent);
+  color: var(--pink); font: 600 0.78rem 'Martian Mono', monospace;
+}
+
+/* ===== KiriShield mascot (What's next) ===== */
+@media (min-width: 901px) {
+  .sstep--mascot .sstep__text { grid-column: 1 / span 7; }
+  .sstep--mascot .sstep__media { grid-column: 8 / span 4; }
+}
+.kmascot { aspect-ratio: auto !important; display: grid; justify-items: center; gap: 4px; margin: 0; }
+.kmascot svg { width: min(100%, 280px); height: auto; overflow: visible; }
+.kmascot__say {
+  position: relative; justify-self: center; margin: 0 0 4px; padding: 10px 16px; border-radius: 18px;
+  background: var(--surface); border: 1px solid var(--border); color: var(--text);
+  font: 600 0.95rem 'Plus Jakarta Sans', sans-serif; white-space: nowrap;
+  animation: km-say 4s ease-in-out infinite;
+}
+.kmascot__say::after {
+  content: ""; position: absolute; left: 50%; bottom: -7px; width: 12px; height: 12px; translate: -50% 0; rotate: 45deg;
+  background: var(--surface); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border);
+}
+.kmascot__say span { color: var(--pink); }
+.kmascot svg * { transform-box: fill-box; }
+.km-bot { animation: km-float 4s ease-in-out infinite; }
+.km-shadow { transform-origin: 50% 50%; animation: km-shadow 4s ease-in-out infinite; }
+.km-wave { transform-origin: 0% 100%; animation: km-wave 1.6s ease-in-out infinite; }
+.km-eyes ellipse { transform-origin: 50% 50%; animation: km-blink 4.5s infinite; }
+.km-bulb { animation: km-bulb 2s ease-in-out infinite; }
+@keyframes km-float { 50% { transform: translateY(-10px); } }
+@keyframes km-shadow { 50% { transform: scale(0.82); opacity: 0.22; } }
+@keyframes km-wave { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-22deg); } }
+@keyframes km-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+@keyframes km-bulb { 50% { filter: drop-shadow(0 0 8px #F472B6); } }
+@keyframes km-say { 50% { transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) {
+  .km-bot, .km-shadow, .km-wave, .km-eyes ellipse, .km-bulb, .kmascot__say { animation: none; }
+}
+
+/* ===== ScamSafe photos ===== */
+.media--natural { aspect-ratio: auto !important; }
+.media--natural img { height: auto !important; }
+.pgallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: calc(-1 * clamp(24px, 3vw, 48px)); }
+.pgallery__item { margin: 0; }
+.pgallery__item img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; border-radius: 16px; border: 1px solid var(--border); }
+.pgallery__item figcaption { margin-top: 8px; font-size: 0.85rem; color: var(--text-muted); }
+@media (max-width: 900px) { .pgallery { grid-template-columns: 1fr 1fr; margin-top: 0; } .pgallery__item:first-child { grid-column: 1 / -1; } }
+
+/* KiriShield mascot: a bit bigger */
+.kmascot svg { width: min(100%, 360px); }
+@media (min-width: 901px) { .sstep--mascot .sstep__media { grid-column: 8 / span 4; justify-self: center; width: 100%; } }
+@media (min-width: 901px) {
+  .sstep--mascot .sstep__text { grid-column: 1 / span 6; }
+  .sstep--mascot .sstep__media { grid-column: 7 / span 5; }
+}
+
+/* ScamSafe: row of four photos, and a full-width text step */
+.pgallery--4 { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 900px) { .pgallery--4 { grid-template-columns: 1fr 1fr; } .pgallery--4 .pgallery__item:first-child { grid-column: auto; } }
+@media (min-width: 901px) { .sstep--widetext .sstep__text { grid-column: 1 / span 11; } }
+@media (min-width: 901px) { .sstep--tall .sstep__media { aspect-ratio: 1 / 1; } }
+
+/* ===== ScamSafe round: links, two-column text, full-width step ===== */
+a.xlink { color: var(--pink); font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; text-decoration-color: color-mix(in srgb, var(--pink) 45%, transparent); transition: text-decoration-color 0.2s; }
+a.xlink:hover { text-decoration-color: var(--pink); }
+mark.pk { font-weight: 700; }
+@media (min-width: 901px) {
+  .sstep--cols .sstep__text { grid-column: 1 / span 11; }
+  .sstep--cols .sstep__body { grid-template-columns: 1fr 1fr; grid-auto-flow: row dense; column-gap: 56px; align-items: start; }
+  .sstep--cols .sstep__body > :nth-child(-n+2) { grid-column: 1; }
+  .sstep--cols .sstep__body > :nth-child(n+3) { grid-column: 2; }
+  .sstep--widetext .sstep__text { grid-column: 1 / -1; }
+}
+.sstep--widetext .sstep__body p { max-width: none; }
+/* photo row: let the tilt show on the picture */
+.pgallery__item.tilt { transform-style: preserve-3d; }
+.sstep__col { display: grid; gap: 14px; align-content: start; }
+@media (min-width: 901px) { .sstep--cols .sstep__body > :nth-child(n) { grid-column: auto; } }
+
+/* ScamSafe 03: heading and first sentence across the top, deck left, details right */
+@media (min-width: 901px) {
+  .sstep--concept { align-items: center; row-gap: 28px; }
+  .sstep--concept .sstep__text { grid-column: 1 / span 11; grid-row: 1; }
+  .sstep--concept .sstep__text .sstep__lede { max-width: 880px; }
+  .sstep--concept .sstep__media { grid-column: 1 / span 6; grid-row: 2; }
+  .sstep--concept .sstep__side { grid-column: 7 / span 5; grid-row: 2; }
+  .sstep--concept .sstep__full { grid-column: 1 / span 11; grid-row: 3; }
+}
+@media (max-width: 900px) { .sstep--concept .sstep__side, .sstep--concept .sstep__full { grid-column: 1 / -1; } }
+@media (min-width: 901px) {
+  .sstep--concept .sstep__text,
+  .sstep--concept .sstep__full { grid-column: 1 / -1; }
+  .sstep--concept .sstep__text .sstep__lede { max-width: none; }
+  .sstep--concept .sstep__side { grid-column: 7 / -1; }
+  /* 04: spread the roles list so it lines up with the photo */
+  .sstep--concept .sstep__side ul { gap: var(--side-gap, 8px); }
+}
+@media (min-width: 901px) {
+  .sstep--fit .sstep__side { align-self: stretch; display: flex; flex-direction: column; padding: 6px 0; }
+  .sstep--fit .sstep__side ul { flex: 1; align-content: space-between; }
+}
+@media (min-width: 901px) { .sstep--flipwide .sstep__text { grid-column: 7 / -1; } }
+
+/* ===== Round: mirrored wide steps, tidy lists, pink tags ===== */
+@media (min-width: 901px) {
+  .sstep--mirror .sstep__side { grid-column: 1 / span 6; grid-row: 2; }
+  .sstep--mirror .sstep__media { grid-column: 7 / -1; grid-row: 2; }
+  .sstep--concept .sstep__side ul { gap: 6px; }
+}
+.sstep--concept .sstep__side li { line-height: 1.5; }
+/* KiriShield Challenges: the two smaller paragraphs */
+.sstep--flipwide .sstep__body p:not(.sstep__lede) { font-size: 16px; }
+/* What's next list: no line above the first item */
+.sstep__body ol.steps { border-top: 0; padding-top: 0; }
+/* Project tags: pink outline */
+.case .tags li { border-color: color-mix(in srgb, var(--pink) 55%, transparent); color: var(--text); background: color-mix(in srgb, var(--pink) 8%, transparent); }
+/* KiriShield 04: words on the left (title first), picture centred beside them */
+@media (min-width: 901px) {
+  .sstep--even { align-items: center; }
+  .sstep--even .sstep__text { grid-column: 1 / span 6; }
+  .sstep--even .sstep__media { grid-column: 7 / -1; }
+}
+/* What's next list numbers: green */
+.sstep__body ol.steps li::before { background: color-mix(in srgb, var(--green) 16%, transparent); color: var(--green); }

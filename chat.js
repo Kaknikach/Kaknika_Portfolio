@@ -48,13 +48,13 @@ const CHAT_FAQ = [
   },
   {
     id: 'scamsafe',
-    keys: 'scamsafe scam safe youth founders summit yfs pitch competition won first place 1st cybersecurity singapore',
-    answer: `<b>ScamSafe</b> is an AI scam-awareness concept for checking suspicious screenshots, videos and texts. It won <b>1st Place at Youth Founders Summit Cambodia 2026</b> and earned an invitation to Youth Founders Summit Singapore. There's an early demo and the pitch deck on the <a href="projects.html#scamsafe">Projects page →</a> Not every pitched feature is built yet.`,
+    keys: 'scamsafe scam safe youth founders summit yfs pitch competition won first place 1st cybersecurity singapore young 4tech team scarf prize nespresso',
+    answer: `<b>ScamSafe</b> is a 3-in-1 digital safety app (an AI automation system, an AI chatbot and technology courses) for checking suspicious messages. Kaknika's team, 4tech, built and pitched it in one day and won <b>1st Place at Young Founders Summit Cambodia 2026</b>. She built the demo app and explained it in the pitch. She was later offered a 50% scholarship to YFS Singapore. You can try the demo and see the pitch deck on the <a href="projects.html#scamsafe">Projects page</a>.`,
   },
   {
     id: 'twenty1', chip: 'Tell me about Twenty1 Studio',
     keys: 'twenty1 twenty one studio business shop store needoh squishies pokemon pop mart sales sell money revenue earn earned profit entrepreneur',
-    answer: `<b>Twenty1 Studio</b> is a small business she co-founded in April 2026, after an accidental order of 21 NeeDoh cubes. It now sells squishies, Pokémon cards and Pop Mart collectibles, with about US$5,000 in sales in its first four months. She did the branding and social media and built the shop website, which sends orders straight to Telegram. You can try the live site on the <a href="projects.html#twenty1-studio">Projects page →</a>`,
+    answer: `<b>Twenty1 Studio</b> is a small business she co-founded in April 2026, after her sister asked her to order NeeDoh Nice Cubes from Taobao. She ordered 21, gave her sister one and sold the other 20 to friends at school. It now sells squishies, Pokémon cards and Pop Mart collectibles, with about US$5,000 in sales in its first four months. She did the branding and social media and built the shop website, which sends orders straight to Telegram. You can try the live site on the <a href="projects.html#twenty1-studio">Projects page →</a>`,
   },
   {
     id: 'eagle',
@@ -120,7 +120,7 @@ const CHAT_FAQ = [
     id: 'awards', chip: 'Top achievements',
     keys: 'awards achievements won win competitions highlights proud best olympiad medals prizes accomplishments',
     answer: `A few highlights:<ul>
-      <li>1st Place, Youth Founders Summit Cambodia 2026 (ScamSafe)</li>
+      <li>1st Place, Young Founders Summit Cambodia 2026 (ScamSafe)</li>
       <li>AP Scholar with Distinction (2025)</li>
       <li>Academic Achiever Award, G9 and G10</li>
       <li>Copernicus Physics &amp; Astronomy Olympiad: Silver, qualified for the Global Round</li>
