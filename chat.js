@@ -35,8 +35,7 @@ const CHAT_FAQ = [
       <li><a href="projects.html#kirishield">KiriShield</a>: Prototype</li>
       <li><a href="projects.html#scamsafe">ScamSafe</a>: Competition Winner</li>
       <li><a href="projects.html#twenty1-studio">Twenty1 Studio</a>: Active business</li>
-      <li><a href="projects.html#eagle-bookings">Eagle Bookings</a>: In Development</li>
-      <li><a href="projects.html#focus-quest">Focus Quest</a>: In Development</li>
+      <li><a href="projects.html#eagle-bookings">Eagle Bookings</a>: Published</li>
       <li><a href="projects.html#techfoundation">TechFoundation</a>: Active</li>
       <li><a href="projects.html#go2uni">Go2Uni</a>: Academic Project</li>
       <li><a href="projects.html#stuco-platform">STUCO Opportunity Platform</a>: Idea</li></ul>`,
@@ -58,28 +57,23 @@ const CHAT_FAQ = [
   },
   {
     id: 'eagle',
-    keys: 'eagle bookings booking rooms room reserve',
-    answer: `<b>Eagle Bookings</b> is a room-booking platform she's building as Student Council President, so the around 40 clubs at her school can reserve meeting spaces more easily. It's still in development and not used schoolwide yet, but you can try a preview on the <a href="projects.html#eagle-bookings">Projects page →</a>`,
-  },
-  {
-    id: 'focus',
-    keys: 'focus quest study planner app gamified flutterflow firebase xp badges schedule',
-    answer: `<b>Focus Quest</b> is a gamified study-planning app she's building in FlutterFlow and Firebase. The idea: turn exams and assignments into a plan students actually stick to, with XP, badges and achievements for staying consistent. It's in development. <a href="projects.html#focus-quest">More →</a>`,
+    keys: 'eagle bookings booking rooms room reserve club clubs meeting clash calendar',
+    answer: `<b>Eagle Bookings</b> is a room-booking platform she built as Student Council President, so the around 40 clubs at her school can reserve meeting spaces more easily. It's published for schoolwide use, and you can try it on the <a href="projects.html#eagle-bookings">Projects page →</a>`,
   },
   {
     id: 'techfoundation',
-    keys: 'techfoundation tech foundation classes teaching elderly seniors digital literacy canva capcut free weekly teach',
-    answer: `<b>TechFoundation</b> is a digital literacy initiative she co-founded with friends. They run free weekly classes to bring the elderly community back into the loop, covering Canva, CapCut, AI and staying safe online. <a href="projects.html#techfoundation">More →</a>`,
+    keys: 'techfoundation tech foundation classes workshop workshops teaching elderly seniors digital literacy canva capcut free weekly teach chromebook chromebooks laptops donate',
+    answer: `<b>TechFoundation</b> is a digital literacy initiative she co-founded with friends in August 2026. They post free tips and tutorials on Canva, CapCut, AI and staying safe online, and answer questions in a Telegram group. Next, they want to start weekly online workshops, and later donate around 15 Chromebooks to kids in the provinces. You can look through some of the posts on the <a href="projects.html#techfoundation">Projects page →</a>`,
   },
   {
     id: 'go2uni',
-    keys: 'go2uni uni preparation concept pricing',
-    answer: `<b>Go2Uni</b> is a university-preparation business concept she developed for AP Business and Personal Finance, with pricing, competitor research and unit costs. It's a class project, not a launched business. <a href="projects.html#go2uni">More →</a>`,
+    keys: 'go2uni uni applications application preparation concept pricing price subscribers break even interviews mentors portfolio builder ap business',
+    answer: `<b>Go2Uni</b> is an app idea for organizing university applications: discover and compare universities, track deadlines, build a portfolio and talk to verified university students. She interviewed two seniors, compared competitors and priced it at $12 for 3 months, so it would need 6 subscribers to break even. It's a class project for AP Business with Personal Finance, not a launched business. <a href="projects.html#go2uni">More →</a>`,
   },
   {
     id: 'stucoplatform',
     keys: 'opportunity platform stuco opportunities events board idea',
-    answer: `The <b>STUCO Opportunity Platform</b> is an idea she has for her school: one place for every event and opportunity, with an opportunity board and admin approval. Nothing is built yet. <a href="projects.html#stuco-platform">More →</a>`,
+    answer: `The <b>STUCO Opportunity Platform</b> is an idea she has for her school: one place for every event and opportunity. Students could submit what they find, AI would pull out the details, and an admin would approve it before it goes live. Nothing is built yet. <a href="projects.html#stuco-platform">More →</a>`,
   },
   {
     id: 'stuco', chip: 'Her leadership roles',
@@ -99,7 +93,7 @@ const CHAT_FAQ = [
   {
     id: 'msm',
     keys: 'math science mystery stem competition msm organized',
-    answer: `She co-founded <b>Math &amp; Science Mystery</b> and is its Vice President. It's a STEM competition for Grades 1 to 10 across Phnom Penh, with 300+ participants. She organized both the Online Round and the Finals Round. <a href="leadership.html#msm">More →</a>`,
+    answer: `She co-founded <b>Math &amp; Science Mystery</b> and is its Vice President. It's a STEM competition for Grades 1 to 10 from all over Cambodia, with 300+ participants. She helped organize both the online and final rounds. <a href="leadership.html#msm">More →</a>`,
   },
   {
     id: 'ted',
@@ -157,7 +151,7 @@ const CHAT_FAQ = [
   {
     id: 'service',
     keys: 'volunteer volunteering community service giving back charity fundraising donate donation help',
-    answer: `Some of the ways she gives back: books and supplies for 200+ students in Kampong Cham through Voices of Insight, Student Council fundraising for people affected by the Cambodia–Thailand border conflict, gifts for children at CCF with Interact Club, and free weekly tech classes through TechFoundation. <a href="beyond.html">More →</a>`,
+    answer: `Some of the ways she gives back: books and supplies for 200+ students in Kampong Cham through Voices of Insight, Student Council fundraising for people affected by the Cambodia–Thailand border conflict, gifts for children at CCF with Interact Club, and free tech tutorials through TechFoundation. <a href="beyond.html">More →</a>`,
   },
   {
     id: 'skills', chip: 'Her skills',
@@ -182,7 +176,7 @@ const CHAT_FAQ = [
   {
     id: 'contact', chip: 'How do I contact her?',
     keys: 'contact email reach message hire linkedin github resume cv talk connect get in touch',
-    answer: `The links to her email, GitHub, LinkedIn, TikTok and résumé are in the <a href="#contact">"Say hi" section</a> at the bottom of every page.`,
+    answer: `The links to her email, GitHub, TikTok and résumé are in the <a href="#contact">"Say hi" section</a> at the bottom of every page.`,
   },
   {
     id: 'bot',

@@ -621,7 +621,7 @@ if (hasCursor && !prefersReducedMotion) {
   const TILT_MAX = 9; // degrees
   const selector = [
     '.project-card', '.mcard', '.pcard', '.hl-card', '.strip', '.spotlight',
-    '.playlist__cover', '.hero__photo', '.tl__photo', '.media', '.feature .media', '.phone', '.pgallery__item',
+    '.playlist__cover', '.hero__photo', '.tl__photo', '.media', '.feature .media', '.phone', '.pgallery__item', '.fx',
   ].join(',');
 
   document.querySelectorAll(selector).forEach((el) => {
@@ -897,3 +897,172 @@ document.querySelectorAll('.site-preview[data-site]').forEach((box) => {
   });
 });
 
+
+
+// ===== Demo videos: play only while they're on screen =====
+document.querySelectorAll('video[data-autoplay]').forEach((v) => {
+  if (prefersReducedMotion) return; // the play button is still there
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) v.play().catch(() => {});
+    else v.pause();
+  }, { threshold: 0.35 }).observe(v);
+});
+
+// ===== Feature cards: each scene plays once when you reach it, and again on hover =====
+const playScene = (card) => {
+  card.classList.remove('is-playing');
+  card.getBoundingClientRect(); // restart the animations from the beginning
+  card.classList.add('is-playing');
+};
+const fxWatch = new IntersectionObserver((entries) => {
+  entries.forEach((en) => {
+    if (!en.isIntersecting) return;
+    fxWatch.unobserve(en.target);
+    playScene(en.target);
+  });
+}, { threshold: 0.45 });
+document.querySelectorAll('.fx').forEach((card) => {
+  fxWatch.observe(card);
+  if (hasCursor) card.addEventListener('mouseenter', () => {
+    // let a scene finish before it can start again
+    if (!card.getAnimations({ subtree: true }).some((a) => a.playState === 'running' && a.animationName?.startsWith('fx-'))) playScene(card);
+  });
+});
+
+// ===== KiriShield chat: replays two real answers from testing (translated from Khmer) =====
+document.querySelectorAll('[data-kchat]').forEach((box) => {
+  const log = box.querySelector('[data-log]');
+  const status = box.querySelector('[data-status]');
+  const picks = box.querySelectorAll('[data-pick]');
+  const hello = '<p>🛡️&nbsp; Hello to all our grandparents, parents, aunts, uncles, brothers and sisters! I\'m KiriShield (<span lang="km">គិរីស៊ាល</span>), your digital safety guardian.</p>';
+  const level = '<h5>1. Risk level</h5><p>🔴&nbsp; Scam (High Risk Scam)</p>';
+  const percent = '<h5>2. Risk percentage: 95%</h5><div class="kmeter"><i></i></div><p></p>';
+  const chats = {
+    prize: {
+      ask: 'Hello! You\'ve won a $100 prize from Cellcard. Please send your phone number and your OTP code to receive the prize.',
+      parts: [hello, level, percent,
+        '<h5>3. 💡&nbsp; Reason</h5><p>This message is very high risk, because Cellcard and other official organizations never ask customers for their OTP code to give out a prize. An OTP is the security code for your personal account, and scammers often use fake prizes to trick you into handing it over so they can take control of your account or your bank account.</p>',
+        '<h5>4. 📋&nbsp; What to do next</h5><ul><li>Never send your <b>OTP</b> or personal information to anyone</li><li>Delete this message and block the number that sent it</li><li>If you\'re unsure, contact Cellcard\'s official customer service</li><li>If you need more help or still aren\'t sure, just ask KiriShield!</li></ul>'],
+    },
+    job: {
+      ask: 'Hi! We\'re hiring people to work from home and earn $50–$100 a day. No experience needed. If you\'re interested, send us your name and Telegram number.',
+      parts: [hello, level, percent,
+        '<h5>3. 💡&nbsp; Reason</h5><p>This message is very high risk, because it follows the pattern of an online job scam that promises an unrealistically high income ($50 – $100 a day) without needing any experience. Scammers use this to collect your personal information or to talk you into paying money up front before they cut off contact.</p>',
+        '<h5>4. 📋&nbsp; What to do next</h5><ul><li>Don\'t send your name, phone number or personal information to them</li><li>Don\'t reply or click any other links they might send later</li><li><b>Block</b> and <b>Report</b> that account right away</li><li>If you need more help or still aren\'t sure, just ask KiriShield!</li></ul>'],
+    },
+  };
+  let run = 0; // a new pick cancels the one still playing
+  const wait = (ms) => new Promise((r) => setTimeout(r, prefersReducedMotion ? 0 : ms));
+  const add = (cls, html) => {
+    const el = document.createElement('div');
+    el.className = cls;
+    el.innerHTML = html;
+    log.appendChild(el);
+    return el;
+  };
+  const down = () => log.scrollTo({ top: log.scrollHeight, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+
+  const play = async (id) => {
+    const mine = ++run;
+    picks.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.pick === id)));
+    log.innerHTML = '';
+    add('kmsg kmsg--me', chats[id].ask);
+    await wait(700); if (mine !== run) return;
+    status.textContent = 'checking your message…';
+    const dots = add('kmsg ktyping', '<i></i><i></i><i></i>');
+    await wait(1500); if (mine !== run) return;
+    dots.remove();
+    const reply = add('kmsg', '');
+    for (const html of chats[id].parts) {
+      const part = document.createElement('div');
+      part.className = 'kpart is-in';
+      part.innerHTML = html;
+      reply.appendChild(part);
+      part.getBoundingClientRect(); // so the fade starts from hidden
+      part.classList.remove('is-in');
+      down();
+      await wait(1100); if (mine !== run) return;
+    }
+    status.textContent = 'bot';
+  };
+
+  picks.forEach((b) => b.addEventListener('click', () => play(b.dataset.pick)));
+  // plays the first one by itself when you scroll to it
+  const first = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return;
+    first.disconnect();
+    if (!run) play('prize');
+  }, { threshold: 0.4 });
+  first.observe(box);
+});
+
+// ===== TechFoundation 04: pick a post, then swipe through its slides =====
+document.querySelectorAll('[data-posts]').forEach((box) => {
+  const step = box.closest('.sstep');
+  const picks = step.querySelectorAll('[data-pick]');
+  const panes = box.querySelectorAll('[data-pane]');
+  const navs = box.querySelectorAll('[data-step]');
+  const count = box.querySelector('[data-slide-n]');
+  const cap = box.querySelector('[data-cap]');
+  const video = box.querySelector('video');
+  const open = () => [...panes].find((p) => !p.hidden);
+  const at = (t) => Math.round(t.scrollLeft / (t.clientWidth || 1));
+  const show = () => {
+    const pane = open();
+    if (pane === video) {
+      count.textContent = '';
+      cap.textContent = 'My CapCut splitting tutorial, in Khmer';
+      navs.forEach((b) => { b.hidden = true; });
+      return;
+    }
+    const i = at(pane);
+    const slides = pane.children;
+    count.textContent = `${i + 1} / ${slides.length}`;
+    cap.textContent = slides[i].alt;
+    navs.forEach((b) => { b.hidden = false; b.disabled = !slides[i + Number(b.dataset.step)]; });
+  };
+  const go = (d) => {
+    const t = open();
+    t.scrollTo({ left: (at(t) + d) * t.clientWidth, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+  };
+  picks.forEach((b) => b.addEventListener('click', () => {
+    video.pause();
+    picks.forEach((p) => p.setAttribute('aria-pressed', String(p === b)));
+    panes.forEach((p) => { p.hidden = p.dataset.pane !== b.dataset.pick; });
+    if (open() !== video) open().scrollLeft = 0;
+    show();
+  }));
+  navs.forEach((b) => b.addEventListener('click', () => go(Number(b.dataset.step))));
+  panes.forEach((p) => p !== video && p.addEventListener('scroll', show, { passive: true }));
+  show();
+});
+
+// ===== TechFoundation 02: click a side slide to bring it to the front =====
+document.querySelectorAll('[data-fan]').forEach((fan) => {
+  const cards = [...fan.querySelectorAll('button')];
+  cards.forEach((card) => card.addEventListener('click', () => {
+    const mid = cards.find((c) => c.dataset.pos === 'mid');
+    if (card === mid) return;
+    mid.dataset.pos = card.dataset.pos;
+    card.dataset.pos = 'mid';
+  }));
+});
+
+// ===== Go2Uni 04: subscribers slider =====
+document.querySelectorAll('[data-calc]').forEach((box) => {
+  const price = Number(box.dataset.price);
+  const cost = Number(box.dataset.cost);
+  const input = box.querySelector('input');
+  const even = Math.ceil(cost / price);
+  const update = () => {
+    const n = Number(input.value);
+    const profit = n * price - cost;
+    box.querySelector('[data-subs]').textContent = n;
+    box.querySelector('[data-out]').textContent = `${profit < 0 ? '-' : '+'}$${Math.abs(profit).toFixed(2)}`;
+    box.querySelector('[data-say]').textContent = profit >= 0 ? 'Making a profit' : `${even - n} more to break even`;
+    box.classList.toggle('is-profit', profit >= 0);
+    input.style.setProperty('--fill', `${(n / Number(input.max)) * 100}%`);
+  };
+  input.addEventListener('input', update);
+  update();
+});
