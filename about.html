@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@1&family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
 
@@ -47,15 +47,26 @@
 
 <main>
 
-  <header class="page-head">
-    <span class="pillar">About</span>
-    <h1 class="reveal">I'm Kaknika. Most people call me <em>Amy.</em></h1>
-    <ul class="facts reveal" style="--i:1">
-      <li>Cambodian</li>
-      <li>CIA First International School since 2012</li>
-      <li>Class of 2027</li>
-      <li>Into Computer Science &amp; Software Engineering</li>
-    </ul>
+  <header class="page-head page-head--about">
+    <div>
+      <span class="pillar">About</span>
+      <h1 class="reveal">I'm Kaknika. Most people call me <em>Amy.</em></h1>
+    </div>
+    <!-- Name pass. When assets/profile.jpg exists it is used instead of the TikTok picture -->
+    <div class="idc reveal" style="--i:1">
+      <div class="idc__swing">
+        <div class="idc__card">
+          <div class="idc__head"><span>Hello, my name is</span><b>Amy</b></div>
+          <img src="assets/profile.jpg" onerror="this.onerror=null;this.src='assets/beyond/tiktok/avatar.jpg'" alt="Kaknika">
+          <dl>
+            <div><dt>From</dt><dd>Cambodia</dd></div>
+            <div><dt>School</dt><dd>CIA First, since 2012</dd></div>
+            <div><dt>Class of</dt><dd>2027</dd></div>
+            <div><dt>Into</dt><dd>Computer Science &amp; Software Engineering</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
   </header>
 
   <!-- DRAFT: check this sounds like you and rewrite anything that doesn't -->
@@ -63,41 +74,55 @@
     <div>
       <span class="pillar">How I got here</span>
       <h2 class="reveal">Changing direction is <em>allowed.</em></h2>
+      <!-- The path draws itself once, then stays -->
+      <svg class="route reveal" viewBox="0 0 360 400" role="img" aria-label="A path that starts at doctor, turns at the Kantha Bopha internship, goes through trying things, and arrives at Software Engineering">
+        <path class="route__old" d="M70 370V40"/>
+        <path class="route__new" pathLength="1" d="M70 370V270C70 200 190 240 190 170S290 130 290 62"/>
+        <g class="route__stop" style="--d:0s"><circle cx="70" cy="370" r="9"/><text x="92" y="376">I'll be a doctor</text></g>
+        <g class="route__stop route__stop--pk" style="--d:.6s"><circle cx="70" cy="272" r="9"/><text x="92" y="272">Kantha Bopha,</text><text x="92" y="292">two weeks</text></g>
+        <g class="route__stop" style="--d:1.300s"><circle cx="190" cy="172" r="9"/><text x="212" y="180">Trying things</text></g>
+        <g class="route__stop route__stop--end" style="--d:2s"><circle cx="290" cy="58" r="14"/><text x="350" y="26" text-anchor="end">Software Engineering</text></g>
+        <text class="route__no" x="70" y="26" text-anchor="middle">Doctor</text>
+      </svg>
     </div>
     <div class="story__body reveal">
-      <p>For a long time I was going to be a doctor. Then I did a two-week internship at Kantha Bopha, and somewhere in those two weeks I realized I wasn't as keen on it as I'd thought.</p>
-      <p>That was a strange thing to admit after saying it out loud for years. I decided to treat it as a lesson: go and look for another path, and get to know myself a bit better on the way.</p>
-      <p>High school has mostly been that. I try things, I notice how they feel, and when something feels wrong I change direction. That's how I ended up here, wanting to study Software Engineering.</p>
-      <p class="muted">If I had to pick one strength, it's adaptability.</p>
+      <p>For a long time I was going to be a doctor. Then I did a two-week internship at Kantha Bopha, and somewhere in those two weeks I realized <mark class="pk">I wasn’t as keen on it as I’d thought</mark>.</p>
+      <p>That was a strange thing to admit after saying it out loud for years. I decided to treat it as a lesson: <mark class="pk">go and look for another path</mark>, and get to know myself a bit better on the way.</p>
+      <p>High school has mostly been that. I try things, I notice how they feel, and <mark class="pk">when something feels wrong I change direction</mark>. That's how I ended up here, wanting to study Software Engineering.</p>
+      <p class="muted">If I had to pick one strength, it's <mark class="pk">adaptability</mark>.</p>
     </div>
   </section>
 
   <section>
     <span class="pillar">What I want to explore</span>
     <h2 class="section-label reveal">Where technology, business and people <em>meet.</em></h2>
-    <ol class="serve">
-      <li class="reveal" style="--i:0"><span class="serve__num">01</span><div><h3>Artificial intelligence</h3><p>Building accessible AI tools that solve real problems, like KiriShield.</p></div></li>
-      <li class="reveal" style="--i:1"><span class="serve__num">02</span><div><h3>Human-centered technology</h3><p>Making technology easier to understand and more useful for communities it usually leaves out.</p></div></li>
-      <li class="reveal" style="--i:2"><span class="serve__num">03</span><div><h3>Entrepreneurship</h3><p>Turning ideas into products, and products into businesses that last.</p></div></li>
-      <li class="reveal" style="--i:3"><span class="serve__num">04</span><div><h3>Space &amp; science</h3><p>Astrophysics, and the questions about the universe nobody has answered yet.</p></div></li>
-    </ol>
+    <!-- Tap a panel to open it -->
+    <ul class="xp reveal" data-xp>
+      <li class="xp__it" data-on><button type="button" aria-expanded="true"><svg viewBox="0 0 200 180" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><path d="M100 26l54 20v42c0 40-26 62-54 74-28-12-54-34-54-74V46Z"/></g><circle cx="82" cy="84" r="8" fill="currentColor"/><circle cx="118" cy="84" r="8" fill="currentColor"/><path d="M82 110q18 14 36 0" stroke="currentColor" stroke-width="5" fill="none" stroke-linecap="round"/></svg><b>Artificial intelligence</b></button><p>Building accessible AI tools that solve real problems, like KiriShield.</p></li>
+      <li class="xp__it"><button type="button" aria-expanded="false"><svg viewBox="0 0 200 180" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="62" y="20" width="76" height="144" rx="16"/><path d="M90 34h20"/><path d="M100 126s-26-16-26-36a14 14 0 0 1 26-8 14 14 0 0 1 26 8c0 20-26 36-26 36Z" fill="currentColor" fill-opacity=".3"/></g></svg><b>Human-centered technology</b></button><p>Making technology easier to understand and more useful for communities it usually leaves out.</p></li>
+      <li class="xp__it"><button type="button" aria-expanded="false"><svg viewBox="0 0 200 180" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M30 156h140"/><rect x="42" y="112" width="24" height="44" rx="4" fill="currentColor" fill-opacity=".3"/><rect x="88" y="84" width="24" height="72" rx="4" fill="currentColor" fill-opacity=".3"/><rect x="134" y="52" width="24" height="104" rx="4" fill="currentColor" fill-opacity=".3"/><path d="M38 84 92 50l46-28M116 22h24v24"/></g></svg><b>Entrepreneurship</b></button><p>Turning ideas into products, and products into businesses that last.</p></li>
+      <li class="xp__it"><button type="button" aria-expanded="false"><svg viewBox="0 0 200 180" aria-hidden="true"><circle cx="100" cy="92" r="38" fill="currentColor" fill-opacity=".35" stroke="currentColor" stroke-width="5"/><ellipse cx="100" cy="92" rx="78" ry="20" transform="rotate(-18 100 92)" fill="none" stroke="currentColor" stroke-width="5"/><g fill="currentColor"><circle cx="34" cy="34" r="4"/><circle cx="160" cy="28" r="3"/><circle cx="170" cy="146" r="4"/><circle cx="52" cy="154" r="3"/></g></svg><b>Space &amp; science</b></button><p>Astrophysics, and the questions about the universe nobody has answered yet.</p></li>
+    </ul>
   </section>
 
   <!-- DRAFT -->
-  <section class="vision">
+  <section class="vision vision--day">
     <span class="pillar">Five years from now</span>
+    <!-- One morning, five stops: the sun rises as you tap through -->
+    <div class="day reveal" data-day><i class="day__sun" aria-hidden="true"></i><i class="day__hill" aria-hidden="true"></i><ol><li><button type="button" aria-pressed="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4.500a1.500 1.500 0 1 0 .1 0M7 11l4-3 4 2 1 3 3 1M11 8l-1 6 4 3v4M10 14l-2 4-4 1"/></svg><span>A morning run</span></button></li><li><button type="button" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9v6M6 6.500v11M18 6.500v11M21 9v6M6 12h12"/></svg><span>The gym</span></button></li><li><button type="button" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9h12v6a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5V9ZM17 11h1.500a2.500 2.500 0 0 1 0 5H17M9 3v2.500M13 3v2.500"/></svg><span>A matcha</span></button></li><li><button type="button" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18a9 8 0 0 1-18 0ZM8 9c0-3 2-5 5-5 0 3-2 5-5 5ZM15 9c0-1.500 1-3 3-3 0 1.500-1 3-3 3"/></svg><span>A healthy breakfast</span></button></li><li><button type="button" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V8l8-4v17M12 9l8 3v9M2 21h20M7 10v1M7 14v1M16 14v1M16 17.500v.5"/></svg><span>My own tech company</span></button></li></ol></div>
     <p class="reveal">A morning run, the gym, a matcha, a healthy breakfast, then off to <em>my own tech company,</em> building things that help the people around me and make a real difference in my community. And, honestly, making a living from them too.</p>
   </section>
 
   <section>
     <span class="pillar">Toolkit</span>
     <h2 class="section-label reveal">What I work with</h2>
-    <div class="toolkit">
-      <div class="reveal" style="--i:0"><h3>Development</h3><ul><li>FlutterFlow</li><li>Firebase</li><li>Telegram bots</li><li>Visual Studio Code</li><li>GitHub</li></ul></div>
-      <div class="reveal" style="--i:1"><h3>Programming</h3><ul><li>Python</li><li>HTML / CSS</li><li>JavaScript</li></ul></div>
-      <div class="reveal" style="--i:2"><h3>AI</h3><ul><li>AI-assisted development</li><li>Prompt engineering</li><li>Gemini / API integration</li></ul></div>
-      <div class="reveal" style="--i:3"><h3>Design</h3><ul><li>Figma</li><li>UI / UX</li><li>Canva</li></ul></div>
-      <div class="reveal" style="--i:4"><h3>Media</h3><ul><li>CapCut</li><li>Video editing</li><li>Content creation</li></ul></div>
+    <!-- Toolkit as a keyboard: press the keys -->
+    <div class="kb reveal">
+      <div class="kb__row"><h3>Development</h3><ul><li>FlutterFlow</li><li>Firebase</li><li>Telegram bots</li><li>Visual Studio Code</li><li>GitHub</li></ul></div>
+      <div class="kb__row"><h3>Programming</h3><ul><li>Python</li><li>HTML / CSS</li><li>JavaScript</li></ul></div>
+      <div class="kb__row"><h3>AI</h3><ul><li>AI-assisted development</li><li>Prompt engineering</li><li>Gemini / API integration</li></ul></div>
+      <div class="kb__row"><h3>Design</h3><ul><li>Figma</li><li>UI / UX</li><li>Canva</li></ul></div>
+      <div class="kb__row"><h3>Media</h3><ul><li>CapCut</li><li>Video editing</li><li>Content creation</li></ul></div>
     </div>
   </section>
 
@@ -117,8 +142,8 @@
   <p>Kaknika Chea</p>
 </footer>
 
-<script src="script.js"></script>
+<script src="script.js?v=3"></script>
 <script src="music.js"></script>
-<script src="chat.js"></script>
+<script src="chat.js?v=3"></script>
 </body>
 </html>

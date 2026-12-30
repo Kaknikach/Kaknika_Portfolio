@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@1&family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
 
@@ -60,9 +60,9 @@
       <h2 class="reveal">I run more than I probably should.</h2>
       <p class="feature__role">Cambodian National Youth Running Team · 2025</p>
       <div class="feature__body reveal">
-        <p>In 2025 I qualified for the Cambodian National Youth Running Team. Right now I'm training for a new 10K and 21K personal best.</p>
-        <p>I've also started doing aquathlons: Top 4 at the Phnom Penh International Aquathlon in 2025, and Top 3 in my age category in 2026.</p>
-        <p>Running has taught me discipline, consistency and mental endurance, mostly by making me show up on the days I didn't want to.</p>
+        <p>In 2025 I <mark class="pk">qualified for the Cambodian National Youth Running Team</mark>. Right now I'm training for a <mark class="pk">new 10K and 21K personal best</mark>.</p>
+        <p>I've also started doing aquathlons: <mark class="pk">Top 4</mark> at the Phnom Penh International Aquathlon in 2025, and <mark class="pk">Top 3 in my age category</mark> in 2026.</p>
+        <p>Running has taught me discipline, consistency and mental endurance, mostly by making me <mark class="pk">show up on the days I didn’t want to</mark>.</p>
       </div>
       <div class="figures reveal">
         <div><b>22:21</b><span>5K personal best</span></div>
@@ -166,28 +166,60 @@
     <p style="margin-top:24px"><a class="text-link" href="achievements.html#athletics">All results <span aria-hidden="true">→</span></a></p>
 
     <h3 class="reveal" style="margin:72px 0 20px; font-size:1.2rem">CIA Eagles</h3>
-    <ul class="cols">
-      <li class="reveal" style="--i:0"><h3>Swimming</h3><p>2023–2025</p></li>
-      <li class="reveal" style="--i:1"><h3>Basketball &amp; Badminton</h3><p>2024–2025</p></li>
-      <li class="reveal" style="--i:2"><h3>Track &amp; Field</h3><p>2023–2024 · Top 2 in my age category</p></li>
+    <ul class="eagles">
+      <li class="reveal" style="--i:0"><figure class="photoc">
+        <div class="media" data-label="assets/beyond/eagles-swimming.jpg"><img src="assets/beyond/eagles-swimming.jpg" alt="Kaknika swimming for the CIA Eagles"></div>
+        <figcaption>Swimming<small>2023–2025</small></figcaption>
+      </figure></li>
+      <li class="reveal" style="--i:1"><figure class="photoc">
+        <div class="media" data-label="assets/beyond/eagles-basketball-badminton.jpg"><img src="assets/beyond/eagles-basketball-badminton.jpg" alt="Kaknika playing for the CIA Eagles"></div>
+        <figcaption>Basketball &amp; Badminton<small>2024–2025</small></figcaption>
+      </figure></li>
+      <li class="reveal" style="--i:2"><figure class="photoc">
+        <div class="media" data-label="assets/beyond/eagles-track.jpg"><img src="assets/beyond/eagles-track.jpg" alt="Kaknika at a CIA Eagles track and field event"></div>
+        <figcaption>Track &amp; Field<small>2023–2024 · <mark class="pk">Top 2 in my age category</mark></small></figcaption>
+      </figure></li>
     </ul>
   </section>
 
   <!-- Content creation -->
   <section class="feature">
-    <!-- Phone with your clips.
-         Put vertical videos (9:16) in assets/beyond/ as clip-1.mp4, clip-2.mp4 …
-         and list them in data-clips below, in the order you want.
-         Missing files are skipped; with none, the phone shows content.jpg. -->
-    <figure class="phone reveal" data-clips="assets/beyond/clip-1.mp4, assets/beyond/clip-2.mp4, assets/beyond/clip-3.mp4" aria-label="My TikTok clips">
+    <!-- TIKTOK PROFILE you can click through. Numbers are from December 2026.
+         To add a video: put name.mp4 and name.jpg in assets/beyond/tiktok/ and copy an <li>.
+         The videos have no sound here (the songs aren't mine); "Watch on TikTok" opens the real post. -->
+    <div class="ttk reveal" data-ttk>
       <div class="phone__body">
-        <span class="phone__island" aria-hidden="true"></span>
         <div class="phone__screen">
-          <img class="phone__poster" src="assets/beyond/content.jpg" alt="Behind the scenes of a TikTok video">
+          <div class="ttk__home" data-home>
+            <p class="ttk__top">Amy_chea</p>
+            <img class="ttk__ava" src="assets/beyond/tiktok/avatar.jpg" alt="Kaknika's TikTok profile picture" width="92" height="92">
+            <p class="ttk__at">@amychea_21</p>
+            <ul class="ttk__stats"><li><b>89</b>Following</li><li><b>433</b>Followers</li><li><b>19.7K</b>Likes</li></ul>
+            <a class="ttk__follow" href="https://www.tiktok.com/@amychea_21" target="_blank" rel="noopener">Follow</a>
+            <p class="ttk__bio">Run, food, and vlogs 🤍</p>
+            <p class="ttk__tab" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h4v16H4zM10 4h4v16h-4zM16 4h4v16h-4z"/></svg></p>
+            <ul class="ttk__grid">
+              <li><button type="button" data-src="assets/beyond/tiktok/london.mp4" data-likes="74" data-comments="1" data-cap="First and last day in London 🥹 #londres #uk #vlog #travel" aria-label="Play: First and last day in London 🥹"><img src="assets/beyond/tiktok/london.jpg" alt="" loading="lazy"><span aria-hidden="true">▷ 1113</span></button></li>
+              <li><button type="button" data-src="assets/beyond/tiktok/flight.mp4" data-likes="314" data-comments="4" data-cap="middle seat for both flights 🥹 #flightvlog #cambo #dubai #london" aria-label="Play: middle seat for both flights 🥹"><img src="assets/beyond/tiktok/flight.jpg" alt="" loading="lazy"><span aria-hidden="true">▷ 6343</span></button></li>
+              <li><button type="button" data-src="assets/beyond/tiktok/ielts.mp4" data-likes="473" data-comments="7" data-cap="my test was since August oops ~ here’s the vlog tho 🫶🫶 #vlog #ielts" aria-label="Play: my test was since August oops ~ here’s the vlog tho 🫶🫶"><img src="assets/beyond/tiktok/ielts.jpg" alt="" loading="lazy"><span aria-hidden="true">▷ 8400</span></button></li>
+              <li><button type="button" data-src="assets/beyond/collanote.mp4" data-likes="628" data-comments="5" data-cap="245days left to graduationnn." aria-label="Play: 245days left to graduationnn."><img src="assets/beyond/tiktok/collanote.jpg" alt="" loading="lazy"><span aria-hidden="true">▷ 9970</span></button></li>
+              <li><button type="button" data-src="assets/beyond/tiktok/sunday-reset.mp4" data-likes="168" data-comments="1" data-cap="Sunday reset vloggg #sunday #vlog #run #dayinmylife #movie" aria-label="Play: Sunday reset vloggg"><img src="assets/beyond/tiktok/sunday-reset.jpg" alt="" loading="lazy"><span aria-hidden="true">▷ 3505</span></button></li>
+              <li><button type="button" data-src="assets/beyond/tiktok/first-week.mp4" data-likes="928" data-comments="17" data-cap="First week of school doneee ✨ #school #schoolvlog #dayinmylife #vlog" aria-label="Play: First week of school doneee ✨"><img src="assets/beyond/tiktok/first-week.jpg" alt="" loading="lazy"><span aria-hidden="true">▷ 13.8K</span></button></li>
+              <li><button type="button" data-src="assets/beyond/tiktok/spending.mp4" data-likes="227" data-comments="4" data-cap="A lil voiceover vlog 😝 #vlog #dayinalife #spending #sister #fyp" aria-label="Play: A lil voiceover vlog 😝"><img src="assets/beyond/tiktok/spending.jpg" alt="" loading="lazy"><span aria-hidden="true">▷ 5328</span></button></li>
+              <li><button type="button" data-src="assets/beyond/tiktok/monday-run.mp4" data-likes="370" data-comments="7" data-cap="Waking up on a Monday morning to run instead of going to school 🤭" aria-label="Play: Waking up on a Monday morning to run instead of going to school 🤭"><img src="assets/beyond/tiktok/monday-run.jpg" alt="" loading="lazy"><span aria-hidden="true">▷ 7863</span></button></li>
+              <li><button type="button" data-src="assets/beyond/tiktok/squishy.mp4" data-likes="1,107" data-comments="22" data-cap="Finally healed my inner child and get to play whatever squishy I want" aria-label="Play: Finally healed my inner child and get to play whatever squishy I want"><img src="assets/beyond/tiktok/squishy.jpg" alt="" loading="lazy"><span aria-hidden="true">▷ 30.3K</span></button></li>
+              <li><button type="button" data-src="assets/beyond/tiktok/ap-weeks.mp4" data-likes="2,222" data-comments="11" data-cap="Less than 2 weeks left before ap externals" aria-label="Play: Less than 2 weeks left before ap externals"><img src="assets/beyond/tiktok/ap-weeks.jpg" alt="" loading="lazy"><span aria-hidden="true">▷ 22.2K</span></button></li>
+              <li><button type="button" data-src="assets/beyond/tiktok/intervals.mp4" data-likes="706" data-comments="5" data-cap="Haven’t post in a while #run #running #training #interval #grind" aria-label="Play: Haven’t post in a while"><img src="assets/beyond/tiktok/intervals.jpg" alt="" loading="lazy"><span aria-hidden="true">▷ 12.3K</span></button></li>
+              <li><button type="button" data-src="assets/beyond/tiktok/morning-run.mp4" data-likes="5,658" data-comments="38" data-cap="Morning runs &gt;&gt; #running #training #grind #motivation #fyp" aria-label="Play: Morning runs &gt;&gt;"><img src="assets/beyond/tiktok/morning-run.jpg" alt="" loading="lazy"><span aria-hidden="true">▷ 111K</span></button></li>
+            </ul>
+          </div>
+          <div class="ttk__feed" data-feed hidden></div>
+          <button class="ttk__back" type="button" data-back hidden aria-label="Back to the profile">‹</button>
         </div>
-        <span class="phone__dots" aria-hidden="true"></span>
       </div>
-    </figure>
+      <div class="ttk__nav" data-nav hidden><button type="button" data-go="-1" aria-label="Previous video">↑</button><button type="button" data-go="1" aria-label="Next video">↓</button></div>
+      <p class="ttk__hint" data-hint>Tap a video to play it, then swipe or use the arrows.</p>
+    </div>
     <div>
       <span class="pillar">Content</span>
       <h2 class="reveal">Documenting it all.</h2>
@@ -213,13 +245,13 @@
         <p>The video follows one of my school days until study time, then shows the CollaNote features I use for my notes.</p>
       </div>
       <div class="figures reveal">
-        <div><b>9,057</b><span>views</span></div>
-        <div><b>616</b><span>likes</span></div>
+        <div><b>9,970</b><span>views</span></div>
+        <div><b>628</b><span>likes</span></div>
         <div><b>5</b><span>sales from the campaign</span></div>
       </div>
     </div>
     <figure class="media reveal" style="aspect-ratio:9/16; max-width:300px; width:100%; justify-self:center" data-kind="video" data-label="assets/beyond/collanote.mp4">
-      <video src="assets/beyond/collanote.mp4" muted loop playsinline preload="metadata" aria-label="The CollaNote campaign video"></video>
+      <video src="assets/beyond/collanote.mp4" poster="assets/beyond/collanote-poster.jpg" muted loop playsinline controls preload="none" aria-label="The CollaNote campaign video"></video>
     </figure>
   </section>
 
@@ -238,12 +270,12 @@
   <section>
     <span class="pillar">Serve</span>
     <h2 class="section-label reveal">Giving back</h2>
-    <ol class="serve">
-      <li class="reveal" style="--i:0"><span class="serve__num">01</span><div><h3>Books and supplies for Kampong Cham</h3><p>Profits from the Voices of Insight championship went to books and school supplies for 200+ students.</p></div></li>
-      <li class="reveal" style="--i:1"><span class="serve__num">02</span><div><h3>Fundraising for the border conflict</h3><p>Student Council fundraising to support people affected by the Cambodia–Thailand border conflict.</p></div></li>
-      <li class="reveal" style="--i:2"><span class="serve__num">03</span><div><h3>Gifts for kids at CCF</h3><p>A collaboration with Interact Club to donate gifts to children at CCF.</p></div></li>
-      <li class="reveal" style="--i:3"><span class="serve__num">04</span><div><h3>Free tech tutorials</h3><p>Through TechFoundation, we make free tutorials to bring our elderly community back into the loop. <a class="text-link" href="projects.html#techfoundation">The story <span aria-hidden="true">→</span></a></p></div></li>
-    </ol>
+    <ul class="fxs fxs--also">
+      <li class="fx fx--half reveal" style="--i:0"><div class="fx__scene" aria-hidden="true"><div class="gv-books"><i style="--n:0;--k:#6EE7B7"></i><i style="--n:1;--k:#F472B6"></i><i style="--n:2;--k:#FDE68A"></i><i style="--n:3;--k:#93C5FD"></i></div><p class="gv-big">200+<small>students</small></p></div><h3>Books and supplies for Kampong Cham</h3><p>Profits from the Voices of Insight championship went to <mark class="pk">books and school supplies</mark> for 200+ students.</p></li>
+      <li class="fx fx--half reveal" style="--i:1"><div class="fx__scene" aria-hidden="true"><div class="gv-jar"><i></i><i></i><i></i><i></i><i></i></div></div><h3>Fundraising for the border conflict</h3><p>Student Council fundraising to <mark class="pk">support people affected</mark> by the Cambodia–Thailand border conflict.</p></li>
+      <li class="fx fx--half reveal" style="--i:0"><div class="fx__scene" aria-hidden="true"><svg class="gv-gift" viewBox="0 0 200 190"><g class="gv-stars" fill="#FDE68A"><path d="M60 60l4 9 9 4-9 4-4 9-4-9-9-4 9-4Z"/><path d="M142 46l5 11 11 5-11 5-5 11-5-11-11-5 11-5Z"/><path d="M102 34l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z"/></g><rect x="50" y="98" width="100" height="74" rx="8" fill="#EC4899"/><rect x="92" y="98" width="16" height="74" fill="#FDE68A"/><g class="gv-lid"><rect x="42" y="78" width="116" height="24" rx="7" fill="#F472B6"/><rect x="92" y="78" width="16" height="24" fill="#FDE68A"/><path d="M100 78c-30 0-34-24-18-24 12 0 18 24 18 24s6-24 18-24c16 0 12 24-18 24Z" fill="none" stroke="#FDE68A" stroke-width="7"/></g></svg></div><h3>Gifts for kids at CCF</h3><p>A collaboration with Interact Club to <mark class="pk">donate gifts</mark> to children at CCF.</p></li>
+      <li class="fx fx--half reveal" style="--i:1"><div class="fx__scene" aria-hidden="true"><div class="gv-tut"><b>How to…</b><span>1</span><i></i><span>2</span><i></i><span>3</span><i></i></div></div><h3>Free tech tutorials</h3><p>Through TechFoundation, we make <mark class="pk">free tutorials</mark> to bring our elderly community back into the loop. <a class="text-link" href="projects.html#techfoundation">The story <span aria-hidden="true">→</span></a></p></li>
+    </ul>
   </section>
 
   <!-- Contact -->
@@ -262,8 +294,8 @@
   <p>Kaknika Chea</p>
 </footer>
 
-<script src="script.js"></script>
+<script src="script.js?v=3"></script>
 <script src="music.js"></script>
-<script src="chat.js"></script>
+<script src="chat.js?v=3"></script>
 </body>
 </html>

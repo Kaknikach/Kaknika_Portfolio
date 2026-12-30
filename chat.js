@@ -73,7 +73,7 @@ const CHAT_FAQ = [
   {
     id: 'stucoplatform',
     keys: 'opportunity platform stuco opportunities events board idea',
-    answer: `The <b>STUCO Opportunity Platform</b> is an idea she has for her school: one place for every event and opportunity. Students could submit what they find, AI would pull out the details, and an admin would approve it before it goes live. Nothing is built yet. <a href="projects.html#stuco-platform">More →</a>`,
+    answer: `The <b>STUCO Opportunity Platform</b> is an idea she has for her school: one place for every event and opportunity. Students could scroll through competitions, volunteering and internships that match their major. Anyone could paste in a link, a bot would find the details, and an admin would approve it before it goes live. Nothing is built yet; she hopes to start in 2027. <a href="projects.html#stuco-platform">More →</a>`,
   },
   {
     id: 'stuco', chip: 'Her leadership roles',
@@ -98,7 +98,7 @@ const CHAT_FAQ = [
   {
     id: 'ted',
     keys: 'ted ed tedx talk speaker speech',
-    answer: `She was Lead Organizer of her school's first <b>TED-Ed Club</b>, a space for public speaking, discussion and critical thinking. She also gave a TEDx talk. <a href="leadership.html#ted-ed">More →</a>`,
+    answer: `She was Lead Organizer of her school's first <b>TED-Ed Club</b>, a space for public speaking, discussion and critical thinking. She also spoke at CIA FIRST’s TED-Ed event, about building a future without losing yourself along the way. <a href="leadership.html#ted-ed">More →</a>`,
   },
   {
     id: 'clubs',

@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@1&family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
 
@@ -290,6 +290,10 @@
           <div class="kchat__log" data-log aria-live="polite"></div>
         </div>
       </div>
+      <!-- DEMO VIDEO: real recording of the bot in Telegram, waiting time cut, English captions -->
+      <figure class="media media--natural demo demo--hd wipe">
+        <video src="assets/projects/kirishield/demo.mp4" poster="assets/projects/kirishield/demo-poster.jpg" width="1920" height="1080" muted loop playsinline controls preload="none" data-autoplay aria-label="Screen recording of KiriShield in Telegram with English captions: a prize scam rated 98% high risk, an unclear money request it asks a question about before rating it 92%, and a normal school notice rated 5% safe"></video>
+      </figure>
       <ul class="fxs">
         <li class="fx fx--half reveal" style="--i:0">
           <div class="fx__scene fx-ask" aria-hidden="true">
@@ -1100,7 +1104,7 @@
         </svg>
       </figure>
     </article>
-    <article class="sstep sstep--split sstep--swap">
+    <article class="sstep sstep--feats">
       <div class="sstep__text reveal">
         <div class="sstep__head"><span class="sstep__num">02</span><h3 class="sstep__title">Idea</h3></div>
         <div class="sstep__body">
@@ -1114,18 +1118,18 @@
           </ul>
         </div>
       </div>
-      <figure class="cmock sstep__media reveal" role="img" aria-label="Concept sketch of the Go2Uni dashboard, with an application tracker, portfolio and mentors">
-        <div class="cmock__card" aria-hidden="true">
-          <div class="cmock__top"><b>My applications</b><span>Go2Uni</span></div>
-          <div class="cmock__row"><span>University A</span><i style="--w:80%"></i><small>Essay left</small></div>
-          <div class="cmock__row"><span>University B</span><i style="--w:55%"></i><small>2 tasks left</small></div>
-          <div class="cmock__row"><span>University C</span><i style="--w:25%"></i><small>Just started</small></div>
-          <div class="cmock__pair">
-            <div><b>My portfolio</b><small>Clubs, projects, volunteering</small></div>
-            <div><b>Ask a senior</b><small>Verified university students</small></div>
-          </div>
+      <!-- DRAFT WEBSITE LAYOUT: everything inside is an example, see script.js "Draft websites" -->
+      <figure class="web reveal" data-web="go2uni">
+        <div class="web__bar" aria-hidden="true"><i></i><i></i><i></i><span>Go2Uni · draft</span></div>
+        <div class="web__nav"><b>Go2Uni</b><div role="group" aria-label="Go2Uni draft pages"><button type="button" data-tab="discover" aria-pressed="true">Discover</button><button type="button" data-tab="compare" aria-pressed="false">Compare</button><button type="button" data-tab="track" aria-pressed="false">Track</button><button type="button" data-tab="portfolio" aria-pressed="false">Portfolio</button><button type="button" data-tab="seniors" aria-pressed="false">Seniors</button></div></div>
+        <div class="web__body">
+          <div data-panel="discover"><h4>Find your university</h4><ul class="wgrid"><li class="wcd" style="--h:#6EE7B7"><div class="wcd__pic" aria-hidden="true">A</div><b>University A</b><small>USA</small><p>Needs: essays, test scores, 2 recommendations</p><button type="button" class="wbtn" data-save="University A" aria-pressed="false">Save</button></li><li class="wcd" style="--h:#F472B6"><div class="wcd__pic" aria-hidden="true">B</div><b>University B</b><small>UK</small><p>Needs: personal statement, admissions test</p><button type="button" class="wbtn" data-save="University B" aria-pressed="false">Save</button></li><li class="wcd" style="--h:#FDE68A"><div class="wcd__pic" aria-hidden="true">C</div><b>University C</b><small>Asia</small><p>Needs: essays, English test</p><button type="button" class="wbtn" data-save="University C" aria-pressed="false">Save</button></li></ul></div>
+          <div data-panel="compare" hidden><h4>Side by side</h4><table class="wtab"><thead><tr><th></th><th scope="col">University A</th><th scope="col">University B</th><th scope="col">University C</th></tr></thead><tbody><tr><th scope="row">Essays</th><td>Several</td><td>1</td><td>2</td></tr><tr><th scope="row">Test</th><td>SAT / ACT</td><td>Entry test</td><td>English test</td></tr><tr><th scope="row">Letters</th><td>2</td><td>1</td><td>1</td></tr></tbody></table></div>
+          <div data-panel="track" hidden><h4>My applications</h4><p class="wsaved" data-saved>Saved: nothing yet. Save one from Discover.</p><div class="wtrack"><p><b>University A</b><span data-pct>40%</span></p><i class="wbar" style="--w:40%"></i><label><input type="checkbox" checked><span>Make an account</span></label><label><input type="checkbox" checked><span>Send test scores</span></label><label><input type="checkbox"><span>Finish the essays</span></label><label><input type="checkbox"><span>Ask for recommendations</span></label><label><input type="checkbox"><span>Submit</span></label></div></div>
+          <div data-panel="portfolio" hidden><h4>Build your portfolio</h4><ul class="wgrid wgrid--2"><li class="wcd"><div class="wdoc" aria-hidden="true"><i></i><i></i><i></i><i></i></div><b>PDF template</b><p>Clubs, projects and volunteer work, ready to attach.</p></li><li class="wcd"><div class="wdoc wdoc--site" aria-hidden="true"><i></i><i></i><i></i><i></i></div><b>Website template</b><p>One link to share with every university.</p></li></ul></div>
+          <div data-panel="seniors" hidden><h4>Meet your seniors</h4><div class="wchat"><p class="wchat__me">How did you start your essays?</p><p>I wrote down small moments first, then picked the one I kept coming back to.</p><p class="wchat__me">Can you look at my outline?</p><small>Example chat with a verified university student</small></div></div>
         </div>
-        <figcaption class="posts__cap">A concept sketch, not a real app yet</figcaption>
+        <figcaption>Click around: this is a draft layout with made-up examples. Nothing is built yet.</figcaption>
       </figure>
     </article>
     <article class="sstep sstep--statement">
@@ -1193,7 +1197,9 @@
       <div class="sstep__text reveal">
         <div class="sstep__head"><span class="sstep__num">01</span><h3 class="sstep__title">Problem</h3></div>
         <div class="sstep__body">
-          <p class="todo">How do students find out about events and opportunities right now, and what's wrong with that?</p>
+          <p class="sstep__lede">If I had known it existed, I would have joined. I just didn't find out until it had <mark class="pk">already happened</mark>.</p>
+          <p>Our school emails us about events, but only the ones connected to the school or Student Council. For <mark class="pk">everything outside school</mark>, students have to look for it themselves. Some hear about it from friends or social media, and others never do.</p>
+          <p>Now that I'm applying to universities, I understand how much it helps to <mark class="pk">get experience</mark> in the field you want to study.</p>
         </div>
       </div>
     </article>
@@ -1201,7 +1207,9 @@
       <div class="sstep__text reveal">
         <div class="sstep__head"><span class="sstep__num">02</span><h3 class="sstep__title">Idea</h3></div>
         <div class="sstep__body">
-          <p class="sstep__lede">One platform with school events, an opportunity board, and a way for anyone to submit opportunities they find.</p>
+          <p class="sstep__lede">One place to scroll through competitions, volunteering and internships that <mark class="pk">match your major</mark>.</p>
+          <p>If you're interested in computer science or robotics, you'd see robotics and STEM competitions first. Other majors would get their own.</p>
+          <p>Students, teachers and organizers would keep it updated by <mark class="pk">sharing what they find</mark>.</p>
         </div>
       </div>
       <figure class="kmascot sstep__media" role="img" aria-label="Illustration of the STUCO platform mascot, a yellow bell with a notification badge, waving">
@@ -1225,31 +1233,31 @@
         </svg>
       </figure>
     </article>
-    <article class="sstep sstep--split sstep--swap">
+    <article class="sstep sstep--feats">
       <div class="sstep__text reveal">
         <div class="sstep__head"><span class="sstep__num">03</span><h3 class="sstep__title">What it could include</h3></div>
         <div class="sstep__body">
-          <ul><li>School events calendar</li><li>Opportunity board and submissions</li><li>AI-assisted extraction and verification of submitted opportunities</li><li>Admin approval before anything goes live</li><li>Possible Gmail notifications and subscriptions</li></ul>
+          <ul><li>An opportunity board, sorted by major</li><li>An <mark class="pk">“Opportunity sign up” form</mark>, where anyone can paste a link to something they found or are organizing</li><li>A bot that reads the link and looks for the details: what it is, when and where</li><li><mark class="pk">Admin approval</mark> before anything goes live. For now, that's me. If a date or location is missing, I'd look for it or contact the organizer</li><li>A school events calendar</li><li>Possible Gmail notifications and subscriptions</li></ul>
+          <p>The goal is for students to know exactly what they're signing up for.</p>
         </div>
       </div>
-      <figure class="cmock sstep__media reveal" role="img" aria-label="Concept sketch: a student submits an opportunity, AI pulls out the details, an admin approves it, and it goes live on the board">
-        <div class="cmock__card" aria-hidden="true">
-          <div class="cmock__top"><b>New opportunity</b><span>STUCO</span></div>
-          <ol class="cmock__flow">
-            <li><b>A student submits it</b><small>A link, a poster or a screenshot</small></li>
-            <li><b>AI pulls out the details</b><small>Date, place, who can join</small></li>
-            <li><b>An admin checks it</b><small>Nothing goes live before this</small></li>
-            <li><b>It's on the board</b><small>Everyone can see it</small></li>
-          </ol>
+      <!-- DRAFT WEBSITE LAYOUT: everything inside is an example, see script.js "Draft websites" -->
+      <figure class="web reveal" data-web="stuco">
+        <div class="web__bar" aria-hidden="true"><i></i><i></i><i></i><span>Opportunities · draft</span></div>
+        <div class="web__nav"><b>Opportunities</b><div role="group" aria-label="Opportunities draft pages"><button type="button" data-tab="board" aria-pressed="true">Board</button><button type="button" data-tab="share" aria-pressed="false">Share one</button><button type="button" data-tab="admin" aria-pressed="false">Admin</button></div></div>
+        <div class="web__body">
+          <div data-panel="board"><h4>What are you interested in?</h4><div class="wchips" role="group" aria-label="Filter by major"><button type="button" data-major="all" aria-pressed="true">Everything</button><button type="button" data-major="cs" aria-pressed="false">Computer Science</button><button type="button" data-major="biz" aria-pressed="false">Business</button><button type="button" data-major="med" aria-pressed="false">Medicine</button><button type="button" data-major="art" aria-pressed="false">Arts</button></div><ul class="wgrid" data-board><li class="wcd" data-m="cs"><small>Competition</small><b>Robotics competition</b><p>Example</p></li><li class="wcd" data-m="cs"><small>Volunteering</small><b>Coding club volunteers</b><p>Example</p></li><li class="wcd" data-m="biz"><small>Competition</small><b>Business case challenge</b><p>Example</p></li><li class="wcd" data-m="biz"><small>Internship</small><b>Startup internship</b><p>Example</p></li><li class="wcd" data-m="med"><small>Volunteering</small><b>Hospital volunteering</b><p>Example</p></li><li class="wcd" data-m="art"><small>Competition</small><b>Youth art showcase</b><p>Example</p></li></ul></div>
+          <div data-panel="share" hidden><h4>Opportunity sign up</h4><p>Found something, or organizing it? Paste the link and the bot looks for the details.</p><div class="wform"><span>https://science-fair.example/sign-up</span><button type="button" class="wbtn wbtn--on" data-scan>Share it</button></div><ul class="wfound" data-found aria-live="polite"><li><b>What</b><span>Student science fair</span></li><li><b>When</b><span>Found in the form</span></li><li class="is-miss"><b>Where</b><span>Missing</span></li><li class="is-sent"><b>Sent</b><span>Waiting for the admin</span></li></ul></div>
+          <div data-panel="admin" hidden><h4>Waiting for approval</h4><p data-none>Nothing waiting right now. Share a link first.</p><div class="wadm" data-wait hidden><b>Student science fair</b><p>The location is missing, so the admin looks it up or asks the organizer before it goes live.</p><button type="button" class="wbtn wbtn--on" data-approve>Add the location and approve</button></div></div>
         </div>
-        <figcaption class="posts__cap">A concept sketch, nothing is built yet</figcaption>
+        <figcaption>Click around: this is a draft layout with made-up examples. Nothing is built yet.</figcaption>
       </figure>
     </article>
     <article class="sstep sstep--plain">
       <div class="sstep__text reveal">
         <div class="sstep__head"><span class="sstep__num">04</span><h3 class="sstep__title">What's next</h3></div>
         <div class="sstep__body">
-          <p class="todo">When do you hope to start building it?</p>
+          <p class="sstep__lede">I hope to start building it in <mark class="pk">2027</mark>.</p>
         </div>
       </div>
     </article>
@@ -1260,10 +1268,10 @@
   <section>
     <span class="pillar">Also</span>
     <h2 class="section-label reveal">Also building and organizing</h2>
-    <ul class="also">
-      <li class="reveal" style="--i:0"><h3>Durian business content</h3><p>Creating and managing TikTok and Facebook content for my uncle's durian business.</p></li>
-      <li class="reveal" style="--i:1"><h3>Scientific Operation Club</h3><p>Event planner for CIA's Scientific Operation Club.</p></li>
-      <li class="reveal" style="--i:2"><h3>STEM Cambodia &amp; STEM Fair</h3><p>Took part in STEM Cambodia (2026) and our school STEM Fair.</p></li>
+    <ul class="fxs fxs--also">
+      <li class="fx fx--third reveal" style="--i:0"><div class="fx__scene" aria-hidden="true"><svg class="sc-dur" viewBox="0 0 200 160"><path d="M100 22c-2-8 2-14 8-18" stroke="#8a6a3a" stroke-width="7" stroke-linecap="round" fill="none"/><polygon points="171.3,78.0 155.8,85.0 168.4,95.5 151.3,98.4 160.0,111.5 142.6,110.1 146.7,124.9 130.5,119.2 129.6,134.4 115.9,125.0 110.1,139.4 100.0,127.0 89.9,139.4 84.1,125.0 70.4,134.4 69.5,119.2 53.3,124.9 57.4,110.1 40.0,111.5 48.7,98.4 31.6,95.5 44.2,85.0 28.7,78.0 44.2,71.0 31.6,60.5 48.7,57.6 40.0,44.5 57.4,45.9 53.3,31.1 69.5,36.8 70.4,21.6 84.1,31.0 89.9,16.6 100.0,29.0 110.1,16.6 115.9,31.0 129.6,21.6 130.5,36.8 146.7,31.1 142.6,45.9 160.0,44.5 151.3,57.6 168.4,60.5 155.8,71.0" fill="#9CB84A" stroke="#6f8a2c" stroke-width="2" stroke-linejoin="round"/><path d="M100 40c26 10 34 44 0 78-34-34-26-68 0-78Z" fill="#F8E08A"/><path d="M100 54c12 8 16 28 0 48-16-20-12-40 0-48Z" fill="#FFD04A"/></svg><p class="sc-reel"><i>▶</i> TikTok</p><p class="sc-reel sc-reel--b"><i>▶</i> Facebook</p></div><h3>Durian business content</h3><p>Creating and managing <mark class="pk">TikTok and Facebook content</mark> for my uncle's durian business.</p></li>
+      <li class="fx fx--third reveal" style="--i:1"><div class="fx__scene" aria-hidden="true"><svg class="sc-flask" viewBox="0 0 200 180"><path d="M84 20h32M90 20v48L52 146c-5 11 1 20 12 20h72c11 0 17-9 12-20l-38-78V20" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M71 116h58l14 30c3 7 0 12-7 12H64c-7 0-10-5-7-12Z" fill="var(--c)" opacity=".75"/><g fill="#fff"><circle cx="88" cy="140" r="6"/><circle cx="108" cy="146" r="4"/><circle cx="116" cy="130" r="5"/></g></svg><ul class="sc-plan"><li>Plan it</li><li>Set it up</li><li>Run it</li></ul></div><h3>Scientific Operation Club</h3><p><mark class="pk">Event planner</mark> for CIA's Scientific Operation Club.</p></li>
+      <li class="fx fx--third reveal" style="--i:2"><div class="fx__scene" aria-hidden="true"><svg class="sc-atom" viewBox="0 0 200 180"><g fill="none" stroke="var(--c)" stroke-width="3" opacity=".8"><ellipse cx="100" cy="90" rx="84" ry="30"/><ellipse cx="100" cy="90" rx="84" ry="30" transform="rotate(60 100 90)"/><ellipse cx="100" cy="90" rx="84" ry="30" transform="rotate(120 100 90)"/></g><circle cx="100" cy="90" r="13" fill="var(--c)"/><g class="sc-spin" fill="#fff"><circle cx="184" cy="90" r="6"/><circle cx="58" cy="17" r="6"/><circle cx="58" cy="163" r="6"/></g></svg></div><h3>STEM Cambodia &amp; STEM Fair</h3><p>Took part in <mark class="pk">STEM Cambodia (2026)</mark> and our school STEM Fair.</p></li>
     </ul>
   </section>
 
@@ -1283,8 +1291,8 @@
   <p>Kaknika Chea</p>
 </footer>
 
-<script src="script.js"></script>
+<script src="script.js?v=3"></script>
 <script src="music.js"></script>
-<script src="chat.js"></script>
+<script src="chat.js?v=3"></script>
 </body>
 </html>

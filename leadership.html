@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@1&family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
 
@@ -148,22 +148,23 @@
   <section>
     <span class="pillar">What we organized</span>
     <h2 class="section-label reveal">Events I've helped run</h2>
-    <div class="figures reveal" style="margin:0 0 40px; border-top:none; padding-top:0">
-      <div><b data-count="40" data-suffix="+">40+</b><span>school events and initiatives</span></div>
-      <div><b data-count="4">4</b><span>years on Student Council</span></div>
+    <div class="evtop">
+      <p class="evbig reveal"><b data-count="40" data-suffix="+">40+</b><span>school events and initiatives</span></p>
+      <p class="evbig evbig--pk reveal" style="--i:1"><b data-count="4">4</b><span>years on Student Council</span></p>
+      <p class="evbig reveal" style="--i:2"><b data-count="6" data-suffix="+">6+</b><span>years as Class Representative, for both English and Khmer classes</span></p>
     </div>
-    <ul class="dotlist reveal">
-      <li>Spirit Week</li>
-      <li>Halloween</li>
-      <li>Eagle Fest</li>
-      <li>December Spirit Week</li>
-      <li>Peace Day</li>
-      <li>Border relief fundraising</li>
-      <li>CCF gift drives</li>
-      <li>Fundraisers</li>
+    <!-- Event tickets: copy an <li> to add one -->
+    <ul class="tix">
+      <li class="tik reveal" style="--i:0"><span class="tik__stub"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.700 5.700 6.300.8-4.600 4.300 1.200 6.200L12 17l-5.600 3 1.200-6.200L3 9.500l6.300-.8L12 3Z"/></svg></span><b>Spirit Week</b><span class="tik__side" aria-hidden="true">CIA FIRST</span></li>
+      <li class="tik reveal" style="--i:1"><span class="tik__stub"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V11a7 7 0 0 1 14 0v10l-2.300-2-2.300 2L12 19l-2.400 2-2.300-2L5 21ZM9.500 11v.5M14.500 11v.5"/></svg></span><b>Halloween</b><span class="tik__side" aria-hidden="true">CIA FIRST</span></li>
+      <li class="tik reveal" style="--i:2"><span class="tik__stub"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 5c5-3 8 3 14 0v9c-6 3-9-3-14 0"/></svg></span><b>Eagle Fest</b><span class="tik__side" aria-hidden="true">CIA FIRST</span></li>
+      <li class="tik reveal" style="--i:3"><span class="tik__stub"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M4.200 7.500l15.600 9M19.800 7.500l-15.600 9M9.500 4.500 12 7l2.500-2.500M9.500 19.500 12 17l2.500 2.500"/></svg></span><b>December Spirit Week</b><span class="tik__side" aria-hidden="true">CIA FIRST</span></li>
+      <li class="tik reveal" style="--i:0"><span class="tik__stub"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M12 12l-6.400 6.400M12 12l6.400 6.400"/></svg></span><b>Peace Day</b><span class="tik__side" aria-hidden="true">CIA FIRST</span></li>
+      <li class="tik reveal" style="--i:1"><span class="tik__stub"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.500 10c0 5.400-7.500 10-7.500 10Z"/></svg></span><b>Border relief fundraising</b><span class="tik__side" aria-hidden="true">CIA FIRST</span></li>
+      <li class="tik reveal" style="--i:2"><span class="tik__stub"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="9" rx="1.500"/><path d="M3 7.500h18V11H3zM12 7.500V20M12 7.500S11 3 8.300 3.500 8 7.500 12 7.500ZM12 7.500s1-4.500 3.700-4 .3 4-3.700 4Z"/></svg></span><b>CCF gift drives</b><span class="tik__side" aria-hidden="true">CIA FIRST</span></li>
+      <li class="tik reveal" style="--i:3"><span class="tik__stub"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.800 9c-.5-1-1.500-1.500-2.800-1.500-1.700 0-2.900.8-2.900 2.200 0 3 5.900 1.500 5.900 4.500 0 1.400-1.300 2.300-3 2.300-1.500 0-2.600-.6-3-1.700M12 5.800v1.700M12 16.500v1.700"/></svg></span><b>Fundraisers</b><span class="tik__side" aria-hidden="true">CIA FIRST</span></li>
     </ul>
-    <p class="reveal" style="margin-top:40px; max-width:620px">As President, I also built <a class="text-link" href="projects.html#eagle-bookings">Eagle Bookings</a>, a room-booking platform for the around 40 clubs at our school.</p>
-    <p class="muted reveal" style="margin-top:40px; max-width:620px">Alongside Student Council, I've been a Class Representative for both English and Khmer classes for 6+ years.</p>
+    <a class="evlink reveal" href="projects.html#eagle-bookings"><span>As President, I also built <b>Eagle Bookings</b>, a room-booking platform for the around 40 clubs at our school.</span><i aria-hidden="true">→</i></a>
   </section>
 
   <!-- Voices of Insight -->
@@ -173,11 +174,16 @@
       <h2 class="reveal">Voices of Insight</h2>
       <p class="feature__role">Co-founder &amp; Public Speaking President</p>
       <div class="feature__body reveal">
-        <p>A national public speaking initiative for Cambodian youth aged 8 to 18, built around expression, confidence and leadership.</p>
-        <p>We organized the first VOI Public Speaking Championship: 40 speakers from 12 schools, in front of 100+ attendees. We also organized community contributions, which went to books and school supplies for 200+ children in Kampong Cham.</p>
-        <p>The idea came from the competitions I joined. MUN was quite expensive, but it had supplies and different levels for junior and senior delegates. Debate was affordable, but it didn't offer as many materials or levels. I wanted an event that was affordable, had different levels, and came with goody bags.</p>
-        <p>Finding sponsors and a venue was one of the hardest parts. After three months of planning, we only had half the participants we expected, so we looked for a different venue and reworked the program, rooms, judges and merchandise.</p>
+        <p>A national public speaking initiative for <mark class="pk">Cambodian youth aged 8 to 18</mark>, built around expression, confidence and leadership.</p>
+        <p>We organized the first VOI Public Speaking Championship: <mark class="pk">40 speakers from 12 schools</mark>, in front of 100+ attendees. We also organized community contributions, which went to <mark class="pk">books and school supplies</mark> for 200+ children in Kampong Cham.</p>
+        <p>The idea came from the competitions I joined. MUN was quite expensive, but it had supplies and different levels for junior and senior delegates. Debate was affordable, but it didn't offer as many materials or levels. I wanted an event that was <mark class="pk">affordable, had different levels, and came with goody bags</mark>.</p>
+        <p>Finding sponsors and a venue was one of the hardest parts. After three months of planning, we only had <mark class="pk">half the participants we expected</mark>, so we looked for a different venue and <mark class="pk">reworked</mark> the program, rooms, judges and merchandise.</p>
       </div>
+    </div>
+    <div class="feature__side">
+    <figure class="media reveal" data-label="assets/leadership/voi.jpg">
+      <img src="assets/leadership/voi.jpg" alt="The Voices of Insight Public Speaking Championship">
+    </figure>
       <div class="figures reveal">
         <div><b data-count="40">40</b><span>speakers</span></div>
         <div><b data-count="12">12</b><span>schools</span></div>
@@ -185,27 +191,26 @@
         <div><b data-count="200" data-suffix="+">200+</b><span>children supported in Kampong Cham</span></div>
       </div>
     </div>
-    <figure class="media reveal" data-label="assets/leadership/voi.jpg">
-      <img src="assets/leadership/voi.jpg" alt="The Voices of Insight Public Speaking Championship">
-    </figure>
   </section>
 
   <!-- Math & Science Mystery -->
   <section class="feature" id="msm">
+    <div class="feature__side">
     <figure class="media reveal" data-label="assets/leadership/msm.jpg">
       <img src="assets/leadership/msm.jpg" alt="Math &amp; Science Mystery finals">
     </figure>
+      <div class="figures reveal">
+        <div><b data-count="300" data-suffix="+">300+</b><span>participants</span></div>
+        <div><b>2</b><span>rounds: online and finals</span></div>
+      </div>
+    </div>
     <div>
       <span class="pillar">Co-founder</span>
       <h2 class="reveal">Math &amp; Science Mystery</h2>
       <p class="feature__role">Vice President</p>
       <div class="feature__body reveal">
-        <p>A STEM competition that makes math and science feel accessible, and actually fun, for students in Grades 1 to 10 from all over Cambodia.</p>
-        <p>I helped organize both the online and final rounds: operations, outreach, logistics and recruitment. We held it at CIA First in June 2025, with participants from both the city and the provinces.</p>
-      </div>
-      <div class="figures reveal">
-        <div><b data-count="300" data-suffix="+">300+</b><span>participants</span></div>
-        <div><b>2</b><span>rounds: online and finals</span></div>
+        <p>A STEM competition that makes math and science feel <mark class="pk">accessible, and actually fun</mark>, for students in Grades 1 to 10 from all over Cambodia.</p>
+        <p>I helped organize <mark class="pk">both the online and final rounds</mark>: operations, outreach, logistics and recruitment. We held it at CIA First in June 2025, with participants from <mark class="pk">both the city and the provinces</mark>.</p>
       </div>
     </div>
   </section>
@@ -217,12 +222,12 @@
       <h2 class="reveal">TED-Ed Club</h2>
       <p class="feature__role">Lead Organizer</p>
       <div class="feature__body reveal">
-        <p>I led my school's first TED-Ed Club, a space for public speaking, discussion and critical thinking.</p>
+        <p>I led <mark class="pk">my school’s first TED-Ed Club</mark>, a space for public speaking, discussion and critical thinking.</p>
       </div>
       <div class="spotlight reveal">
-        <span class="mono">Speaker · TEDx</span>
-        <p>I also gave a TEDx talk.</p>
-        <p class="todo">Which TEDx event, when, and what was your talk about?</p>
+        <span class="mono">Speaker · CIA FIRST TED-Ed event</span>
+        <p><b>“Building a future that does not require us to lose ourselves along the way”</b></p>
+        <p>My talk was about the <mark class="pk">pressure students feel</mark> to have it all figured out. I compared our responsibilities to a <mark class="pk">bucket of water</mark>: keep pouring, and at some point it overflows. A bold future shouldn't burn us out on the way there, so I talked about <mark class="pk">choosing what matters most</mark>, resting without guilt, and having people to lean on.</p>
       </div>
     </div>
     <figure class="media reveal" data-label="assets/leadership/ted-ed.jpg">
@@ -234,14 +239,15 @@
   <section id="clubs">
     <span class="pillar">Admin</span>
     <h2 class="section-label reveal">Other clubs I help run</h2>
-    <ul class="dotlist reveal">
-      <li>Computer Club</li>
-      <li>LIVE ON! News Club</li>
-      <li>Interact Club</li>
-      <li>Think Bulb Club</li>
-      <li>Business Club</li>
-      <li>Mock Trial Club</li>
-      <li>Environmental Club</li>
+    <!-- Club passes on lanyards: they swing when you hover -->
+    <ul class="lans">
+      <li class="lan reveal" style="--i:0"><div class="lan__swing"><div class="lan__card"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M9 8l-2 2 2 2M15 8l2 2-2 2"/></svg><b>Computer Club</b><small>Admin</small></div></div></li>
+      <li class="lan reveal" style="--i:1"><div class="lan__swing"><div class="lan__card"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h3l7 4V6l-7 4H4ZM18 9.5a4 4 0 0 1 0 5M20.5 7a8 8 0 0 1 0 10"/></svg><b>LIVE ON! News Club</b><small>Admin</small></div></div></li>
+      <li class="lan reveal" style="--i:2"><div class="lan__swing"><div class="lan__card"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.500 10c0 5.400-7.500 10-7.500 10Z"/></svg><b>Interact Club</b><small>Admin</small></div></div></li>
+      <li class="lan reveal" style="--i:3"><div class="lan__swing"><div class="lan__card"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M8.200 14.500A6 6 0 1 1 15.800 14.500c-.6.6-.8 1.200-.8 2H9c0-.8-.2-1.400-.8-2Z"/></svg><b>Think Bulb Club</b><small>Admin</small></div></div></li>
+      <li class="lan reveal" style="--i:4"><div class="lan__swing"><div class="lan__card"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18M12 12v2"/></svg><b>Business Club</b><small>Admin</small></div></div></li>
+      <li class="lan reveal" style="--i:5"><div class="lan__swing"><div class="lan__card"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M8 20h8M5 7h14M5 7l-3 7h6L5 7ZM19 7l-3 7h6l-3-7Z"/></svg><b>Mock Trial Club</b><small>Admin</small></div></div></li>
+      <li class="lan reveal" style="--i:6"><div class="lan__swing"><div class="lan__card"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19C4 10 9 4 20 4c0 11-6 16-13 14M5 20c1-5 4-8 9-10"/></svg><b>Environmental Club</b><small>Admin</small></div></div></li>
     </ul>
   </section>
 
@@ -261,8 +267,8 @@
   <p>Kaknika Chea</p>
 </footer>
 
-<script src="script.js"></script>
+<script src="script.js?v=3"></script>
 <script src="music.js"></script>
-<script src="chat.js"></script>
+<script src="chat.js?v=3"></script>
 </body>
 </html>

@@ -1066,3 +1066,176 @@ document.querySelectorAll('[data-calc]').forEach((box) => {
   input.addEventListener('input', update);
   update();
 });
+
+// ===== Draft websites (Go2Uni, STUCO): tabs, saving, tracking, sharing =====
+document.querySelectorAll('[data-web]').forEach((web) => {
+  const all = (s) => [...web.querySelectorAll(s)];
+  const one = (s) => web.querySelector(s);
+  const press = (list, on) => list.forEach((b) => b.setAttribute('aria-pressed', String(b === on)));
+  const tabs = all('[data-tab]');
+  const openTab = (name) => {
+    press(tabs, tabs.find((t) => t.dataset.tab === name));
+    all('[data-panel]').forEach((p) => { p.hidden = p.dataset.panel !== name; });
+  };
+  tabs.forEach((t) => t.addEventListener('click', () => openTab(t.dataset.tab)));
+
+  // Go2Uni: save universities, tick off tasks
+  const saves = all('[data-save]');
+  saves.forEach((b) => b.addEventListener('click', () => {
+    const on = b.getAttribute('aria-pressed') !== 'true';
+    b.setAttribute('aria-pressed', String(on));
+    b.textContent = on ? 'Saved' : 'Save';
+    const names = saves.filter((s) => s.getAttribute('aria-pressed') === 'true').map((s) => s.dataset.save);
+    one('[data-saved]').textContent = names.length ? `Saved: ${names.join(', ')}` : 'Saved: nothing yet. Save one from Discover.';
+  }));
+  const ticks = all('.wtrack input');
+  ticks.forEach((t) => t.addEventListener('change', () => {
+    const pct = `${Math.round((ticks.filter((x) => x.checked).length / ticks.length) * 100)}%`;
+    one('[data-pct]').textContent = pct;
+    one('.wbar').style.setProperty('--w', pct);
+  }));
+
+  // STUCO: filter by major, share a link, approve it
+  const majors = all('[data-major]');
+  const filter = (m) => {
+    press(majors, majors.find((b) => b.dataset.major === m));
+    all('[data-m]').forEach((c) => { c.hidden = m !== 'all' && !c.dataset.m.split(' ').includes(m); });
+  };
+  majors.forEach((b) => b.addEventListener('click', () => filter(b.dataset.major)));
+  const scan = one('[data-scan]');
+  if (scan) {
+    scan.addEventListener('click', () => {
+      scan.disabled = true;
+      scan.textContent = 'Shared';
+      one('[data-found]').classList.add('is-done');
+      one('[data-none]').hidden = true;
+      one('[data-wait]').hidden = false;
+      tabs.find((t) => t.dataset.tab === 'admin').textContent = 'Admin (1)';
+    });
+    one('[data-approve]').addEventListener('click', () => {
+      one('[data-board]').insertAdjacentHTML('afterbegin', '<li class="wcd is-new" data-m="cs med"><small>New · Competition</small><b>Student science fair</b><p>Checked and approved</p></li>');
+      one('[data-wait]').hidden = true;
+      one('[data-none]').hidden = false;
+      one('[data-none]').textContent = 'All done. Nothing else is waiting.';
+      tabs.find((t) => t.dataset.tab === 'admin').textContent = 'Admin';
+      filter('all');
+      openTab('board');
+      tabs[0].focus({ preventScroll: true });
+    });
+  }
+});
+
+// ===== Beyond: TikTok profile you can click through =====
+document.querySelectorAll('[data-ttk]').forEach((box) => {
+  const home = box.querySelector('[data-home]');
+  const feed = box.querySelector('[data-feed]');
+  const back = box.querySelector('[data-back]');
+  const nav = box.querySelector('[data-nav]');
+  const hint = box.querySelector('[data-hint]');
+  const posts = [...box.querySelectorAll('.ttk__grid button')];
+  const avatar = box.querySelector('.ttk__ava').getAttribute('src');
+  const icon = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+  const HEART = 'M12 21S3 15 3 8.800A4.800 4.800 0 0 1 12 6.500a4.800 4.800 0 0 1 9 2.300C21 15 12 21 12 21Z';
+  const TALK = 'M12 3c-5.500 0-10 3.700-10 8.300 0 2.700 1.500 5 3.900 6.500L5.500 21l4-2.100c.8.100 1.600.2 2.500.2 5.500 0 10-3.600 10-8.200S17.500 3 12 3Z';
+  let current = -1;
+  let onScreen = false;
+
+  const slides = posts.map((a) => {
+    const el = document.createElement('div');
+    el.className = 'ttk__v';
+    el.innerHTML = `<video muted loop playsinline preload="none"></video>
+      <div class="ttk__rail"><img alt=""><button type="button" aria-pressed="false" aria-label="Like">${icon(HEART)}<span></span></button><span>${icon(TALK)}<span></span></span></div>
+      <p class="ttk__cap"><b>amychea_21</b><span></span></p>`;
+    const video = el.querySelector('video');
+    video.poster = a.querySelector('img').src;
+    video.setAttribute('aria-label', a.dataset.cap);
+    el.querySelector('img').src = avatar;
+    const like = el.querySelector('button');
+    like.querySelector('span').textContent = a.dataset.likes;
+    like.addEventListener('click', () => like.setAttribute('aria-pressed', String(like.getAttribute('aria-pressed') !== 'true')));
+    el.querySelector('.ttk__rail > span span').textContent = a.dataset.comments;
+    el.querySelector('.ttk__cap span').textContent = a.dataset.cap;
+    video.addEventListener('click', () => { if (video.paused) video.play().catch(() => {}); else video.pause(); });
+    video.addEventListener('play', () => el.classList.remove('is-paused'));
+    video.addEventListener('pause', () => el.classList.add('is-paused'));
+    feed.appendChild(el);
+    return { video, src: a.dataset.src };
+  });
+
+  const load = (i) => { const s = slides[i]; if (s && !s.video.src) s.video.src = s.src; };
+  const sync = () => slides.forEach((s, i) => {
+    if (i === current && onScreen && !feed.hidden) s.video.play().catch(() => {});
+    else {
+      s.video.pause();
+      // stop downloading videos you've left, or they hold up the next one
+      if ((i !== current || feed.hidden) && s.video.src) { s.video.removeAttribute('src'); s.video.load(); }
+    }
+  });
+  const settle = () => {
+    if (feed.hidden) return;
+    const i = Math.round(feed.scrollTop / feed.clientHeight);
+    if (i === current) return;
+    current = i;
+    load(i);
+    slides[i].video.currentTime = 0;
+    sync();
+  };
+  const go = (i, smooth) => {
+    const n = Math.max(0, Math.min(slides.length - 1, i));
+    feed.scrollTo({ top: n * feed.clientHeight, behavior: smooth && !prefersReducedMotion ? 'smooth' : 'auto' });
+  };
+  const toggle = (open) => { home.hidden = open; feed.hidden = !open; back.hidden = !open; nav.hidden = !open; };
+
+  posts.forEach((a, i) => a.addEventListener('click', () => {
+    toggle(true);
+    current = -1;
+    onScreen = true;
+    go(i, false);
+    settle();
+    back.focus({ preventScroll: true });
+    hint.textContent = 'Swipe, scroll or use the arrows. Tap to pause.';
+  }));
+  back.addEventListener('click', () => {
+    const was = posts[current];
+    toggle(false);
+    sync();
+    if (was) was.focus({ preventScroll: true });
+    hint.textContent = 'Tap a video to play it, then swipe or use the arrows.';
+  });
+  nav.addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b) go(current + Number(b.dataset.go), true); });
+  box.addEventListener('keydown', (e) => {
+    if (feed.hidden) return;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); go(current + (e.key === 'ArrowDown' ? 1 : -1), true); }
+    if (e.key === 'Escape') back.click();
+  });
+  feed.addEventListener('scroll', settle, { passive: true });
+  new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting; sync(); }, { threshold: 0.3 }).observe(box);
+});
+
+// ===== About: panels that open, and the morning =====
+document.querySelectorAll('[data-xp]').forEach((list) => {
+  const items = [...list.children];
+  const open = (item) => items.forEach((i) => {
+    i.toggleAttribute('data-on', i === item);
+    i.querySelector('button').setAttribute('aria-expanded', String(i === item));
+  });
+  items.forEach((i) => i.querySelector('button').addEventListener('click', () => open(i)));
+});
+document.querySelectorAll('[data-day]').forEach((day) => {
+  const steps = [...day.querySelectorAll('button')];
+  const show = (n) => {
+    day.style.setProperty('--t', n);
+    steps.forEach((b, i) => b.setAttribute('aria-pressed', String(i === n)));
+  };
+  let timer;
+  steps.forEach((b, i) => b.addEventListener('click', () => { clearInterval(timer); show(i); }));
+  if (prefersReducedMotion) return;
+  // plays through once the first time it's on screen
+  const watch = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    watch.disconnect();
+    let n = 0;
+    timer = setInterval(() => { n += 1; show(n); if (n === steps.length - 1) clearInterval(timer); }, 1100);
+  }, { threshold: 0.6 });
+  watch.observe(day);
+});
