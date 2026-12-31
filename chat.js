@@ -117,7 +117,7 @@ const CHAT_FAQ = [
       <li>1st Place, Young Founders Summit Cambodia 2026 (ScamSafe)</li>
       <li>AP Scholar with Distinction (2025)</li>
       <li>Academic Achiever Award, G9 and G10</li>
-      <li>Copernicus Physics &amp; Astronomy Olympiad: Silver, qualified for the Global Round</li>
+      <li>Copernicus Physics &amp; Astronomy Olympiad: Silver medal, No. 7 on the Cambodia medal list, qualified for the Global Round</li>
       <li>World Scholar's Cup: Top 10, qualified for the Global Round</li>
       <li>7 Model UN conferences, including Best Delegate</li>
       <li>Qualified for the Cambodian National Youth Running Team (2025)</li></ul>
@@ -160,8 +160,8 @@ const CHAT_FAQ = [
   },
   {
     id: 'experience',
-    keys: 'internship internships experience work hospital kantha bopha job',
-    answer: `She did a two-week internship at <b>Kantha Bopha Hospital</b> (2025) and a two-month summer internship at a private hospital (2023). <a href="achievements.html">More →</a>`,
+    keys: 'internship internships experience work hospital kantha bopha job nasa space apps hackathon organizing',
+    answer: `She did a two-week internship at <b>Kantha Bopha Hospital</b> (2025) and a two-month summer internship at a private hospital (2023). Since August 2026 she's also been an intern on the organizing team of the <b>NASA Space Apps Challenge Phnom Penh</b>, helping with marketing, event operations and participant support. <a href="achievements.html">More →</a>`,
   },
   {
     id: 'strength',

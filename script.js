@@ -1137,13 +1137,15 @@ document.querySelectorAll('[data-ttk]').forEach((box) => {
   const icon = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
   const HEART = 'M12 21S3 15 3 8.800A4.800 4.800 0 0 1 12 6.500a4.800 4.800 0 0 1 9 2.300C21 15 12 21 12 21Z';
   const TALK = 'M12 3c-5.500 0-10 3.700-10 8.300 0 2.700 1.500 5 3.900 6.500L5.500 21l4-2.100c.8.100 1.600.2 2.500.2 5.500 0 10-3.600 10-8.200S17.500 3 12 3Z';
+  const sound = box.querySelector('[data-sound]');
   let current = -1;
   let onScreen = false;
+  let muted = false;
 
   const slides = posts.map((a) => {
     const el = document.createElement('div');
     el.className = 'ttk__v';
-    el.innerHTML = `<video muted loop playsinline preload="none"></video>
+    el.innerHTML = `<video loop playsinline preload="none"></video>
       <div class="ttk__rail"><img alt=""><button type="button" aria-pressed="false" aria-label="Like">${icon(HEART)}<span></span></button><span>${icon(TALK)}<span></span></span></div>
       <p class="ttk__cap"><b>amychea_21</b><span></span></p>`;
     const video = el.querySelector('video');
@@ -1155,16 +1157,40 @@ document.querySelectorAll('[data-ttk]').forEach((box) => {
     like.addEventListener('click', () => like.setAttribute('aria-pressed', String(like.getAttribute('aria-pressed') !== 'true')));
     el.querySelector('.ttk__rail > span span').textContent = a.dataset.comments;
     el.querySelector('.ttk__cap span').textContent = a.dataset.cap;
-    video.addEventListener('click', () => { if (video.paused) video.play().catch(() => {}); else video.pause(); });
+    video.addEventListener('click', () => { if (video.paused) play(video); else video.pause(); });
     video.addEventListener('play', () => el.classList.remove('is-paused'));
     video.addEventListener('pause', () => el.classList.add('is-paused'));
     feed.appendChild(el);
     return { video, src: a.dataset.src };
   });
 
+  const setMuted = (m) => {
+    muted = m;
+    slides.forEach((s) => { s.video.muted = m; });
+    sound.classList.toggle('is-muted', m);
+    sound.setAttribute('aria-label', m ? 'Turn sound on' : 'Mute');
+    if (!m) quietOthers();
+  };
+  // one sound at a time: pause the site music and any other video that's talking
+  const quietOthers = () => {
+    let music = window.siteMusic;
+    try { music = window.parent.siteMusic || music; } catch (e) { /* not ours */ }
+    if (music?.state().playing) music.toggle();
+    document.querySelectorAll('video').forEach((v) => { if (!feed.contains(v) && !v.muted) v.pause(); });
+  };
+  const play = (video) => {
+    if (!muted) quietOthers();
+    video.play().catch((err) => {
+      // the browser refused to start with sound, so start silent and show it
+      if (err.name === 'NotAllowedError' && !muted) { setMuted(true); video.play().catch(() => {}); }
+    });
+  };
+  // iPhones only allow sound on videos touched by a tap, so one tap unlocks them all
+  const unlock = () => slides.forEach((s) => { if (!s.video.src) s.video.load(); });
+
   const load = (i) => { const s = slides[i]; if (s && !s.video.src) s.video.src = s.src; };
   const sync = () => slides.forEach((s, i) => {
-    if (i === current && onScreen && !feed.hidden) s.video.play().catch(() => {});
+    if (i === current && onScreen && !feed.hidden) { if (s.video.paused) play(s.video); }
     else {
       s.video.pause();
       // stop downloading videos you've left, or they hold up the next one
@@ -1180,21 +1206,23 @@ document.querySelectorAll('[data-ttk]').forEach((box) => {
     slides[i].video.currentTime = 0;
     sync();
   };
-  const go = (i, smooth) => {
+  const go = (i) => {
     const n = Math.max(0, Math.min(slides.length - 1, i));
-    feed.scrollTo({ top: n * feed.clientHeight, behavior: smooth && !prefersReducedMotion ? 'smooth' : 'auto' });
+    feed.scrollTo({ top: n * feed.clientHeight, behavior: 'instant' });
+    settle();
   };
-  const toggle = (open) => { home.hidden = open; feed.hidden = !open; back.hidden = !open; nav.hidden = !open; };
+  const toggle = (open) => { home.hidden = open; feed.hidden = !open; back.hidden = !open; nav.hidden = !open; sound.hidden = !open; };
 
   posts.forEach((a, i) => a.addEventListener('click', () => {
     toggle(true);
+    unlock();
     current = -1;
     onScreen = true;
-    go(i, false);
-    settle();
+    go(i);
     back.focus({ preventScroll: true });
     hint.textContent = 'Swipe, scroll or use the arrows. Tap to pause.';
   }));
+  sound.addEventListener('click', () => { unlock(); setMuted(!muted); });
   back.addEventListener('click', () => {
     const was = posts[current];
     toggle(false);
@@ -1202,10 +1230,10 @@ document.querySelectorAll('[data-ttk]').forEach((box) => {
     if (was) was.focus({ preventScroll: true });
     hint.textContent = 'Tap a video to play it, then swipe or use the arrows.';
   });
-  nav.addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b) go(current + Number(b.dataset.go), true); });
+  nav.addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b) go(current + Number(b.dataset.go)); });
   box.addEventListener('keydown', (e) => {
     if (feed.hidden) return;
-    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); go(current + (e.key === 'ArrowDown' ? 1 : -1), true); }
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); go(current + (e.key === 'ArrowDown' ? 1 : -1)); }
     if (e.key === 'Escape') back.click();
   });
   feed.addEventListener('scroll', settle, { passive: true });
